@@ -16,6 +16,7 @@ import { supportFor, expectedPatch, monthName, howToUpdate } from './support.js'
 import { installTips } from './tips.js';
 import { raise } from './bus.js';
 import { currentIntel } from './intel.js';
+import { remoteControlRisk } from './phonerisk.js';
 installTips();
 
 // ---------- Capacitor (absent in a normal browser: then BlackSwan shows example results) ----------
@@ -64,7 +65,7 @@ const PERM_WORDS = { READ_SMS: 'read texts', RECEIVE_SMS: 'receive texts', SEND_
 const SPY_PERMS = new Set(['READ_SMS', 'RECEIVE_SMS', 'RECORD_AUDIO', 'READ_CALL_LOG', 'ACCESS_BACKGROUND_LOCATION', 'SYSTEM_ALERT_WINDOW', 'REQUEST_INSTALL_PACKAGES', 'MANAGE_EXTERNAL_STORAGE']);
 
 /** Apps worth a look, each with reasons and a risk level. */
-function flagApps(list) {
+function flagApps(list, sec = null) {
   const out = [];
   for (const a of list?.apps || []) {
     if (a.package === 'bb.blackswan.app') continue;
@@ -83,6 +84,7 @@ function flagApps(list) {
     if (a.notificationListener) { why.push('can read all your notifications'); level = Math.max(level, a.system ? 0 : 1); }
     if (side) { why.push('was installed from a file, not an app store'); level = Math.max(level, spy.length ? 2 : 1); }
     if (side && spy.length) why.push(`has access to: ${spy.map((p) => PERM_WORDS[p] || p).join(', ')}`);
+    const rc = remoteControlRisk(a, side, sec || {}); if (rc.level) { why.unshift(...rc.why); level = Math.max(level, rc.level); }
     if (level > 0) out.push({ ...a, why, level, side });
   }
   return out.sort((x, y) => y.level - x.level || x.name.localeCompare(y.name));
@@ -132,9 +134,9 @@ function assess({ device: d, security: s, apps }, net) {
     if (d.sdk && d.sdk < 31) add('warn', `Android ${d.android} no longer gets updates`, 'Phones on Android 11 or older stop receiving security fixes.', null, 10);
     // Protection items are listed in their own card; only serious ones also go in the main findings.
     if (s) for (const p of protectFindings(s, d)) { if (p[0] === 'risk') add(...p); else score -= p[4] || 0; }
-    const flagged = flagApps(apps);
+    const flagged = flagApps(apps, s);
     const spies = flagged.filter((a) => a.level >= 3);
-    if (spies.length) { add('risk', `Spy app or malware found: ${spies.map((a) => a.name).join(', ')}`, 'Matches BlackSwan’s list of known stalkerware or malware. If you didn’t install it, someone may be watching this phone: remove it, change your passwords from another device, and get help if you feel unsafe.', null, 40); if (!demo) for (const a of spies) raise(4, `Spy app or malware: ${a.name}`, a.why.join('; '), 'phone'); }
+    if (spies.length) { add('risk', `Spy app or malware found: ${spies.map((a) => a.name).join(', ')}`, 'Matches BlackSwan’s list of known stalkerware or malware, or the remote-control trojan pattern (installed from a file, controls the screen and resists removal). If you didn’t install it, someone may be watching this phone: remove it, change your passwords from another device, and get help if you feel unsafe.', null, 40); if (!demo) for (const a of spies) raise(4, `Spy app or malware: ${a.name}`, a.why.join('; '), 'phone'); }
     const high = flagged.filter((a) => a.level >= 2);
     if (high.length) add('risk', `${high.length} app${high.length === 1 ? '' : 's'} with powerful access to check`, `${high.map((a) => a.name).join(', ')}. See “Apps with powerful access” below.`, null, Math.min(30, high.length * 15));
     else if (flagged.length) add('warn', `${flagged.length} app${flagged.length === 1 ? '' : 's'} worth a look`, 'See “Apps with powerful access” below.', null, Math.min(10, flagged.length * 3));
@@ -297,7 +299,7 @@ function render(data, net) {
   $('#chips').replaceChildren(...facts.flatMap(([k, v]) => [el('dt', { text: k }), el('dd', { text: v || '–' })]));
   $('#chips-card').hidden = false;
 
-  const flagged = flagApps(data.apps);
+  const flagged = flagApps(data.apps, data.security);
   $('#apps-card').hidden = platform === 'ios';
   $('#apps').replaceChildren(...(flagged.length ? flagged.map((a) => el('li', { class: 'app' },
     el('div', { class: 'name', text: a.name }), el('div', { class: 'muted small', text: a.package }),

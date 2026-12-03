@@ -5,9 +5,13 @@
 // StepSecurity (July–November 2026), plus Sophos, Cisco Talos, ThreatDefence, SOCRadar, Elastic and CERT-In (November 2026).
 // Attacker infrastructure changes quickly: treat IP matches as leads, not proof. The behaviour checks (rhythm, tool mixing,
 // config harvesting, callbacks, lateral fan-out) keep working when ARTEX operators change servers and user agents.
+//
+// 1.4.5 adds Intrusion Watch: web-shell use, web servers running shell commands, credential-file reads, privilege checks and
+// files posted to webhooks (Microsoft Threat Intelligence on CyberStrikeAI Linux intrusions, 1 Dec 2026; Unit 42, 24 Nov 2026),
+// and industrial-controller exposure (Unit 42 / The Hacker News on TGR-STA-1128 attacks on water and energy PLCs, 3 Dec 2026).
 
 export const ARTEX_IOCS = {
-  updated: '2026-11-25',
+  updated: '2026-12-03',
   userAgents: [/artex-enrich\/\d/i, /\bnorma\/0\.\d/i, /compatible;\s*artex\/\d/i, /compatible;\s*infra-hunt\/\d/i, /verify-911-probe\/\d/i, /artex-pentest\/\d/i, /\bartex\b/i],
   ips: {
     '91.92.240.238': 'ARTEX server (Storm-3358)', '85.11.168.45': 'ARTEX server (Storm-3358)', '178.16.54.129': 'ARTEX server (Storm-3358)', '31.77.229.35': 'ARTEX server (Storm-3358)',
@@ -15,6 +19,7 @@ export const ARTEX_IOCS = {
     '144.172.64.60': 'Storm-0940 infrastructure', '144.172.64.99': 'Storm-0940 infrastructure', '144.172.64.128': 'Storm-0940 infrastructure',
     '38.244.50.120': 'ARTEX server (finance attacks)', '154.64.252.77': 'ARTEX agent traffic', '183.1.65.106': 'ARTEX agent traffic', '95.169.20.166': 'ARTEX agent traffic', '203.190.1.60': 'ARTEX agent traffic',
     '43.240.29.11': 'CyberStrikeAI attack-agent server (seen alongside ARTEX)',
+    '2.26.80.51': 'CyberStrikeAI console (Linux ISP intrusion, Microsoft)', '78.47.123.137': 'CyberStrikeAI downloads and relay (Microsoft)',
   },
   ja4: ['t13d3013h1_1d37bd780c83_8537cf56674e', 't13d3013h2_1d37bd780c83_8537cf56674e', 't13d3014h1_1d37bd780c83_5ae85263eb3b'],
   dockerImages: ['tomicdd/artex', 'congdonglinux/artex'],
@@ -27,6 +32,8 @@ export const ARTEX_IOCS = {
   callbacks: ['webhook.site', 'requestbin', 'pipedream.net', 'interact.sh', 'oast.fun', 'oast.pro', 'oast.live', 'oast.site', 'oast.online', 'oast.me', 'burpcollaborator.net', 'oastify.com', 'dnslog.cn', 'ceye.io', 'ngrok-free.app', 'ngrok.io', 'ngrok.app', 'trycloudflare.com', 'serveo.net', 'loca.lt'],
   // AI model services ARTEX can drive (DeepSeek, GLM, Grok, Claude, GPT, Kimi, Qwen, OpenRouter): a server calling these unexpectedly is a lead.
   aiApis: ['api.deepseek.com', 'open.bigmodel.cn', 'api.z.ai', 'api.x.ai', 'api.anthropic.com', 'api.openai.com', 'openrouter.ai', 'api.moonshot.cn', 'api.moonshot.ai', 'dashscope.aliyuncs.com'],
+  // Attack-server domains from the watch list that may show up in DNS, proxy or EDR logs.
+  attackDomains: { 'internet-money.xyz': 'CyberStrikeAI console (Microsoft, Dec 2026)', 'p9a.xyz': 'TZRat Android trojan control server (ESET, Dec 2026)' },
   entraErrors: { AADSTS7000215: 'wrong client secret', AADSTS7000222: 'expired client secret' },
 };
 
@@ -129,6 +136,40 @@ export function machinePaced(times) {
   return sd / m < 0.15;
 }
 
+// ---------- Intrusion Watch (web shells and post-exploitation on servers) ----------
+// Scripts in upload folders, Microsoft's "zz"-prefixed PHP implants, and command parameters on scripts.
+const SCRIPT_EXT = '(?:php\\d?|phtml|phar|jspx?|aspx?|ashx|cfm)';
+const UPLOAD_SCRIPT = new RegExp(`/(?:uploads?|images?|img|attachments?|tmp|temp)/[^?#]*\\.${SCRIPT_EXT}(?:[?#]|$)`, 'i');
+const ZZ_IMPLANT = /\/zz[\w.-]*\.php\d?(?:[?#]|$)/i;
+const CMD_PARAM = new RegExp(`\\.${SCRIPT_EXT}\\?(?:[^#]*&)?(?:cmd|exec|command|execute|shell|run)=`, 'i');
+// A web runtime (PHP-FPM, PHP-CGI, Apache, Nginx, IIS, WebLogic, Tomcat, Java, Node/Next.js) or the web account starting a shell.
+const WEB_RUNTIME = /\b(php-fpm[\w.]*|php-cgi|httpd|apache2|nginx|w3wp|weblogic|tomcat\w*|java|node|next-server|www-data)\b/i;
+const SHELL_C = /\b(?:\/(?:usr\/)?bin\/)?(?:ba|da|z|k)?sh\s+-c\s+(.{1,300})/i;
+// Credential and key files read by intruders (Microsoft's hunting list).
+const CRED_FILE = /(?:^|[\s/"'=:])(wp-config\.php|credentials\.php|db\.inc(?:\.php)?|SerializedSystemIni\.dat|mysql\.sql-auth\.json|proftpdpasswd|authorized_keys|id_rsa(?!\.pub)|id_ed25519(?!\.pub)|id_ecdsa(?!\.pub)|\.netrc|\.pgpass|\.my\.cnf|\.env|DB_PASSWORD)\b/i;
+const READ_TOOL = /\b(cat|grep|egrep|rg|find|head|tail|less|more|strings|base64|xxd|cp|scp|tar|zip|awk|sed)\s/;
+const KEY_ADDED = />>?\s*["']?\S*\.ssh\/authorized_keys\b|ssh-(?:rsa|ed25519)\s+\S+[^\n]*>>\s*\S*authorized_keys/i;
+const PRIV_CHECKS = [['sudo -l', /\bsudo\s+(?:-n\s+)?-l\b|\bsudo\s+-ln\b/], ['pkexec', /\bpkexec\b/], ['SUID search', /\bfind\s+\/\S*\s.*-perm\s+[-/]?(?:4000|u=s|-u=s|\+s)\b/], ['sudoedit', /\bsudoedit\s+-s\b/], ['capabilities', /\bgetcap\s+-r\s+\//]];
+const WEBHOOK_UPLOAD = /\b(?:curl|wget)\b[^\n]*(?:-F\s*["']?[\w-]*=@|--form\s+["']?[\w-]*=@|--data-binary\s+["']?@|-d\s+["']?@|-T\s+\S|--upload-file|--post-file)[^\n]*?\b(webhook\.site|discord(?:app)?\.com\/api\/webhooks|hooks\.slack\.com|api\.telegram\.org|ntfy\.sh|pipedream\.net|requestbin|transfer\.sh)/i;
+// Industrial control protocols (Unit 42: TGR-STA-1128 uses CIP / EtherNet/IP and OPC; Modbus, S7, DNP3 and others are common targets).
+export const ICS_PORTS = { 102: 'Siemens S7', 502: 'Modbus', 1911: 'Niagara Fox', 1962: 'PCWorx', 2404: 'IEC 60870-5-104', 4840: 'OPC UA', 4911: 'Niagara Fox (TLS)', 9600: 'Omron FINS', 18245: 'GE SRTP', 20000: 'DNP3', 20256: 'Unitronics PCOM', 44818: 'EtherNet/IP (CIP)', 47808: 'BACnet' };
+/** True for private, loopback, link-local, carrier-grade NAT and documentation-free reserved IPv4 ranges. */
+export function isPrivateIp(ip) {
+  const p = String(ip || '').split('.').map(Number); if (p.length !== 4 || p.some((x) => !Number.isInteger(x) || x < 0 || x > 255)) return false;
+  return p[0] === 10 || p[0] === 127 || (p[0] === 172 && p[1] >= 16 && p[1] <= 31) || (p[0] === 192 && p[1] === 168) || (p[0] === 169 && p[1] === 254) || (p[0] === 100 && p[1] >= 64 && p[1] <= 127) || p[0] === 0 || p[0] >= 224;
+}
+/** Web-shell signs in one request path: 'upload', 'zz', 'cmd' or null. */
+export function webShellKind(path) {
+  if (!path) return null; const p = String(path);
+  if (ZZ_IMPLANT.test(p)) return 'zz'; if (UPLOAD_SCRIPT.test(p)) return 'upload'; if (CMD_PARAM.test(p)) return 'cmd'; return null;
+}
+/** Largest number of distinct shell commands inside any 60-second window of [[t, cmd]]. */
+export function commandBurst(list) {
+  const s = list.filter((x) => x[0] != null).sort((a, b) => a[0] - b[0]); let j = 0, best = 0;
+  for (let i = 0; i < s.length; i++) { while (s[i][0] - s[j][0] > 60e3) j++; best = Math.max(best, new Set(s.slice(j, i + 1).map((x) => x[1])).size); }
+  return best;
+}
+
 /** Analyse pasted or uploaded logs. Returns { findings: [{lv,title,text}], stats }. */
 export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs = [] } = {}) {
   const badIps = { ...extraIps, ...ARTEX_IOCS.ips }; const uaList = [...ARTEX_IOCS.userAgents, ...extraUAs.filter(Boolean).map((u) => new RegExp(u.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'))];
@@ -139,6 +180,8 @@ export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs =
   const consoleRefs = new Set();
   const artifacts = new Set(); const callbacks = new Map(); const aiCalls = new Map(); const toolsByIp = new Map(); const harvest = new Map();
   const dryRun = new Map(); const appChanges = new Map(); const fanOut = new Map();
+  const shells = new Map(); const spawns = []; const credFiles = new Set(); const keysAdded = new Set(); const privs = new Set(); const uploads = new Map();
+  const icsIn = new Map(); const icsBlocked = new Map(); const icsSweep = new Map(); const domHits = new Map();
   for (const line of lines) {
     const r = parseLine(line);
     const ip = r.ip && IPV4.test(r.ip) ? r.ip : null;
@@ -165,6 +208,24 @@ export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs =
     if (ip && r.dst && LATERAL_PORTS.has(r.dport)) { if (!fanOut.has(ip)) fanOut.set(ip, new Set()); fanOut.get(ip).add(r.dst); }
     if (ip && r.signin === 'ok' && failIps.get(ip) && (r.aadsts || aad.AADSTS7000215 + aad.AADSTS7000222 > 0)) okAfterFail.add(ip);
     if (ip && r.app) { if (!appsByIp.has(ip)) appsByIp.set(ip, new Set()); appsByIp.get(ip).add(String(r.app)); }
+    // Intrusion Watch.
+    for (const d of Object.keys(ARTEX_IOCS.attackDomains)) if (low.includes(d)) { domHits.set(d, (domHits.get(d) || 0) + 1); break; }
+    const wk = r.path && r.status && r.status < 400 && webShellKind(r.path);
+    if (wk) { const k = r.path.split('?')[0]; const e = shells.get(k) || { kind: wk, n: 0, posts: 0, ips: new Set() }; e.n++; if (/POST/i.test(r.method || '')) e.posts++; if (ip) e.ips.add(ip); shells.set(k, e); }
+    const isWebReq = !!(r.method && r.path);
+    if (!isWebReq) {
+      const sc = line.match(SHELL_C);
+      if (sc && WEB_RUNTIME.test(line.slice(0, sc.index))) spawns.push([r.t, sc[1].trim().slice(0, 120)]);
+      const cf = line.match(CRED_FILE); if (cf && READ_TOOL.test(line)) credFiles.add(cf[1]);
+      if (KEY_ADDED.test(line)) keysAdded.add(line.trim().slice(0, 140));
+      for (const [name, re] of PRIV_CHECKS) if (re.test(line)) privs.add(name);
+      const wu = line.match(WEBHOOK_UPLOAD); if (wu) uploads.set(wu[1].toLowerCase(), (uploads.get(wu[1].toLowerCase()) || 0) + 1);
+    }
+    if (ip && r.dport != null && ICS_PORTS[r.dport]) {
+      const blocked = r.blocked || /\b(DROP|BLOCK|DENY|REJECT)\b/i.test(line); const proto = ICS_PORTS[r.dport];
+      if (!isPrivateIp(ip)) { const m = blocked ? icsBlocked : icsIn; if (!m.has(ip)) m.set(ip, new Set()); m.get(ip).add(proto); }
+      else if (r.dst) { if (!icsSweep.has(ip)) icsSweep.set(ip, new Set()); icsSweep.get(ip).add(r.dst); }
+    }
   }
   for (const [ua, n] of uaHits) add(4, ARTEX_IOCS.userAgents.some((re) => re.test(ua)) ? 'ARTEX user agent' : 'Known attack-tool user agent', `${n} request${n > 1 ? 's' : ''} with “${ua}”. This is the ARTEX framework or its Norma toolkit probing your service. Block it and check what those requests reached.`);
   for (const [ip, n] of ipHits) add(4, ARTEX_IOCS.ips[ip] ? `Known ARTEX infrastructure: ${ip}` : `Known malicious server: ${ip}`, `${n} line${n > 1 ? 's' : ''} from ${ip} (${badIps[ip]}). Block it at the firewall and review everything it touched.`);
@@ -175,7 +236,7 @@ export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs =
     if (rh.flagged) add(3, `Agent-like request rhythm from ${ip}`, `${rh.cycles} bursts each followed by a 25–31 s pause (${Math.round(rh.share * 100)}% of its long gaps). That “burst, then think” pattern is how AI attack agents such as ARTEX behave.`);
     if (s.ports.size >= 15) {
       const ports = [...s.ports.keys()].sort((a, b) => a - b);
-      const risky = ports.filter((p) => [21, 22, 23, 25, 135, 139, 445, 1433, 3306, 3389, 5432, 5555, 5900, 6379, 8080, 8443, 8787, 9200, 27017].includes(p));
+      const risky = ports.filter((p) => [21, 22, 23, 25, 102, 135, 139, 445, 502, 1433, 3306, 3389, 5432, 5555, 5900, 6379, 8080, 8443, 8787, 9200, 20000, 27017, 44818].includes(p));
       add(s.ports.size >= 100 ? 4 : 3, `Port scan from ${ip}`, `${ip} tried ${ports.length} different ports (${ports.slice(0, 8).join(', ')}${ports.length > 8 ? '…' : ''})${risky.length ? `, including ${risky.slice(0, 6).join(', ')}` : ''}. Someone is mapping your system for a way in — block this address.`);
     }
     if (s.authFails >= 20) {
@@ -200,6 +261,22 @@ export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs =
   if (aad.AADSTS7000215 + aad.AADSTS7000222 >= 5) add(3, 'Application secrets being guessed', `${aad.AADSTS7000215} wrong-secret (AADSTS7000215) and ${aad.AADSTS7000222} expired-secret (AADSTS7000222) errors. ARTEX agents test leaked app secrets this way.`);
   for (const ip of okAfterFail) add(4, `Secret guessed, then accepted: ${ip}`, 'Failed app sign-ins followed by a success from the same address. Treat the application credential as stolen: rotate it now and review what it accessed.');
   for (const [ip, apps] of appsByIp) if (apps.size >= 3) add(3, `One address signing in as ${apps.size} applications`, `${ip} used ${[...apps].slice(0, 5).join(', ')}${apps.size > 5 ? '…' : ''}. That is how stolen app credentials are tried in bulk.`);
+  for (const [d, n] of domHits) add(4, `Known attack server domain: ${d}`, `${n} line${n > 1 ? 's' : ''} mention ${d} (${ARTEX_IOCS.attackDomains[d]}). Find the computer or phone that contacted it, isolate it and block the domain.`);
+  for (const [p, e] of shells) {
+    const strong = e.kind !== 'cmd';
+    add(strong || e.posts ? 4 : 3, `Web shell in use: ${p}`, `${e.n} successful request${e.n > 1 ? 's' : ''}${e.posts ? ` (${e.posts} POST)` : ''}${e.ips.size ? ` from ${[...e.ips].slice(0, 3).join(', ')}` : ''}. ${e.kind === 'upload' ? 'A script is being run from an upload folder, where only pictures and documents belong.' : e.kind === 'zz' ? 'Files named “zz…php” were the implants in Microsoft’s December 2026 CyberStrikeAI cases.' : 'A script is taking shell commands in its address.'} Take the site offline, remove the file, find how it was uploaded, and rotate every password and key on that server.`);
+  }
+  if (spawns.length >= 5) {
+    const burst = commandBurst(spawns);
+    add(burst >= 20 ? 4 : 3, 'Web server running shell commands', `${spawns.length} shells started by a web server, PHP, Java or Node process${burst >= 20 ? `, ${burst} different commands inside one minute` : ''} (e.g. “${spawns[0][1].slice(0, 70)}”). Web apps rarely need a shell; AI attack agents driving a web shell run hundreds of commands an hour. Isolate the server and check its upload folders and deployed code.`);
+  }
+  if (credFiles.size >= 3) add(3, 'Credential and key files being read', `Commands read ${[...credFiles].slice(0, 6).join(', ')}. Intruders look for database passwords, SSH keys and app secrets straight after getting in. If this wasn’t your own admin work, rotate those credentials now — removing a web shell does not undo stolen secrets.`);
+  for (const k of keysAdded) add(4, 'SSH key added (possible back door)', `${k} — attackers add their own key to authorized_keys to get back in later. Check every key in the file and remove any you don’t recognise.`);
+  if (privs.size >= 2) add(3, 'Privilege escalation checks', `${[...privs].join(', ')} ran on this system. After breaking in, attackers test which commands can make them root. Confirm an administrator did this.`);
+  for (const [d, n] of uploads) add(4, `Files sent to a public webhook: ${d}`, `${n} command${n > 1 ? 's' : ''} uploaded files to ${d}. Intruders send stolen data out through public webhook and chat services. Find the server and the file, and treat its contents as leaked.`);
+  for (const [ip, protos] of icsIn) add(4, `Internet traffic reaching industrial controllers from ${ip}`, `${[...protos].join(', ')} traffic from an internet address was allowed through. Iran-linked attackers (TGR-STA-1128 / Cyber Av3ngers) are changing logic and screens on controllers reachable like this. Take PLCs, HMIs and SCADA off the internet, put them behind a VPN, change default passwords and check the controller logic.`);
+  for (const [ip, protos] of icsBlocked) if (!icsIn.has(ip)) add(2, `Industrial protocol probes blocked from ${ip}`, `${[...protos].join(', ')} attempts were blocked. Someone is looking for exposed controllers — keep them off the internet.`);
+  for (const [ip, dsts] of icsSweep) if (dsts.size >= 5) add(3, `Industrial protocol sweep from ${ip}`, `${ip} contacted ${dsts.size} devices on industrial-control ports. Unless it is your engineering workstation or SCADA server, an intruder is mapping your controllers.`);
   if (!F.length) add(1, 'No ARTEX traces found', `${lines.length.toLocaleString('en')} lines from ${byIp.size} addresses checked against ${ARTEX_IOCS.userAgents.length} user-agent patterns, ${Object.keys(ARTEX_IOCS.ips).length} known addresses, TLS fingerprints, request rhythm and sign-in patterns.`);
   return { findings: F.sort((a, b) => b.lv - a.lv), stats: { lines: lines.length, ips: byIp.size } };
 }

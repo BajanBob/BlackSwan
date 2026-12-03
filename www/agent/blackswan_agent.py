@@ -7,6 +7,8 @@ ARTEX Shield (AI attack framework):
         python3 blackswan_agent.py --artex           also scan your own local network for exposed ARTEX consoles
         python3 blackswan_agent.py --logs FILE ...   check web/proxy/sign-in logs for ARTEX traffic
         python3 blackswan_agent.py --secrets PATH .. scan folders and git history for leaked keys
+Intrusion Watch (web shells, post-exploitation, industrial controllers):
+        python3 blackswan_agent.py --webshells PATH  scan web folders for web shells (standard web roots are checked every run)
 Open ports: every run lists the ports this computer listens on and flags risky ones open to the network. and tokens
 Standard library only. Works on Windows, macOS and Linux."""
 import calendar, concurrent.futures, hashlib, ipaddress, json, os, platform, re, socket, ssl, subprocess, sys, time, urllib.request
@@ -164,7 +166,8 @@ def check_remote_tools():
 # ThreatDefence, SOCRadar, Elastic, CERT-In), up to 2026-11-25. Mirrors www/artex.js.
 ARTEX_UA = [re.compile(p, re.I) for p in (r"artex-enrich/\d", r"\bnorma/0\.\d", r"compatible;\s*artex/\d", r"compatible;\s*infra-hunt/\d", r"verify-911-probe/\d", r"artex-pentest/\d", r"\bartex\b")]
 ARTEX_IPS = {"91.92.240.238", "85.11.168.45", "178.16.54.129", "31.77.229.35", "199.19.77.84", "65.87.223.26", "157.22.126.128",
-             "144.172.64.60", "144.172.64.99", "144.172.64.128", "38.244.50.120", "154.64.252.77", "183.1.65.106", "95.169.20.166", "203.190.1.60", "43.240.29.11"}
+             "144.172.64.60", "144.172.64.99", "144.172.64.128", "38.244.50.120", "154.64.252.77", "183.1.65.106", "95.169.20.166", "203.190.1.60", "43.240.29.11",
+             "2.26.80.51", "78.47.123.137"}  # CyberStrikeAI Linux intrusions (Microsoft, 1 Dec 2026)
 ARTEX_JA4 = {"t13d3013h1_1d37bd780c83_8537cf56674e", "t13d3013h2_1d37bd780c83_8537cf56674e", "t13d3014h1_1d37bd780c83_5ae85263eb3b"}
 ARTEX_IMAGES = ("tomicdd/artex", "congdonglinux/artex")
 ARTEX_SHA256 = "d5070f52262effe216b840711343bff8f2787f39208d887d8dfd9c673f8d1573"
@@ -180,6 +183,101 @@ TOOL_UA = (("curl", r"\bcurl/"), ("wget", r"\bwget/"), ("Python", r"python-reque
            ("Nuclei", r"nuclei"), ("Nmap", r"nmap"), ("sqlmap", r"sqlmap"), ("ffuf", r"\bffuf\b"), ("gobuster", r"gobuster"),
            ("Nikto", r"nikto"), ("zgrab", r"zgrab"), ("PowerShell", r"WindowsPowerShell"))
 LATERAL_PORTS = {135, 445, 3389, 5985, 5986}
+
+# ---------------------------------------------------------------- Intrusion Watch (mirrors www/artex.js)
+# Microsoft Threat Intelligence, 1 Dec 2026 (CyberStrikeAI / ARTEX-fork Linux intrusions); Unit 42, 24 Nov 2026 (AI agents after
+# web-shell break-ins); Unit 42 / The Hacker News, 3 Dec 2026 (TGR-STA-1128 attacks on water and energy controllers).
+ATTACK_DOMAINS = {"internet-money.xyz": "CyberStrikeAI console (Microsoft)", "p9a.xyz": "TZRat Android trojan control server (ESET)"}
+WEBSHELL_SHA256 = {"9c70b61a4c0da2dd6d8c998a52c7b60c9d4005e2e36e658e94af9f18fb4f13f1": "PHP web shell from Microsoft's CyberStrikeAI report"}
+SCRIPT_EXT = r"(?:php\d?|phtml|phar|jspx?|aspx?|ashx|cfm)"
+WEBSHELL_REQ = re.compile(r'"(GET|POST|HEAD) (\S*?(?:/(?:uploads?|images?|img|attachments?|tmp|temp)/[^?\s#]*\.' + SCRIPT_EXT + r'|/zz[\w.-]*\.php\d?|\.' + SCRIPT_EXT + r'\?(?:\S*&)?(?:cmd|exec|command|execute|shell|run)=)\S*) HTTP/[\d.]+"\s+([23]\d\d)\b', re.I)
+WEB_RUNTIME = re.compile(r"\b(php-fpm[\w.]*|php-cgi|httpd|apache2|nginx|w3wp|weblogic|tomcat\w*|java|node|next-server|www-data)\b", re.I)
+SHELL_C = re.compile(r"\b(?:/(?:usr/)?bin/)?(?:ba|da|z|k)?sh\s+-c\s+(.{1,300})", re.I)
+CRED_FILE = re.compile(r"(?:^|[\s/\"'=:])(wp-config\.php|credentials\.php|db\.inc(?:\.php)?|SerializedSystemIni\.dat|mysql\.sql-auth\.json|proftpdpasswd|authorized_keys|id_rsa(?!\.pub)|id_ed25519(?!\.pub)|id_ecdsa(?!\.pub)|\.netrc|\.pgpass|\.my\.cnf|\.env|DB_PASSWORD)\b", re.I)
+READ_TOOL = re.compile(r"\b(cat|grep|egrep|rg|find|head|tail|less|more|strings|base64|xxd|cp|scp|tar|zip|awk|sed)\s")
+KEY_ADDED = re.compile(r">>?\s*[\"']?\S*\.ssh/authorized_keys\b|ssh-(?:rsa|ed25519)\s+\S+[^\n]*>>\s*\S*authorized_keys", re.I)
+PRIV_CHECKS = (("sudo -l", re.compile(r"\bsudo\s+(?:-n\s+)?-l\b|\bsudo\s+-ln\b")), ("pkexec", re.compile(r"\bpkexec\b")),
+               ("SUID search", re.compile(r"\bfind\s+/\S*\s.*-perm\s+[-/]?(?:4000|u=s|-u=s|\+s)\b")), ("sudoedit", re.compile(r"\bsudoedit\s+-s\b")),
+               ("capabilities", re.compile(r"\bgetcap\s+-r\s+/")))
+WEBHOOK_UPLOAD = re.compile(r"\b(?:curl|wget)\b[^\n]*(?:-F\s*[\"']?[\w-]*=@|--form\s+[\"']?[\w-]*=@|--data-binary\s+[\"']?@|-d\s+[\"']?@|-T\s+\S|--upload-file|--post-file)[^\n]*?\b(webhook\.site|discord(?:app)?\.com/api/webhooks|hooks\.slack\.com|api\.telegram\.org|ntfy\.sh|pipedream\.net|requestbin|transfer\.sh)", re.I)
+ICS_PORTS = {102: "Siemens S7", 502: "Modbus", 1911: "Niagara Fox", 1962: "PCWorx", 2404: "IEC 60870-5-104", 4840: "OPC UA", 4911: "Niagara Fox (TLS)",
+             9600: "Omron FINS", 18245: "GE SRTP", 20000: "DNP3", 20256: "Unitronics PCOM", 44818: "EtherNet/IP (CIP)", 47808: "BACnet"}
+WEB_ROOTS = ["/var/www", "/srv/www", "/srv/http", "/usr/share/nginx/html", "/opt/lampp/htdocs", r"C:\inetpub\wwwroot", r"C:\xampp\htdocs"]
+WEBSHELL_CODE = (
+    ("CRITICAL", "runs commands sent in the web request", re.compile(r"\b(system|exec|shell_exec|passthru|popen|proc_open|assert|eval|pcntl_exec)\s*\(\s*(?:base64_decode\s*\(\s*)?(?:stripslashes\s*\(\s*)?\$_(GET|POST|REQUEST|COOKIE|SERVER)\b", re.I)),
+    ("CRITICAL", "runs commands sent in the web request (Java)", re.compile(r"Runtime\.getRuntime\(\)\.exec\(\s*request\.getParameter|new\s+ProcessBuilder\([^)]*request\.getParameter")),
+    ("CRITICAL", "runs commands sent in the web request (.NET)", re.compile(r"Process\.Start\([^)]*Request(?:\.Form|\.QueryString|\.Params|\[)", re.I)),
+    ("HIGH", "hides its code (eval of decoded or decompressed text)", re.compile(r"\beval\s*\(\s*(?:base64_decode|gzinflate|gzuncompress|str_rot13|hex2bin)\s*\(", re.I)),
+)
+
+def is_private_ip(ip):
+    try:
+        a = ipaddress.ip_address(ip)
+        return a.is_private or a.is_loopback or a.is_link_local or a.is_multicast or a.is_reserved or a.is_unspecified or ip.startswith("100.")
+    except Exception:
+        return False
+
+def check_webshells(paths):
+    """Read-only scan of web folders for web shells: known hashes, scripts in upload folders, zz*.php implants, request-to-command code."""
+    roots = [os.path.abspath(p) for p in paths if os.path.isdir(p)]
+    if not roots:
+        return
+    n = 0
+    for base in roots:
+        for root, dirs, files in os.walk(base):
+            if root[len(base):].count(os.sep) >= 10:
+                dirs[:] = []
+                continue
+            dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "vendor")]
+            in_upload = re.search(r"[\\/](uploads?|images?|img|attachments?|tmp|temp)([\\/]|$)", root[len(base):], re.I)
+            for fn in files:
+                if not re.search(r"\." + SCRIPT_EXT + r"$", fn, re.I):
+                    continue
+                p = os.path.join(root, fn)
+                try:
+                    if os.path.getsize(p) > 2_000_000:
+                        continue
+                    with open(p, "rb") as f:
+                        raw = f.read()
+                except Exception:
+                    continue
+                n += 1
+                h = hashlib.sha256(raw).hexdigest()
+                if h in WEBSHELL_SHA256:
+                    alert("CRITICAL", f"Known web shell {p} ({WEBSHELL_SHA256[h]}). Take the site offline, remove it and rotate every key on this server")
+                    continue
+                txt = raw.decode("utf-8", "ignore")
+                hit = next(((lv, why) for lv, why, rx in WEBSHELL_CODE if rx.search(txt)), None)
+                if hit:
+                    alert(hit[0], f"Possible web shell {p}: {hit[1]}. If you didn't write it, remove it, find how it got there and rotate the server's passwords and keys")
+                elif re.match(r"zz[\w.-]*\.php\d?$", fn, re.I):
+                    alert("HIGH", f"'zz' PHP file {p} - Microsoft saw zz-prefixed PHP implants in the December 2026 CyberStrikeAI intrusions. Check who created it")
+                elif in_upload:
+                    alert("HIGH", f"Script in an upload folder: {p}. Upload folders should only hold pictures and documents; block script execution there")
+    print(f"Web-shell scan: {n} script files checked in {', '.join(roots)}")
+
+def check_server_persistence():
+    """Linux/macOS: recently changed SSH authorized_keys and scheduled tasks owned by web-server accounts (read-only)."""
+    if platform.system() == "Windows":
+        return
+    homes = ["/root"]
+    try:
+        homes += [os.path.join("/home", d) for d in os.listdir("/home")]
+    except Exception:
+        pass
+    for h in homes:
+        ak = os.path.join(h, ".ssh", "authorized_keys")
+        try:
+            age = (time.time() - os.path.getmtime(ak)) / 86400
+            if age < 7:
+                alert("MEDIUM", f"{ak} changed {age:.1f} days ago - attackers add their own SSH key to get back in. Check every key in it")
+        except Exception:
+            pass
+    for acct in ("www-data", "apache", "nginx", "http", "wwwrun", "tomcat"):
+        for d in ("/var/spool/cron/crontabs", "/var/spool/cron"):
+            f = os.path.join(d, acct)
+            if os.path.isfile(f):
+                alert("HIGH", f"The web-server account '{acct}' has scheduled tasks ({f}). Intruders use web accounts' crontabs to keep beacons running; check it")
 
 def local_ipv4():
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -310,6 +408,7 @@ def rhythm(times):
 def check_artex_logs(paths):
     by_ip, fails, ports = {}, {}, {}
     artifacts, callbacks, ai_calls, tools, harvest, fan = set(), {}, {}, {}, {}, {}
+    shells, spawns, creds, keys, privs, uploads, ics_in, ics_sweep, doms = {}, [], set(), set(), set(), {}, {}, {}, {}
     ua_hits = ip_hits = 0
     n = 0
     for path in paths:
@@ -360,6 +459,39 @@ def check_artex_logs(paths):
                     dst = re.search(r"DST=(\d{1,3}(?:\.\d{1,3}){3})", line) or re.search(r"\b(?:DROP|ALLOW|BLOCK|DENY)\s+(?:TCP|UDP)\s+\S+\s+(\S+)", line, re.I)
                     if dst and int(fw.group(2)) in LATERAL_PORTS:
                         fan.setdefault(fw.group(1), set()).add(dst.group(1))
+                for d in ATTACK_DOMAINS:
+                    if d in low:
+                        doms[d] = doms.get(d, 0) + 1
+                ws = WEBSHELL_REQ.search(line)
+                if ws:
+                    k = ws.group(2).split("?")[0]
+                    shells[k] = shells.get(k, 0) + 1
+                elif not re.search(r'"(?:GET|POST|HEAD|PUT|DELETE|OPTIONS|PATCH) \S+ HTTP/', line):
+                    sc = SHELL_C.search(line)
+                    if sc and WEB_RUNTIME.search(line[:sc.start()]):
+                        spawns.append((t, sc.group(1).strip()[:120]))
+                    cf = CRED_FILE.search(line)
+                    if cf and READ_TOOL.search(line):
+                        creds.add(cf.group(1))
+                    if KEY_ADDED.search(line):
+                        keys.add(line.strip()[:140])
+                    for name, rx in PRIV_CHECKS:
+                        if rx.search(line):
+                            privs.add(name)
+                    wu = WEBHOOK_UPLOAD.search(line)
+                    if wu:
+                        uploads[wu.group(1).lower()] = uploads.get(wu.group(1).lower(), 0) + 1
+                if fw and int(fw.group(2)) in ICS_PORTS:
+                    src, proto = fw.group(1), ICS_PORTS[int(fw.group(2))]
+                    if not is_private_ip(src):
+                        blocked = bool(re.search(r"\b(DROP|BLOCK|DENY|REJECT)\b", line, re.I))
+                        ics_in.setdefault(src, [set(), blocked])[0].add(proto)
+                        if not blocked:
+                            ics_in[src][1] = False
+                    else:
+                        dst = re.search(r"DST=(\d{1,3}(?:\.\d{1,3}){3})", line)
+                        if dst:
+                            ics_sweep.setdefault(src, set()).add(dst.group(1))
                 if ip and re.search(r'(login|signin|auth|token|password|reset|oauth)\S*\s+HTTP/[\d.]+"\s+(401|403|429)\b|AADSTS7000215|AADSTS7000222|"status"\s*:\s*(401|403|429)', line, re.I):
                     fails[ip] = fails.get(ip, 0) + 1
     if ua_hits > 5 or ip_hits > 5:
@@ -396,7 +528,36 @@ def check_artex_logs(paths):
     for ip, dsts in fan.items():
         if len(dsts) >= 10:
             alert("CRITICAL", f"Lateral movement from {ip}: reached {len(dsts)} machines on remote-management, file-sharing or remote-desktop ports. Isolate it now")
-    print(f"Checked {n} log lines from {len(by_ip)} addresses for ARTEX traces")
+    for d, c in doms.items():
+        alert("CRITICAL", f"Known attack server domain {d} ({ATTACK_DOMAINS[d]}) in {c} lines - find and isolate the device that contacted it")
+    for p, c in shells.items():
+        alert("CRITICAL", f"Web shell in use: {p} answered {c} request(s). Take the site offline, remove the file and rotate every key on that server")
+    if len(spawns) >= 5:
+        spawns.sort(key=lambda x: x[0] or 0)
+        burst, j = 0, 0
+        timed = [s for s in spawns if s[0] is not None]
+        for i in range(len(timed)):
+            while timed[i][0] - timed[j][0] > 60:
+                j += 1
+            burst = max(burst, len({c for _, c in timed[j:i + 1]}))
+        alert("CRITICAL" if burst >= 20 else "HIGH", f"Web server running shell commands: {len(spawns)} shells started by web/PHP/Java/Node processes" + (f", {burst} different commands in one minute" if burst >= 20 else "") + ". Isolate the server and check upload folders and deployed code")
+    if len(creds) >= 3:
+        alert("HIGH", f"Credential and key files being read: {', '.join(sorted(creds)[:6])}. If this wasn't admin work, rotate those credentials now")
+    for k in keys:
+        alert("CRITICAL", f"SSH key added (possible back door): {k}")
+    if len(privs) >= 2:
+        alert("HIGH", f"Privilege escalation checks ran: {', '.join(sorted(privs))}. Confirm an administrator did this")
+    for d, c in uploads.items():
+        alert("CRITICAL", f"Files sent to a public webhook ({d}) by {c} command(s) - treat that data as leaked")
+    for src, (protos, blocked) in ics_in.items():
+        if blocked:
+            alert("MEDIUM", f"Industrial protocol probes blocked from {src}: {', '.join(sorted(protos))}. Keep controllers off the internet")
+        else:
+            alert("CRITICAL", f"Internet traffic reaching industrial controllers from {src}: {', '.join(sorted(protos))}. Take PLCs/HMIs off the internet, put them behind a VPN and check their logic")
+    for src, dsts in ics_sweep.items():
+        if len(dsts) >= 5:
+            alert("HIGH", f"Industrial protocol sweep from {src}: {len(dsts)} controllers contacted. Unless it is your engineering workstation, an intruder is mapping them")
+    print(f"Checked {n} log lines from {len(by_ip)} addresses for ARTEX and intrusion traces")
 
 SECRET_PATTERNS = [
     ("AWS access key", r"\b(AKIA|ASIA)[0-9A-Z]{16}\b"),
@@ -468,6 +629,7 @@ RISKY_PORTS = {21: "FTP (passwords sent in clear)", 23: "Telnet (passwords sent 
                3306: "MySQL database", 3389: "Remote Desktop", 5432: "PostgreSQL database", 5555: "Android debugging (ADB)", 5900: "VNC remote desktop",
                5985: "Windows remote management", 6379: "Redis database", 8787: "ARTEX attack console", 9200: "Elasticsearch", 11211: "Memcached",
                27017: "MongoDB database", 22: "SSH remote login"}
+RISKY_PORTS.update({p: f"industrial controller protocol {name}" for p, name in ICS_PORTS.items()})
 
 def listening_ports():
     """[(address, port, process)] for TCP ports this computer listens on."""
@@ -515,7 +677,7 @@ def check_open_ports():
     print(f"This computer listens on {len(ports)} TCP ports ({len(exposed)} reachable from the network)")
     for a, p, pr in exposed:
         if p in RISKY_PORTS:
-            level = "CRITICAL" if p in (2375, 8787, 5555, 23) else "HIGH" if p in (3389, 445, 5900, 21, 6379, 27017, 9200, 11211) else "MEDIUM"
+            level = "CRITICAL" if p in (2375, 8787, 5555, 23) or p in ICS_PORTS else "HIGH" if p in (3389, 445, 5900, 21, 6379, 27017, 9200, 11211) else "MEDIUM"
             alert(level, f"Port {p} ({RISKY_PORTS[p]}) is open to the network on {a}{' by ' + pr if pr else ''}. Close it or limit it with the firewall unless you need it")
         else:
             alert("INFO", f"Port {p} open to the network on {a}{' by ' + pr if pr else ''}")
@@ -545,6 +707,8 @@ def main():
     check_remote_tools()
     check_artex_local()
     check_open_ports()
+    check_webshells(WEB_ROOTS + args_after("--webshells"))
+    check_server_persistence()
     if "--artex" in sys.argv:
         check_artex_lan()
     if "--logs" in sys.argv:
@@ -567,13 +731,14 @@ BlackSwan host agent - read-only security checks for this computer
   2  Check this computer and scan my network for ARTEX attack consoles
   3  Check log files for ARTEX and other attack traffic
   4  Scan a folder for leaked passwords, keys and tokens
+  5  Scan a web folder for web shells
   Q  Quit
 """
 
 def interactive():
     """Double-clicked (no arguments): show a menu instead of running and closing at once."""
     print(MENU)
-    choice = input("Choose 1-4 and press Enter: ").strip().lower()
+    choice = input("Choose 1-5 and press Enter: ").strip().lower()
     if choice in ("q", ""):
         return False
     extra = {"1": [] if os.path.exists(BASE) else ["--baseline"], "2": ["--artex"]}.get(choice)
@@ -583,8 +748,11 @@ def interactive():
     elif choice == "4":
         folder = input("Drag a folder here (or type its path), then press Enter: ").strip().strip('"')
         extra = ["--secrets", folder or "."]
+    elif choice == "5":
+        folder = input("Drag your website folder here (or type its path), then press Enter: ").strip().strip('"')
+        extra = ["--webshells", folder or "."]
     if extra is None:
-        print("Please choose 1, 2, 3 or 4.")
+        print("Please choose 1, 2, 3, 4 or 5.")
         return True
     sys.argv[1:] = extra
     return True
