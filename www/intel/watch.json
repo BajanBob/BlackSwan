@@ -2,6 +2,96 @@
   "about": "BlackSwan curated watch list: new threat actors, AI attack tools and campaigns. Updated by BlackSwan's daily research agent and by hand. Each item: date (YYYY-MM-DD), level (2 caution, 3 danger, 4 critical), title, actor, summary, source (URL), iocs {ips, domains, userAgents}.",
   "items": [
     {
+      "iocs": {
+        "ips": [
+          "141.11.164.153"
+        ],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-03",
+      "level": 3,
+      "title": "Iran-linked group escalates attacks on water and energy control systems",
+      "actor": "TGR-STA-1128 (Cyber Av3ngers, Bauxite, Hydro Kitten, UNC5691)",
+      "summary": "An IRGC-linked group is breaking into internet-exposed industrial controllers at US and UK water and energy sites, changing their logic and screens, and probing FortiGate firewalls in the Middle East. Take controllers off the internet, change default passwords and watch for unexpected logic changes.",
+      "source": "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-03",
+      "level": 2,
+      "title": "Fake Manage My Health $75 refund emails steal card details in New Zealand",
+      "actor": "Unknown scammers",
+      "summary": "Emails offering a $75 refund lead to a copy of the Manage My Health site that asks for a phone code and card details. The service never emails about refunds or payments. Do not click; if you entered card details or a bank code, call your bank now and report the email to NCSC NZ.",
+      "source": "https://www.odt.co.nz/news/national/manage-my-health-scam-posing-as-75-refund-q8aos6pk"
+    },
+    {
+      "iocs": {
+        "ips": [
+          "38.22.89.117"
+        ],
+        "domains": [
+          "v3.p9a.xyz",
+          "v5.p9a.xyz"
+        ],
+        "userAgents": []
+      },
+      "date": "2026-12-02",
+      "level": 3,
+      "title": "TZRat Android malware secretly streams phone screens and steals passcodes",
+      "actor": "Unattributed (likely Chinese-speaking)",
+      "summary": "ESET found an Android remote-control trojan aimed at users in Romania and the UAE. It abuses accessibility access, hides behind fake update screens, records keystrokes and the lock-screen code, and resists removal. Install apps only from Google Play and never grant accessibility access to unknown apps.",
+      "source": "https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-02",
+      "level": 3,
+      "title": "Telegram and WhatsApp warn: update older iPhones now",
+      "actor": "Unattributed (linked to DarkSword and Coruna iOS exploit kits)",
+      "summary": "Both apps report attacks on outdated iOS, where just opening a web page may be enough to infect an iPhone. WhatsApp may sign out at-risk users until they update. Install the latest iOS update today; if your iPhone cannot update, avoid unknown links.",
+      "source": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/"
+    },
+    {
+      "iocs": {
+        "ips": [
+          "2.26.80.51",
+          "78.47.123.137"
+        ],
+        "domains": [
+          "internet-money.xyz"
+        ],
+        "userAgents": []
+      },
+      "date": "2026-12-01",
+      "level": 3,
+      "title": "AI attack tools used to break into an ISP and seven other organisations on Linux",
+      "actor": "Unattributed (CyberStrikeAI and ARTEX fork \"Hounded\")",
+      "summary": "Microsoft says attackers using CyberStrikeAI, then a renamed ARTEX copy, read an ISP's customer records within 7 minutes and planted web shells on three more servers in 13. Government, rail, retail and universities were also hit. Patch web apps, keep secrets out of config files and rotate keys after any break-in.",
+      "source": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-01",
+      "level": 3,
+      "title": "React2Keys: AI-assisted campaign stole 50,000 cloud and AI keys from 19,000 servers",
+      "actor": "Unidentified (CloudSEK \"React2Keys\")",
+      "summary": "An attacker used AI agents to find new websites, exploit the React2Shell flaw and steal cloud, AI, payment and GitHub keys from over 19,000 servers in ten days, then spent victims' cloud credit on more attacks. Patch React and Next.js, then revoke and rotate every key on affected servers.",
+      "source": "https://www.techradar.com/pro/security/an-ai-assisted-hacking-campaign-stole-over-50-000-logins-from-19-000-servers-in-10-days"
+    },
+    {
       "date": "2026-11-26",
       "level": 3,
       "title": "Thousands of exposed AI hacking servers now probing the internet",
