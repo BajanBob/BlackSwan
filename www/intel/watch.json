@@ -3,6 +3,48 @@
   "items": [
     {
       "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-03",
+      "level": 3,
+      "title": "Huntress: device-code phishing plants rogue devices in 305 Microsoft 365 organisations",
+      "actor": "Unattributed (similar to Storm-2372)",
+      "summary": "Fake Adobe-protected NDA emails trick people into entering a code on the real Microsoft sign-in page, letting attackers register their own device and keep access to email, OneDrive and SharePoint even after a password reset. Never enter a sign-in code you did not request; admins should remove rogue devices before resetting passwords.",
+      "source": "https://www.huntress.com/blog/device-code-phishing-m365-registrations"
+    },
+    {
+      "iocs": {
+        "ips": [
+          "85.202.161.25",
+          "45.249.89.172"
+        ],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-03",
+      "level": 3,
+      "title": "Sophos: ARTEX AI campaign hit about 100 banks and payment firms, mostly in Southeast Asia",
+      "actor": "Unattributed ARTEX operator",
+      "summary": "An attacker used the ARTEX AI framework to break into roughly 100 organisations, about 80% in finance and payments (many in Indonesia and Southeast Asia), via SQL injection, exposed servers and leaked secrets. Patch web apps, lock down databases, rotate secrets in code history and watch for unusual outbound traffic.",
+      "source": "https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-03",
+      "level": 3,
+      "title": "Bronze Sandcastle spied on governments in 23 countries using GitHub to control malware",
+      "actor": "Bronze Sandcastle (Operation ShadowCloud; linked to FamousSparrow)",
+      "summary": "A China-aligned espionage group ran a two-year campaign against governments, political parties and suppliers in Asia, Africa and the Americas, hiding control traffic in GitHub, SharePoint and Ably. Organisations should check for unexpected GitHub or Ably traffic from servers and for side-loaded DLLs in program folders.",
+      "source": "https://www.securityweek.com/github-history-exposes-two-years-of-chinese-espionage-orders/"
+    },
+    {
+      "iocs": {
         "ips": [
           "141.11.164.153"
         ],
@@ -28,6 +70,19 @@
       "actor": "Unknown scammers",
       "summary": "Emails offering a $75 refund lead to a copy of the Manage My Health site that asks for a phone code and card details. The service never emails about refunds or payments. Do not click; if you entered card details or a bank code, call your bank now and report the email to NCSC NZ.",
       "source": "https://www.odt.co.nz/news/national/manage-my-health-scam-posing-as-75-refund-q8aos6pk"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-02",
+      "level": 3,
+      "title": "Godfather Tech Android toolkit impersonates 182 banks in 56 countries",
+      "actor": "Godfather Tech (Telegram seller)",
+      "summary": "A fraud kit sold on Telegram spreads fake Chrome, Google Play and TradingView apps that take over Android phones, steal PINs, bank logins and SMS codes, and hide transfers behind a black screen. Only install apps from the official store and never grant accessibility access to apps from links.",
+      "source": "https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal"
     },
     {
       "iocs": {
@@ -59,6 +114,19 @@
       "actor": "Unattributed (linked to DarkSword and Coruna iOS exploit kits)",
       "summary": "Both apps report attacks on outdated iOS, where just opening a web page may be enough to infect an iPhone. WhatsApp may sign out at-risk users until they update. Install the latest iOS update today; if your iPhone cannot update, avoid unknown links.",
       "source": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-01",
+      "level": 3,
+      "title": "\"I See You\" kit: 818 fake US bank and credit union sites steal logins",
+      "actor": "Unknown phishing-kit operator (KELA \"ICU\")",
+      "summary": "Texts and emails warn of \"unusual wire activity\" and link to fake login pages, mostly on .icu domains, copying more than 170 US banks and credit unions. Your bank will never ask you to confirm a transfer through a link: open the bank app or call the number on your card.",
+      "source": "https://www.kelacyber.com/blog/818-fake-us-banking-sites-pre-holiday-phishing-campaign-exposed/"
     },
     {
       "iocs": {
