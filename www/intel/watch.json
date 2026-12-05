@@ -3,6 +3,63 @@
   "items": [
     {
       "iocs": {
+        "ips": [
+          "91.219.238.66"
+        ],
+        "domains": [
+          "gskill.cfd",
+          "privatel11ayer.com"
+        ],
+        "userAgents": []
+      },
+      "date": "2026-12-04",
+      "level": 3,
+      "title": "G.SKILL website hacked to hand out backdoored lighting-control software",
+      "actor": "Unattributed",
+      "summary": "Attackers changed download links on G.SKILL's official site so its Trident Z Lighting Control installer secretly adds a backdoor that lets them run commands on Windows PCs. Don't download G.SKILL software for now. If you installed it recently, disconnect the PC, scan it, change passwords from another device, and consider reinstalling Windows.",
+      "source": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-04",
+      "level": 3,
+      "title": "Critical TeamCity flaw targeted to hijack build servers' agents",
+      "actor": "Unattributed",
+      "summary": "Attackers are already trying to exploit CVE-2026-136858 in self-hosted JetBrains TeamCity, which lets them pose as a trusted build agent and receive build jobs and secrets. Update to 2026.1.7, 2026.2.3 or 2026.3 (or install the security patch plugin) now, and rotate credentials used in builds if you see suspicious agent tokens.",
+      "source": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-03",
+      "level": 2,
+      "title": "Japan: fake Anti-Phishing Council emails push a malicious phone app",
+      "actor": "Unattributed",
+      "summary": "Emails pretending to come from the Council of Anti-Phishing Japan offer an app to \"prevent phishing damage\", but the app is malicious. The council never sends apps or asks you to install one. Don't open links in these emails or install anything, and report them to the council.",
+      "source": "https://www.antiphishing.jp/news/info/alert_apcphish.html"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-03",
+      "level": 2,
+      "title": "Lunex Stealer hits European hotels with a fake Google Translate extension",
+      "actor": "Lunex Stealer (malware-as-a-service)",
+      "summary": "A for-hire info-stealer aimed at European hospitality firms disables security software and installs a fake Google Translate browser extension to steal saved passwords, cookies, cards and crypto wallets. Remove unfamiliar browser extensions, be wary of unexpected script attachments, and never paste \"fix\" commands from web pages.",
+      "source": "https://www.threatdown.com/blog/lunex-stealer/"
+    },
+    {
+      "iocs": {
         "ips": [],
         "domains": [],
         "userAgents": []
@@ -114,6 +171,25 @@
       "actor": "Unattributed (linked to DarkSword and Coruna iOS exploit kits)",
       "summary": "Both apps report attacks on outdated iOS, where just opening a web page may be enough to infect an iPhone. WhatsApp may sign out at-risk users until they update. Install the latest iOS update today; if your iPhone cannot update, avoid unknown links.",
       "source": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [
+          "buggergame.onl",
+          "rateclue.com",
+          "simpol.info",
+          "voltolse.com",
+          "tefhvibe.com"
+        ],
+        "userAgents": []
+      },
+      "date": "2026-12-01",
+      "level": 3,
+      "title": "3,500 fake game-cheat pages on Hugging Face and GitHub spread a password stealer",
+      "actor": "Unattributed",
+      "summary": "Fake \"verified\" game-cheat downloads on Hugging Face and GitHub trick gamers into pasting a command or running an installer that steals browser passwords, cookies, Steam and Roblox sessions. Never paste install commands into Win+R or PowerShell. If you ran one, disconnect, then change passwords and sign out other sessions from a clean device.",
+      "source": "https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/"
     },
     {
       "iocs": {
