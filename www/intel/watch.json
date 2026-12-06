@@ -3,6 +3,86 @@
   "items": [
     {
       "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": [
+          "artex-auth-pentest"
+        ]
+      },
+      "date": "2026-12-05",
+      "level": 3,
+      "title": "FBI: attackers use autonomous AI agents against governments, police and infrastructure",
+      "actor": "Multiple actors using ARTEX and similar agentic frameworks",
+      "summary": "The FBI warns that since October attackers worldwide have used AI agents such as ARTEX to run most steps of a break-in automatically, from scanning to stealing data. Organisations should reduce exposed services, use phishing-resistant MFA, rate-limit APIs, and watch for bursts of automated logins or user agents containing \"artex\".",
+      "source": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-05",
+      "level": 2,
+      "title": "UltraMob spyware hid in Apple's App Store and fake Italian phone-carrier sites",
+      "actor": "UltraMob (attributed to Robco SpA / MKV Srls)",
+      "summary": "A commercial spyware posed as the iPhone app \"MySupport\" for six months and, on Android, as a \"Smart Scan\" app pushed by fake TIM, Vodafone, WindTre and other carrier pages. It can record audio, track location and read chats. Delete unknown support apps, never install APKs from links, and don't run Shortcuts or redeem codes from strangers.",
+      "source": "https://osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-04",
+      "level": 3,
+      "title": "Woolworths breach: expect scams targeting up to 14 million Australians",
+      "actor": "Unidentified cyber criminals",
+      "summary": "Criminals accessed Woolworths' customer database holding about 14 million records with names, birth dates, addresses, emails, phone numbers and Everyday Rewards card numbers. Expect convincing fake Woolworths or Everyday Rewards emails, texts and calls. Woolworths never asks for passwords or bank details; don't click message links, use the official app or Customer Hub instead.",
+      "source": "https://woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [
+          "multirbx.pro",
+          "multiroblox.cc",
+          "rbxmulti.app",
+          "rbxmulti.guru",
+          "omnirbx.cc",
+          "bloxshade.vip",
+          "robloxmulti.pro",
+          "rbxnity.com",
+          "romulti.app",
+          "rbxroblox.net"
+        ],
+        "userAgents": []
+      },
+      "date": "2026-12-04",
+      "level": 3,
+      "title": "820 YouTube videos push Roblox tools that are password-stealing Chrome extensions",
+      "actor": "Unattributed",
+      "summary": "Videos on 253 YouTube channels promote Roblox multi-account, shader and copying tools that are really malicious Chrome extensions stealing cookies, passwords, card numbers and crypto recovery phrases from email, social, AI and Roblox accounts. Only install extensions from the Chrome Web Store, avoid game hacks, and remove unknown extensions.",
+      "source": "https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/"
+    },
+    {
+      "iocs": {
+        "ips": [
+          "5.39.253.206"
+        ],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-04",
+      "level": 2,
+      "title": "China-linked spies hit Russian and Belarusian organisations with EAGERBEE backdoor",
+      "actor": "CoughingDown (EAGERBEE, ShadowRelay, PhantomNet)",
+      "summary": "Kaspersky found dozens of government, science, education and business organisations in Russia and Belarus infected with backdoors that let attackers spy and run commands; a separate attack hijacked ViPNet software updates. Organisations should check servers for unknown services and side-loaded DLLs and verify software updates.",
+      "source": "https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/"
+    },
+    {
+      "iocs": {
         "ips": [
           "91.219.238.66"
         ],
@@ -31,6 +111,19 @@
       "actor": "Unattributed",
       "summary": "Attackers are already trying to exploit CVE-2026-136858 in self-hosted JetBrains TeamCity, which lets them pose as a trusted build agent and receive build jobs and secrets. Update to 2026.1.7, 2026.2.3 or 2026.3 (or install the security patch plugin) now, and rotate credentials used in builds if you see suspicious agent tokens.",
       "source": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-03",
+      "level": 2,
+      "title": "India: fake card-service apps steal bank OTPs and forward calls to fraudsters",
+      "actor": "Unattributed",
+      "summary": "Bank-branded pages offering card services get Android users to install a fake app that shows false update screens, steals card details and SMS one-time codes, and secretly forwards calls so fraudsters can approve payments. Never install banking apps from links, check call forwarding (dial ##002#), and call your bank on its official number.",
+      "source": "https://www.cloudsek.com/blog/fake-card-service-android-apps-target-indian-bank-customers"
     },
     {
       "iocs": {
