@@ -4,6 +4,21 @@
     {
       "iocs": {
         "ips": [],
+        "domains": [
+          "wtechnote.org"
+        ],
+        "userAgents": []
+      },
+      "date": "2026-12-07",
+      "level": 2,
+      "title": "Patchwork spies hit 123 organisations, mostly Pakistani government, with BADNEWS backdoor",
+      "actor": "Patchwork (Dropping Elephant), India-nexus",
+      "summary": "Group-IB says Patchwork sent spear-phishing from hijacked real mailboxes, with password-protected RAR files hiding a shortcut that installs the BADNEWS spy backdoor, and also password-sprayed mailboxes. Targets include governments, ISPs and telecoms in Pakistan, China and Sri Lanka. Be wary of archives with the password in the email and use MFA on mail.",
+      "source": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html"
+    },
+    {
+      "iocs": {
+        "ips": [],
         "domains": [],
         "userAgents": [
           "artex-auth-pentest"
@@ -28,6 +43,19 @@
       "actor": "UltraMob (attributed to Robco SpA / MKV Srls)",
       "summary": "A commercial spyware posed as the iPhone app \"MySupport\" for six months and, on Android, as a \"Smart Scan\" app pushed by fake TIM, Vodafone, WindTre and other carrier pages. It can record audio, track location and read chats. Delete unknown support apps, never install APKs from links, and don't run Shortcuts or redeem codes from strangers.",
       "source": "https://osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-05",
+      "level": 3,
+      "title": "Veeam MSP backup console and OpenEMR medical-records flaws under active attack",
+      "actor": "Unknown actors",
+      "summary": "Canada's Cyber Centre says attackers exploit two critical Veeam Service Provider Console flaws used by IT service providers, and VulnCheck saw over 1,000 attacks on OpenEMR patient-record systems. Update Veeam SPC to 9.3.0.35057 and OpenEMR to 8.5.0, check for web shells and rogue SSH keys, and ask your IT provider if they are patched.",
+      "source": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html"
     },
     {
       "iocs": {
@@ -111,6 +139,19 @@
       "actor": "Unattributed",
       "summary": "Attackers are already trying to exploit CVE-2026-136858 in self-hosted JetBrains TeamCity, which lets them pose as a trusted build agent and receive build jobs and secrets. Update to 2026.1.7, 2026.2.3 or 2026.3 (or install the security patch plugin) now, and rotate credentials used in builds if you see suspicious agent tokens.",
       "source": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-04",
+      "level": 3,
+      "title": "Azure API Management flaw used to steal secrets from Norwegian energy firms; CISA flags it",
+      "actor": "Unknown actor",
+      "summary": "Attackers abused a flaw in older Azure API Management (Classic tier) to read stored keys, tokens and secrets; Equinor and other Norwegian energy firms were hit and CISA now lists it as exploited. Microsoft closed the hole, but organisations using APIM Classic should treat stored secrets as stolen and replace them.",
+      "source": "https://www.securityweek.com/azure-flaw-exploited-to-target-secrets-at-norwegian-energy-firms/"
     },
     {
       "iocs": {
@@ -227,6 +268,38 @@
         "domains": [],
         "userAgents": []
       },
+      "date": "2026-12-03",
+      "level": 2,
+      "title": "DoorDash breach via AI-assisted attack: expect targeted phishing",
+      "actor": "Unknown attackers using automated AI tools",
+      "summary": "DoorDash says attackers used AI tools to exploit a flaw and copy customer and driver names, emails, phone numbers and delivery addresses. Passwords and card data were not taken. Expect convincing scam emails, texts and calls mentioning your orders; log in only through the official app and never share codes.",
+      "source": "https://bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack"
+    },
+    {
+      "iocs": {
+        "ips": [
+          "212.87.222.10"
+        ],
+        "domains": [
+          "backbonedvariety.skin",
+          "build.ultranetqwm.cc",
+          "bigstake.club"
+        ],
+        "userAgents": []
+      },
+      "date": "2026-12-03",
+      "level": 3,
+      "title": "Fake \"I'm not a robot\" checks on hacked sites install password stealers on Windows and Mac",
+      "actor": "Unnamed ClickFix / EtherHiding operator",
+      "summary": "Hacked websites show a fake CAPTCHA telling you to paste a command into PowerShell or Terminal, which installs malware that steals saved passwords, cookies and crypto wallets. No real check ever asks you to run a command. If you did, disconnect, change passwords from another device and sign out other sessions.",
+      "source": "https://cybersecuritynews.com/fake-captcha-checks/"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
       "date": "2026-12-02",
       "level": 3,
       "title": "Godfather Tech Android toolkit impersonates 182 banks in 56 countries",
@@ -329,64 +402,82 @@
       "source": "https://www.techradar.com/pro/security/an-ai-assisted-hacking-campaign-stole-over-50-000-logins-from-19-000-servers-in-10-days"
     },
     {
+      "iocs": {
+        "ips": [
+          "103.235.74.71",
+          "103.235.74.72",
+          "157.245.122.230",
+          "152.89.170.194",
+          "180.232.236.101",
+          "201.79.120.217",
+          "112.78.154.32",
+          "167.71.75.155",
+          "43.163.8.253",
+          "51.79.199.209"
+        ],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-01",
+      "level": 3,
+      "title": "Critical WP Rocket plugin flaw mass-exploited to take over WordPress sites",
+      "actor": "Multiple opportunistic attackers",
+      "summary": "Attackers are exploiting a WP Rocket caching plugin flaw that lets anyone run code on a WordPress site, with tens of thousands of attempts a day. Update WP Rocket to 3.24.2 or later and check for unknown PHP files, because updating does not remove files already planted.",
+      "source": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
       "date": "2026-11-26",
       "level": 3,
       "title": "Thousands of exposed AI hacking servers now probing the internet",
       "actor": "Operators of ARTEX, AntiFox, PentestCode and PentAGI instances",
       "summary": "Shadowserver counts about 4,200 internet-facing AI attack-framework servers, with over 80 actively probing VPNs, web apps and developer tools such as Jenkins and hunting for .env secret files. Patch internet-facing systems, keep secrets out of web folders and rate-limit repeated probes.",
-      "source": "https://cybersecuritynews.com/4000-servers-running-ai-hacking-agents-are-exposed/",
+      "source": "https://cybersecuritynews.com/4000-servers-running-ai-hacking-agents-are-exposed/"
+    },
+    {
       "iocs": {
         "ips": [],
         "domains": [],
         "userAgents": []
-      }
-    },
-    {
+      },
       "date": "2026-11-25",
       "level": 2,
       "title": "1Password breach: expect convincing phishing using real account details",
       "actor": "Unknown",
       "summary": "An attacker used a stolen employee GitHub account to copy 1Password source code and some customer account records (names of accounts, sign-in times, setup and recovery tokens). Vaults and passwords were not taken. Ignore emails asking for your password or Secret Key; open the official app instead of clicking links.",
-      "source": "https://cybersecuritynews.com/1password-hacked-2/",
+      "source": "https://cybersecuritynews.com/1password-hacked-2/"
+    },
+    {
       "iocs": {
         "ips": [],
         "domains": [],
         "userAgents": []
-      }
-    },
-    {
+      },
       "date": "2026-11-24",
       "level": 3,
       "title": "GT13 campaign breaks into Check Point firewall management servers",
       "actor": "GT13 (unattributed)",
       "summary": "Attackers took over about 24 Check Point Security Management servers at 22 organisations in 17 countries, stealing firewall settings and passwords and switching off protections. Organisations using Check Point should patch CVE-2026-16232 now and check management servers for unknown admin activity.",
-      "source": "https://www.bleepingcomputer.com/news/security/hackers-compromise-check-point-servers-in-22-organizations",
+      "source": "https://www.bleepingcomputer.com/news/security/hackers-compromise-check-point-servers-in-22-organizations"
+    },
+    {
       "iocs": {
         "ips": [],
         "domains": [],
         "userAgents": []
-      }
-    },
-    {
+      },
       "date": "2026-11-24",
       "level": 3,
       "title": "Black Friday phishing surge impersonates major shops",
       "actor": "Multiple scam groups",
       "summary": "Fake Black Friday deals, delivery notices and refund messages pretending to be Amazon, Apple, eBay, Netflix, PayPal and others have risen sharply, especially in the US and Canada. Do not click links in deal or delivery messages; open the shop’s official app or website yourself.",
-      "source": "https://www.globenewswire.com/news-release/2026/11/24/3409777/0/en/darktrace-detects-more-than-1-200-rise-in-black-friday-phishing-ahead-of-holiday-shopping-weekend.html",
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      }
+      "source": "https://www.globenewswire.com/news-release/2026/11/24/3409777/0/en/darktrace-detects-more-than-1-200-rise-in-black-friday-phishing-ahead-of-holiday-shopping-weekend.html"
     },
     {
-      "date": "2026-11-24",
-      "level": 3,
-      "title": "Unit 42: autonomous AI agents run full intrusions after web-shell break-ins",
-      "actor": "Unattributed (infrastructure linked to CyberStrikeAI)",
-      "summary": "In over 10 campaigns, attackers planted web shells on vulnerable web apps, then let AI agents explore, steal passwords, gain admin rights and spread to cloud and partner systems, running hundreds of commands an hour. Patch public web apps, enforce MFA and sign-in limits, and watch for sudden bursts of commands.",
-      "source": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/",
       "iocs": {
         "ips": [
           "150.242.254.199",
@@ -396,43 +487,43 @@
         ],
         "domains": [],
         "userAgents": []
-      }
+      },
+      "date": "2026-11-24",
+      "level": 3,
+      "title": "Unit 42: autonomous AI agents run full intrusions after web-shell break-ins",
+      "actor": "Unattributed (infrastructure linked to CyberStrikeAI)",
+      "summary": "In over 10 campaigns, attackers planted web shells on vulnerable web apps, then let AI agents explore, steal passwords, gain admin rights and spread to cloud and partner systems, running hundreds of commands an hour. Patch public web apps, enforce MFA and sign-in limits, and watch for sudden bursts of commands.",
+      "source": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/"
     },
     {
-      "date": "2026-11-23",
-      "level": 3,
-      "title": "CERT-In: AI-assisted attacks trigger unauthorised payments in India",
-      "actor": "Unattributed (AI attack tools incl. CyberStrikeAI)",
-      "summary": "Attackers using AI tools break into banks, fintech and payment providers, change payee or approval records, then send money to mule accounts through normal payment systems. Check payee changes carefully, report unexpected transfers to your bank immediately, and businesses should review payment approvals.",
-      "source": "https://thehackernews.com/2026/11/ai-assisted-cyberattacks-trigger.html",
       "iocs": {
         "ips": [
           "43.240.29.11"
         ],
         "domains": [],
         "userAgents": []
-      }
+      },
+      "date": "2026-11-23",
+      "level": 3,
+      "title": "CERT-In: AI-assisted attacks trigger unauthorised payments in India",
+      "actor": "Unattributed (AI attack tools incl. CyberStrikeAI)",
+      "summary": "Attackers using AI tools break into banks, fintech and payment providers, change payee or approval records, then send money to mule accounts through normal payment systems. Check payee changes carefully, report unexpected transfers to your bank immediately, and businesses should review payment approvals.",
+      "source": "https://thehackernews.com/2026/11/ai-assisted-cyberattacks-trigger.html"
     },
     {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
       "date": "2026-11-18",
       "level": 3,
       "title": "Russian Cold Relic uses MFA fatigue, then poses as victims to breach partners",
       "actor": "Cold Relic (COLDRIVER, Star Blizzard)",
       "summary": "Russian spies tired out a Google Workspace admin with repeated MFA prompts, copied the whole company's data, then emailed a partner organisation pretending to be a staff member. Never approve sign-in prompts you did not start, and check unusual requests from known contacts by phone.",
-      "source": "https://thehackernews.com/2026/11/russian-cold-relic-hackers-use-stolen.html",
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      }
+      "source": "https://thehackernews.com/2026/11/russian-cold-relic-hackers-use-stolen.html"
     },
     {
-      "date": "2026-11-12",
-      "level": 4,
-      "title": "ARTEX AI attack framework in widespread criminal and state use",
-      "actor": "ARTEX users (Storm-0940, VAPOR PANDA, Storm-3358, Crafty Falcon)",
-      "summary": "Open-source AI agent framework used to scan targets, guess passwords at thousands of attempts a minute and abuse secrets leaked on GitHub, reaching cloud data within minutes. Public copies on Docker Hub (tomicdd/artex, congdonglinux/artex) were backdoored.",
-      "source": "https://www.stepsecurity.io/blog/artex-ai-pentesting-tool-attackers-leaked-secrets",
       "iocs": {
         "ips": [
           "91.92.240.238",
@@ -459,15 +550,15 @@
           "Mozilla/5.0 (compatible; infra-hunt/1.0)",
           "verify-911-probe/1.0"
         ]
-      }
+      },
+      "date": "2026-11-12",
+      "level": 4,
+      "title": "ARTEX AI attack framework in widespread criminal and state use",
+      "actor": "ARTEX users (Storm-0940, VAPOR PANDA, Storm-3358, Crafty Falcon)",
+      "summary": "Open-source AI agent framework used to scan targets, guess passwords at thousands of attempts a minute and abuse secrets leaked on GitHub, reaching cloud data within minutes. Public copies on Docker Hub (tomicdd/artex, congdonglinux/artex) were backdoored.",
+      "source": "https://www.stepsecurity.io/blog/artex-ai-pentesting-tool-attackers-leaked-secrets"
     },
     {
-      "date": "2026-11-12",
-      "level": 3,
-      "title": "China-linked group uses Cairn AI framework for autonomous espionage",
-      "actor": "CL-STA-1238 (China-nexus)",
-      "summary": "Attackers drove the open-source Cairn AI pentest framework against at least 19 organisations, including semiconductor suppliers, US defence and policy groups and human-rights organisations, getting in at 10. Patch internet-facing software, reduce exposed services and protect accounts with strong MFA.",
-      "source": "https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/",
       "iocs": {
         "ips": [
           "154.44.31.4",
@@ -475,24 +566,24 @@
         ],
         "domains": [],
         "userAgents": []
-      }
+      },
+      "date": "2026-11-12",
+      "level": 3,
+      "title": "China-linked group uses Cairn AI framework for autonomous espionage",
+      "actor": "CL-STA-1238 (China-nexus)",
+      "summary": "Attackers drove the open-source Cairn AI pentest framework against at least 19 organisations, including semiconductor suppliers, US defence and policy groups and human-rights organisations, getting in at 10. Patch internet-facing software, reduce exposed services and protect accounts with strong MFA.",
+      "source": "https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/"
     },
     {
+      "iocs": {},
       "date": "2026-11-11",
       "level": 3,
       "title": "AntiFox attack tool built on ARTEX code",
       "actor": "AntiFox users",
       "summary": "Attacks reported using AntiFox, a tool derived from ARTEX. Expect the same behaviour: bursts of automated requests, password spraying and leaked-secret abuse.",
-      "source": "https://darkreading.com/cybersecurity-operations/cyber-experts-fight-artex-antifox",
-      "iocs": {}
+      "source": "https://darkreading.com/cybersecurity-operations/cyber-experts-fight-artex-antifox"
     },
     {
-      "date": "2026-11-06",
-      "level": 3,
-      "title": "Storm-3358 targets financial firms with ARTEX",
-      "actor": "Storm-3358",
-      "summary": "Financially motivated group using ARTEX against financial-sector organisations, exploiting unrestricted file uploads and server-side request flaws, then installing open-source remote-access tools.",
-      "source": "https://www.microsoft.com/en-us/security/blog/",
       "iocs": {
         "ips": [
           "91.92.240.238",
@@ -500,22 +591,28 @@
           "178.16.54.129",
           "31.77.229.35"
         ]
-      }
+      },
+      "date": "2026-11-06",
+      "level": 3,
+      "title": "Storm-3358 targets financial firms with ARTEX",
+      "actor": "Storm-3358",
+      "summary": "Financially motivated group using ARTEX against financial-sector organisations, exploiting unrestricted file uploads and server-side request flaws, then installing open-source remote-access tools.",
+      "source": "https://www.microsoft.com/en-us/security/blog/"
     },
     {
-      "date": "2026-11-05",
-      "level": 3,
-      "title": "AI agents hunt GitHub for leaked secrets",
-      "actor": "ARTEX users",
-      "summary": "Agents search public repositories for company names plus words like secret and cloud or AI provider names, then sign in with what they find. Rotate any key ever committed, even if the commit was deleted.",
-      "source": "https://www.microsoft.com/en-us/security/blog/",
       "iocs": {
         "ips": [
           "199.19.77.84",
           "65.87.223.26",
           "157.22.126.128"
         ]
-      }
+      },
+      "date": "2026-11-05",
+      "level": 3,
+      "title": "AI agents hunt GitHub for leaked secrets",
+      "actor": "ARTEX users",
+      "summary": "Agents search public repositories for company names plus words like secret and cloud or AI provider names, then sign in with what they find. Rotate any key ever committed, even if the commit was deleted.",
+      "source": "https://www.microsoft.com/en-us/security/blog/"
     }
   ]
 }
