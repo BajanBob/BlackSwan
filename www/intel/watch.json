@@ -4,6 +4,73 @@
     {
       "iocs": {
         "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-07",
+      "level": 3,
+      "title": "Unpatched Microsoft Exchange webmail zero-day under active attack",
+      "actor": "Unknown attackers (not yet attributed)",
+      "summary": "A booby-trapped email opened in Outlook on the web on self-hosted Exchange servers can run code that reads or sends mail as the victim. Microsoft sees attacks and has no patch yet. Admins: confirm the emergency mitigation is applied. Exchange Online (Microsoft 365) is not affected.",
+      "source": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html"
+    },
+    {
+      "iocs": {
+        "ips": [
+          "84.75.40.95"
+        ],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-07",
+      "level": 3,
+      "title": "AI-assisted hacker breaks into Apereo CAS logins and steals 9,000 MFA secrets",
+      "actor": "Unattributed operator using an AI agent workflow (CrowdStrike)",
+      "summary": "CrowdStrike says an attacker using AI agents exploited an Apereo CAS single sign-on flaw at insurance and logistics firms, stealing passwords and about 9,000 authenticator-app secrets, likely to sell access to ransomware gangs. Update CAS, and re-enrol MFA if your CAS server may be affected.",
+      "source": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-07",
+      "level": 3,
+      "title": "HashiCorp GitHub bot accounts hijacked to steal release-signing keys",
+      "actor": "Unknown attackers",
+      "summary": "Hijacked HashiCorp bot accounts pushed code that stole CI/CD secrets, including release-signing keys, from Vault, Packer and Terraform provider repositories. No tampered releases are known. Pin current versions, keep Terraform lock files and pause upgrades until HashiCorp confirms keys are rotated.",
+      "source": "https://bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-07",
+      "level": 2,
+      "title": "Greece: fake tax-office texts ask taxpayers to \"change\" Taxisnet passwords",
+      "actor": "Unknown fraudsters",
+      "summary": "Texts and emails posing as Greece's tax authority AADE cite a cyberattack and urge taxpayers and accountants to click a link to reset Taxisnet passwords, stealing logins. AADE never sends links; change passwords only by typing myaade.gov.gr yourself. Delete the message.",
+      "source": "https://en.protothema.gr/2026/12/07/aade-issues-urgent-warning-over-misleading-text-messages-how-to-change-your-taxisnet-passwords/"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-07",
+      "level": 2,
+      "title": "TeamViewer fixes maximum-severity flaw that could let attackers take over computers",
+      "actor": "None known (no attacks seen yet)",
+      "summary": "TeamViewer patched a critical flaw chain in TeamViewer Remote, Tensor and ONE that could let attackers run code on machines with TeamViewer installed. No attacks are known yet, but remote-access tools are prime targets. Update TeamViewer now, or stop it until you can.",
+      "source": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html"
+    },
+    {
+      "iocs": {
+        "ips": [],
         "domains": [
           "wtechnote.org"
         ],
