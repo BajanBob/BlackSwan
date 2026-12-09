@@ -4,6 +4,102 @@
     {
       "iocs": {
         "ips": [],
+        "domains": [
+          "wln.ink",
+          "pt.macbookboost.pro",
+          "pt.macosboost.pro",
+          "c.doghodl.com"
+        ],
+        "userAgents": []
+      },
+      "date": "2026-12-08",
+      "level": 3,
+      "title": "Fake CAPTCHA on crypto-price sites installs a spying browser extension and hijacks an AI coding agent",
+      "actor": "Unnamed ClickFix operator (Microsoft Threat Intelligence)",
+      "summary": "Hacked sites show a fake \"verify you are human\" step telling Windows users to paste a command into Run. It installs a fake \"PDF Viewer\" extension that steals cookies and form entries, and misuses the OpenCode AI agent to upload browser data. Never paste commands from a web page; remove unknown extensions.",
+      "source": "https://microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent"
+    },
+    {
+      "iocs": {
+        "ips": [
+          "103.65.234.235",
+          "103.77.242.187",
+          "13.140.166.117",
+          "160.187.147.119",
+          "85.155.224.121",
+          "124.46.130.180"
+        ],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-08",
+      "level": 2,
+      "title": "Kimsuky targets Japanese organisations with fake-PDF shortcuts that install AnyDesk",
+      "actor": "Kimsuky (North Korea-linked, JPCERT/CC)",
+      "summary": "Spoofed emails link to a cloud-stored archive holding a shortcut disguised as a PDF. Opening it runs scripts that show a decoy document and quietly set up AnyDesk so the attackers can control the computer. Don't open shortcut files from emails; report unexpected AnyDesk installs.",
+      "source": "https://blogs.jpcert.or.jp/en/2026/12/kimsuky.html"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-08",
+      "level": 2,
+      "title": "Albania: fake Bank of Albania texts say your account is suspended",
+      "actor": "Unknown smishing operators (AKSK warning)",
+      "summary": "Albania's cyber authority warns of SMS messages using the Bank of Albania's name and logo, claiming your account is suspended and linking to a fake site that steals bank logins and card details. The central bank does not text you to update details. Don't click; never share passwords, card numbers or codes.",
+      "source": "https://tafs.uz/en/2026/12/08/albania-warned-about-phishing-sms-campaign-impersonating-the-central-bank"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [
+          "file-installer.cc"
+        ],
+        "userAgents": []
+      },
+      "date": "2026-12-07",
+      "level": 3,
+      "title": "Hundreds of fake GitHub pages for ChatGPT, Zoom and other apps spread a password stealer",
+      "actor": "Unknown operators (Nox panel), reported by BleepingComputer",
+      "summary": "Fake GitHub projects posing as popular Windows apps send visitors to download pages that ask them to paste a PowerShell command, which installs an info-stealer. Download apps only from the official vendor site. If you ran such a command, scan your PC, change passwords from a clean device and sign out other sessions.",
+      "source": "https://bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-07",
+      "level": 3,
+      "title": "Fake Adobe and Zoom \"update\" emails install remote-access tools for full takeover",
+      "actor": "Multiple phishing crews (Cofense research)",
+      "summary": "Emails say you must install an update to open a file or join a meeting. The \"update\" is a real remote-access tool such as ScreenConnect, giving attackers full control for months. Mac and Android visitors get password-phishing or malware instead. Only install updates from the app itself or your IT team.",
+      "source": "https://gbhackers.com/fake-adobe-update-emails/"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [
+          "ministryofsound2026.digital",
+          "serevantaitalio.pro",
+          "support.serevantaitalio.pro"
+        ],
+        "userAgents": []
+      },
+      "date": "2026-12-07",
+      "level": 3,
+      "title": "LawfulRAT Mac malware secretly drives your logged-in browser and steals crypto",
+      "actor": "Unknown (Jamf Threat Labs)",
+      "summary": "A fake app (TradingView-style icon, likely from cracked-software sites) asks you to override Mac security warnings. It steals passwords, keychains and wallets, swaps copied crypto addresses, fakes password and seed-phrase prompts, and can control your browser on a hidden screen. Never bypass Gatekeeper for unknown apps.",
+      "source": "https://www.jamf.com/blog/lawfulrat-macos-rat/"
+    },
+    {
+      "iocs": {
+        "ips": [],
         "domains": [],
         "userAgents": []
       },
