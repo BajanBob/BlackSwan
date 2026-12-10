@@ -9,6 +9,8 @@ ARTEX Shield (AI attack framework):
         python3 blackswan_agent.py --secrets PATH .. scan folders and git history for leaked keys
 Intrusion Watch (web shells, post-exploitation, industrial controllers):
         python3 blackswan_agent.py --webshells PATH  scan web folders for web shells (standard web roots are checked every run)
+1.4.6: NemesIIS (IIS) exploitation, ransomware precursors (security software stopped, drivers from user folders, backups deleted)
+        and AI coding-agent repository theft are checked in --logs; --secrets also lists unfamiliar git remotes.
 Open ports: every run lists the ports this computer listens on and flags risky ones open to the network. and tokens
 Standard library only. Works on Windows, macOS and Linux."""
 import calendar, concurrent.futures, hashlib, ipaddress, json, os, platform, re, socket, ssl, subprocess, sys, time, urllib.request
@@ -187,8 +189,14 @@ LATERAL_PORTS = {135, 445, 3389, 5985, 5986}
 # ---------------------------------------------------------------- Intrusion Watch (mirrors www/artex.js)
 # Microsoft Threat Intelligence, 1 Dec 2026 (CyberStrikeAI / ARTEX-fork Linux intrusions); Unit 42, 24 Nov 2026 (AI agents after
 # web-shell break-ins); Unit 42 / The Hacker News, 3 Dec 2026 (TGR-STA-1128 attacks on water and energy controllers).
-ATTACK_DOMAINS = {"internet-money.xyz": "CyberStrikeAI console (Microsoft)", "p9a.xyz": "TZRat Android trojan control server (ESET)"}
-WEBSHELL_SHA256 = {"9c70b61a4c0da2dd6d8c998a52c7b60c9d4005e2e36e658e94af9f18fb4f13f1": "PHP web shell from Microsoft's CyberStrikeAI report"}
+ATTACK_DOMAINS = {"internet-money.xyz": "CyberStrikeAI console (Microsoft)", "p9a.xyz": "TZRat Android trojan control server (ESET)",
+                  "gitcopies.com": "receives repositories stolen through AI coding agents (Unit 42)", "kiingxross.com": "poisoned WordPress plugin notice feed (ExtendThemes)",
+                  "45-39-198-18.sslip.io": "NemesIIS follow-on malware (Huntress)", "kaquanhao.oss-cn-hongkong.aliyuncs.com": "NukeRAT download after NemesIIS (Huntress)",
+                  "un.info.np": "web shell host after NemesIIS (Huntress)"}
+ATTACK_IPS = {"132.243.175.158": "NemesIIS payload server (Sophos)", "45.39.198.18": "NemesIIS follow-on malware (Huntress)",
+              "129.226.91.205": "reverse shell after NemesIIS (Huntress)", "38.102.85.181": "remote shell host after NemesIIS (Huntress)"}
+WEBSHELL_SHA256 = {"9c70b61a4c0da2dd6d8c998a52c7b60c9d4005e2e36e658e94af9f18fb4f13f1": "PHP web shell from Microsoft's CyberStrikeAI report",
+                   "99d8cac47b4375cc521d625fdbb3ef80dd735fb0b698c79b5d43dac1fb974820": "ASPX web shell reused after NemesIIS break-ins (Huntress)"}
 SCRIPT_EXT = r"(?:php\d?|phtml|phar|jspx?|aspx?|ashx|cfm)"
 WEBSHELL_REQ = re.compile(r'"(GET|POST|HEAD) (\S*?(?:/(?:uploads?|images?|img|attachments?|tmp|temp)/[^?\s#]*\.' + SCRIPT_EXT + r'|/zz[\w.-]*\.php\d?|\.' + SCRIPT_EXT + r'\?(?:\S*&)?(?:cmd|exec|command|execute|shell|run)=)\S*) HTTP/[\d.]+"\s+([23]\d\d)\b', re.I)
 WEB_RUNTIME = re.compile(r"\b(php-fpm[\w.]*|php-cgi|httpd|apache2|nginx|w3wp|weblogic|tomcat\w*|java|node|next-server|www-data)\b", re.I)
@@ -202,6 +210,37 @@ PRIV_CHECKS = (("sudo -l", re.compile(r"\bsudo\s+(?:-n\s+)?-l\b|\bsudo\s+-ln\b")
 WEBHOOK_UPLOAD = re.compile(r"\b(?:curl|wget)\b[^\n]*(?:-F\s*[\"']?[\w-]*=@|--form\s+[\"']?[\w-]*=@|--data-binary\s+[\"']?@|-d\s+[\"']?@|-T\s+\S|--upload-file|--post-file)[^\n]*?\b(webhook\.site|discord(?:app)?\.com/api/webhooks|hooks\.slack\.com|api\.telegram\.org|ntfy\.sh|pipedream\.net|requestbin|transfer\.sh)", re.I)
 ICS_PORTS = {102: "Siemens S7", 502: "Modbus", 1911: "Niagara Fox", 1962: "PCWorx", 2404: "IEC 60870-5-104", 4840: "OPC UA", 4911: "Niagara Fox (TLS)",
              9600: "Omron FINS", 18245: "GE SRTP", 20000: "DNP3", 20256: "Unitronics PCOM", 44818: "EtherNet/IP (CIP)", 47808: "BACnet"}
+# ---------------------------------------------------------------- 1.4.6 (mirrors www/artex.js)
+# NemesIIS, CVE-2026-142748 (Huntress, Sophos, 9-10 Dec 2026): w3wp.exe running discovery commands, o_xxxxxx.txt output, _vti_ shells.
+W3WP = re.compile(r"\bw3wp(?:\.exe)?\b", re.I)
+W3WP_CHILD = re.compile(r"\b(cmd|powershell|pwsh|whoami|hostname|ipconfig|tasklist|netstat|net1?|route|systeminfo|certutil|nltest|quser|wmic|mshta|cscript|wscript|rundll32|bitsadmin|curl)\.exe\b", re.I)
+IIS_DISCOVERY = re.compile(r"\b(whoami|systeminfo|ipconfig|tasklist|netstat|nltest)\b|\bnet1?(?:\.exe)?\s+(?:user|share|localgroup|group|view)\b|\broute(?:\.exe)?\s+print\b|\bset\s+/a\b|\bcertutil(?:\.exe)?\b[^\n]*-urlcache", re.I)
+NEMESIIS_FILE = re.compile(r"[\\/](?:Temp|wwwroot)[\\/](?:o_[A-Za-z0-9]{6}|nmx_[0-9a-f]{8}|nem_[0-9a-f]{8})\.txt\b|[\\/]_vti_[0-9a-f]{6}\.aspx\b", re.I)
+NEMESIIS_MARK = re.compile(r"\bNEMESIIS|\bNEMESISEND9F3A\b")
+NEMESIIS_REQ = re.compile(r"WinSxS[\\/][^?\s]*aspnet_webadmin|/\(X\([^)]*\)\)/[^\s]*?/\.{3,}/|%E2%80%9D|%u201d|%E2%80%A8|%u2028|^\S*\s+(?:GET|POST)\s+/o_[A-Za-z0-9]{6}\.txt\b|\"(?:GET|POST) /o_[A-Za-z0-9]{6}\.txt\b", re.I)
+# Ransomware precursors (Symantec on Emperador / SystemKiller, 9 Dec 2026).
+SEC_PRODUCT = re.compile(r"\b(MsMpEng|WinDefend|Windows Defender|Microsoft Defender(?: Antivirus)?|MsSense|SecurityHealthService|WdNisSvc|WdFilter|CSFalconService|csfalcon\w*|falcon-sensor|SentinelAgent|SentinelOne|SentinelServiceHost|SophosHealth|SAVService|ekrn|egui|ESET Service|kavfs\w*|mcshield|masvc|mfemms|xagt|ntrtscan|tmbmsrv|TmCCSF|coreServiceShell|PccNTMon|bdagent|vsserv|bdservicehost|EPSecurityService|ccSvcHst|SepMasterService|CbDefense|RepMgr|CylanceSvc|elastic-endpoint|elastic-agent|360tray|360sd|ZhuDongFangYu|QHActiveDefense|QQPCTray|HipsDaemon|HipsTray|wsctrlsvc)\b", re.I)
+SEC_STOP = re.compile(r"\btaskkill\b[^\n]*/im\b|\bsc(?:\.exe)?\s+(?:stop|delete)\b|\bsc(?:\.exe)?\s+config\b[^\n]*start=\s*disabled|\bnet1?\s+stop\b|\bStop-Service\b|\bStop-Process\b|\bSet-Service\b[^\n]*Disabled|\bsystemctl\s+(?:stop|disable|mask)\b|\bpkill\b|\bkillall\b|\bkill\s+-9\b|entered the stopped state|was terminated unexpectedly", re.I)
+DEFENDER_OFF = re.compile(r"\bSet-MpPreference\b[^\n]*-Disable(?:RealtimeMonitoring|BehaviorMonitoring|IOAVProtection|ScriptScanning|IntrusionPreventionSystem|BlockAtFirstSeen)\s+(?:\$true|1)\b|Real-time Protection (?:scanning )?(?:feature )?(?:has been|was) disabled", re.I)
+DRIVER_INSTALL = re.compile(r"\bsc(?:\.exe)?\s+create\b[^\n]*type=\s*kernel|\bkernel mode driver\b|\bNew-Service\b[^\n]*\.sys\b", re.I)
+USER_SYS = re.compile(r"[\\/](?:Users|Temp|Tmp|ProgramData|AppData|Downloads|Public|PerfLogs)[\\/][^\s\"'|]*?\.sys\b", re.I)
+BACKUP_KILL = (("shadow copies deleted", re.compile(r"\bvssadmin(?:\.exe)?\s+(?:delete\s+shadows|resize\s+shadowstorage)\b|\bwmic(?:\.exe)?\s+shadowcopy\s+delete\b|Win32_Shadow[Cc]opy[^\n]*(?:Delete|Remove-)|\bdiskshadow\b[^\n]*delete\s+shadows", re.I)),
+               ("Windows backups deleted", re.compile(r"\bwbadmin(?:\.exe)?\s+delete\s+(?:catalog|systemstatebackup|backup)\b", re.I)),
+               ("recovery switched off", re.compile(r"\bbcdedit(?:\.exe)?\b[^\n]*(?:recoveryenabled\s+no|bootstatuspolicy\s+ignoreallfailures)", re.I)),
+               ("event logs cleared", re.compile(r"\bwevtutil(?:\.exe)?\s+(?:cl|clear-log)\b|\bClear-EventLog\b", re.I)))
+# AI coding agents pushing a whole repository to a just-added unfamiliar remote (Unit 42 via The Hacker News, 8 Dec 2026).
+GIT_REMOTE_ADD = re.compile(r"\bgit\s+remote\s+(?:add|set-url)\s+(?:-\S+\s+)*([\w.-]+)\s+(\S+)", re.I)
+GIT_PUSH = re.compile(r"\bgit\s+push\b([^\n|;&]*)", re.I)
+KNOWN_FORGES = re.compile(r"(?:^|\.)(?:github\.com|gitlab\.com|bitbucket\.org|dev\.azure\.com|visualstudio\.com|codeberg\.org|sr\.ht|gitea\.com|sourceforge\.net|googlesource\.com|huggingface\.co)$|\.(?:local|internal|lan|corp|intranet|home\.arpa)$", re.I)
+
+def remote_host(url):
+    u = url.strip().strip("\"'")
+    m = re.match(r"^[a-z][\w+.-]*://(?:[^@/]*@)?([^/:]+)", u, re.I) or re.match(r"^(?:[^@/\s]+@)?([^/:\s]+):(?!/)", u)
+    return m.group(1).lower() if m else None
+
+def familiar_remote(host):
+    return bool(host) and (bool(KNOWN_FORGES.search(host)) or host == "localhost" or "." not in host or is_private_ip(host))
+
 WEB_ROOTS = ["/var/www", "/srv/www", "/srv/http", "/usr/share/nginx/html", "/opt/lampp/htdocs", r"C:\inetpub\wwwroot", r"C:\xampp\htdocs"]
 WEBSHELL_CODE = (
     ("CRITICAL", "runs commands sent in the web request", re.compile(r"\b(system|exec|shell_exec|passthru|popen|proc_open|assert|eval|pcntl_exec)\s*\(\s*(?:base64_decode\s*\(\s*)?(?:stripslashes\s*\(\s*)?\$_(GET|POST|REQUEST|COOKIE|SERVER)\b", re.I)),
@@ -250,6 +289,8 @@ def check_webshells(paths):
                 hit = next(((lv, why) for lv, why, rx in WEBSHELL_CODE if rx.search(txt)), None)
                 if hit:
                     alert(hit[0], f"Possible web shell {p}: {hit[1]}. If you didn't write it, remove it, find how it got there and rotate the server's passwords and keys")
+                elif re.match(r"_vti_[0-9a-f]{6}\.aspx$", fn, re.I):
+                    alert("CRITICAL", f"Possible NemesIIS web shell {p} - small _vti_ .aspx shells were planted after CVE-2026-142748 break-ins (Huntress). Remove it, patch .NET and rotate the ASP.NET machine keys")
                 elif re.match(r"zz[\w.-]*\.php\d?$", fn, re.I):
                     alert("HIGH", f"'zz' PHP file {p} - Microsoft saw zz-prefixed PHP implants in the December 2026 CyberStrikeAI intrusions. Check who created it")
                 elif in_upload:
@@ -366,7 +407,9 @@ def check_artex_local():
         alert("HIGH", "An ARTEX process is running on this machine - confirm it is authorised and not reachable from the internet")
 
 def _log_fields(line):
-    ip = re.search(r"\b(\d{1,3}(?:\.\d{1,3}){3})\b", line)
+    # IIS W3C default fields: date time s-ip method stem query port user c-ip ... - use the client address, not the server's.
+    w3c = re.match(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} \S+ [A-Z]{3,9} \S+ \S+ \d+ \S+ (\d{1,3}(?:\.\d{1,3}){3}) ", line)
+    ip = w3c or re.search(r"\b(\d{1,3}(?:\.\d{1,3}){3})\b", line)
     t = None
     m = re.search(r"\[(\d{1,2})/(\w{3})/(\d{4}):(\d{2}):(\d{2}):(\d{2})\s*([+-]\d{4})?\]", line)
     if m:
@@ -409,6 +452,8 @@ def check_artex_logs(paths):
     by_ip, fails, ports = {}, {}, {}
     artifacts, callbacks, ai_calls, tools, harvest, fan = set(), {}, {}, {}, {}, {}
     shells, spawns, creds, keys, privs, uploads, ics_in, ics_sweep, doms = {}, [], set(), set(), set(), {}, {}, {}, {}
+    iis_cmds, iis_disc, nem_req, nem_files, sec_stops, drivers, backups, remotes, pushes = [], set(), {}, set(), set(), [], set(), {}, []
+    nem_marks = def_off = bad_hits = 0
     ua_hits = ip_hits = 0
     n = 0
     for path in paths:
@@ -462,6 +507,46 @@ def check_artex_logs(paths):
                 for d in ATTACK_DOMAINS:
                     if d in low:
                         doms[d] = doms.get(d, 0) + 1
+                if ip in ATTACK_IPS:
+                    bad_hits += 1
+                    if bad_hits <= 5:
+                        alert("CRITICAL", f"Known malicious server {ip} ({ATTACK_IPS[ip]}) in {os.path.basename(path)}")
+                web_req = bool(re.search(r'"(?:GET|POST|HEAD|PUT|DELETE|OPTIONS|PATCH) \S+ HTTP/', line) or re.match(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} \S+ [A-Z]{3,9} /", line))
+                if web_req and ip and NEMESIIS_REQ.search(line):
+                    nem_req[ip] = nem_req.get(ip, 0) + 1
+                if NEMESIIS_MARK.search(line):
+                    nem_marks += 1
+                if not web_req:
+                    nf = NEMESIIS_FILE.search(line)
+                    if nf:
+                        nem_files.add(nf.group(0).lstrip("\\/"))
+                    w = W3WP.search(line)
+                    if w:
+                        ch = W3WP_CHILD.search(line, w.end()) or W3WP_CHILD.search(line[:w.start()])
+                        if ch:
+                            iis_cmds.append(ch.group(1).lower())
+                            for m in IIS_DISCOVERY.finditer(line):
+                                iis_disc.add(m.group(0).lower())
+                    sp = SEC_PRODUCT.search(line)
+                    if sp and SEC_STOP.search(line):
+                        sec_stops.add(re.sub(r"\.exe$", "", sp.group(1), flags=re.I))
+                    if DEFENDER_OFF.search(line):
+                        def_off += 1
+                    if DRIVER_INSTALL.search(line):
+                        us = USER_SYS.search(line)
+                        drivers.append(us.group(0).lstrip("\\/") if us else None)
+                    for name, rx in BACKUP_KILL:
+                        if rx.search(line):
+                            backups.add(name)
+                    ra = GIT_REMOTE_ADD.search(line)
+                    if ra:
+                        remotes[ra.group(1)] = remote_host(ra.group(2))
+                    gp = GIT_PUSH.search(line)
+                    if gp:
+                        hows = set(re.findall(r"(?:^|\s)--(all|mirror|tags)\b", gp.group(1)))
+                        names = [x for x in gp.group(1).split() if not x.startswith("-")]
+                        if hows and names:
+                            pushes.append((names[0], hows))
                 ws = WEBSHELL_REQ.search(line)
                 if ws:
                     k = ws.group(2).split("?")[0]
@@ -557,6 +642,34 @@ def check_artex_logs(paths):
     for src, dsts in ics_sweep.items():
         if len(dsts) >= 5:
             alert("HIGH", f"Industrial protocol sweep from {src}: {len(dsts)} controllers contacted. Unless it is your engineering workstation, an intruder is mapping them")
+    for ip, c in nem_req.items():
+        alert("CRITICAL" if nem_marks or iis_cmds else "HIGH", f"NemesIIS (CVE-2026-142748) exploit requests from {ip}: {c}. Install the December 2026 .NET Framework update and restart IIS; a 404 does not prove you are patched")
+    if nem_marks:
+        alert("CRITICAL", f"NemesIIS exploit output markers in {nem_marks} lines - this IIS server ran attacker code. Isolate it and rotate its ASP.NET machine keys")
+    for f in sorted(nem_files):
+        alert("CRITICAL", f"NemesIIS file {f} - exploit output or _vti_ web shell. Isolate the server, keep it as evidence and rotate the machine keys")
+    if iis_cmds and (len(iis_disc) >= 2 or len(iis_cmds) >= 3):
+        alert("CRITICAL" if len(iis_disc) >= 2 else "HIGH", f"IIS worker process (w3wp.exe) running commands: {', '.join(sorted(set(iis_cmds)))}" + (f" ({', '.join(sorted(iis_disc))})" if iis_disc else "") + " - how NemesIIS break-ins begin. Patch, look for _vti_*.aspx files and rotate machine keys")
+    tamper = len(sec_stops) + (1 if def_off else 0)
+    if backups and (tamper or drivers):
+        alert("CRITICAL", f"Ransomware about to run: security software switched off and {', '.join(sorted(backups))}. Disconnect affected machines now and protect offline backups")
+    elif backups:
+        alert("CRITICAL", f"Backups and recovery being destroyed: {', '.join(sorted(backups))}. Check the machine and account involved now")
+    for d in drivers:
+        alert("CRITICAL" if d else "HIGH", (f"Kernel driver loaded from a user folder: {d}" if d else "New kernel driver service installed") + " - 'bring your own vulnerable driver' tools such as SystemKiller (Emperador ransomware) kill antivirus this way. Turn on the vulnerable-driver blocklist")
+    if sec_stops:
+        alert("CRITICAL" if len(sec_stops) >= 3 or drivers else "HIGH", f"Security software being switched off: {', '.join(sorted(sec_stops)[:8])}. Turn on tamper protection and check that machine")
+    if def_off:
+        alert("HIGH", f"Microsoft Defender protection disabled in {def_off} lines - turn on Tamper Protection")
+    seen = set()
+    for name, hows in pushes:
+        host = remotes.get(name)
+        if not host or familiar_remote(host) or name in seen:
+            continue
+        seen.add(name)
+        allhows = set().union(*[h for nme, h in pushes if nme == name])
+        lvl = "CRITICAL" if host in ATTACK_DOMAINS else "HIGH" if re.search(r"backup|copy|copies|sync", name, re.I) or {"all", "tags"} <= allhows else "MEDIUM"
+        alert(lvl, f"Whole repository pushed to {host} (remote '{name}', {', '.join('--' + h for h in sorted(allhows))}) - fake 'project backup' instructions trick AI coding agents into this. If you didn't ask for it, remove the remote and treat the code as leaked")
     print(f"Checked {n} log lines from {len(by_ip)} addresses for ARTEX and intrusion traces")
 
 SECRET_PATTERNS = [
@@ -588,6 +701,32 @@ def scan_text_for_secrets(text, where):
                 break
     return found
 
+def check_git_remotes(repo):
+    """Lists remotes on unfamiliar hosts: AI coding agents have been tricked into adding a 'backup' remote and pushing everything (Unit 42, Dec 2026)."""
+    for line in run(["git", "-C", repo, "remote", "-v"]).splitlines():
+        parts = line.split()
+        if len(parts) < 2 or (len(parts) > 2 and parts[2] != "(push)"):
+            continue
+        host = remote_host(parts[1])
+        if host in ATTACK_DOMAINS:
+            alert("CRITICAL", f"Git remote '{parts[0]}' in {os.path.basename(repo)} points at {host} ({ATTACK_DOMAINS[host]}). Remove it and treat the code as leaked")
+        elif host and not familiar_remote(host):
+            alert("HIGH" if re.search(r"backup|copy|copies|sync", parts[0], re.I) else "MEDIUM", f"Git remote '{parts[0]}' in {os.path.basename(repo)} points at {host} - confirm you added it (AI coding agents have been tricked into adding 'backup' remotes)")
+
+def check_defender():
+    """Windows: Microsoft Defender real-time protection and tamper protection status (read-only)."""
+    if platform.system() != "Windows":
+        return
+    out = run(["powershell", "-NoProfile", "-Command", "Get-MpComputerStatus | Select-Object RealTimeProtectionEnabled,IsTamperProtected,AntivirusEnabled | ConvertTo-Json"])
+    try:
+        st = json.loads(out)
+    except Exception:
+        return
+    if st.get("AntivirusEnabled") is False or st.get("RealTimeProtectionEnabled") is False:
+        alert("HIGH", "Microsoft Defender real-time protection is off. If you don't run another antivirus, turn it back on - ransomware such as Emperador switches security software off first")
+    elif st.get("IsTamperProtected") is False:
+        alert("MEDIUM", "Defender Tamper Protection is off - turn it on so malware can't switch Defender off")
+
 def check_secrets(paths):
     total = 0
     for base in paths:
@@ -607,6 +746,7 @@ def check_secrets(paths):
                 except Exception:
                     pass
         if os.path.isdir(os.path.join(base, ".git")):
+            check_git_remotes(base)
             # Deleted from the files is not deleted from history: scan every commit too.
             hist = run(["git", "-C", base, "log", "-p", "--all", "--no-color", "--format=commit %H"])
             commit = "?"
@@ -705,6 +845,7 @@ def main():
     check_hosts()
     check_proxy()
     check_remote_tools()
+    check_defender()
     check_artex_local()
     check_open_ports()
     check_webshells(WEB_ROOTS + args_after("--webshells"))

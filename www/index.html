@@ -248,6 +248,9 @@
           <li><b>Exposure:</b> take admin, CI/CD, backup and hypervisor consoles off the internet; remove source maps, .env and config files from live sites; patch everything on CISA’s exploited list first.</li>
           <li><b>Servers:</b> block outbound traffic from servers to callback and tunnel services (webhook.site, interactsh, ngrok, trycloudflare) and to AI model services they don’t need; enforce IMDSv2 on AWS; reject unsigned SAML.</li>
           <li><b>Least privilege:</b> database accounts can’t run commands or write files; only a few accounts can read LAPS passwords.</li>
+          <li><b>IIS servers (NemesIIS):</b> install the December 2026 .NET Framework update and restart; rotate ASP.NET machine keys on internet-facing servers; block w3wp.exe from starting cmd or PowerShell; check aspnet_client, system_web, Config and App_Start for <span class="code">_vti_*.aspx</span> files.</li>
+          <li><b>Ransomware readiness:</b> turn on Defender Tamper Protection and Microsoft’s vulnerable-driver blocklist; alert when security services stop or backups are deleted; keep one backup offline.</li>
+          <li><b>AI coding agents:</b> make them ask before <span class="code">git push</span> or adding remotes, limit their network access, and remove git remotes nobody recognises.</li>
           <li><b>Deception:</b> plant decoy keys and accounts that nothing legitimate uses. AI agents grab them eagerly, and any use is a certain alarm.</li>
           <li><b>Response:</b> disable a suspicious app or key automatically, then confirm; export sign-in and audit logs before deleting anything.</li>
         </ol>
