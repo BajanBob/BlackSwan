@@ -3,6 +3,131 @@
   "items": [
     {
       "iocs": {
+        "ips": [
+          "192.236.152.52",
+          "23.95.230.28",
+          "188.253.112.109",
+          "47.103.211.180",
+          "69.48.229.121",
+          "69.8.136.156",
+          "92.118.204.235",
+          "146.0.236.50",
+          "43.167.217.64",
+          "146.70.14.25",
+          "110.235.49.92",
+          "138.19.117.245",
+          "89.117.1.18",
+          "153.56.255.240"
+        ],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-09",
+      "level": 4,
+      "title": "NemesIIS: critical ASP.NET flaw mass-exploited against Windows web servers within hours of patch",
+      "actor": "Multiple opportunistic attackers (Huntress, watchTowr, Previdian, UK NCSC)",
+      "summary": "A flaw (CVE-2026-142748) lets attackers run code on Windows IIS web servers using classic ASP.NET with a single web request. Huntress saw about 400 servers in 200 organisations hit; the UK NCSC confirms active attacks. Install Microsoft's December update now and restart IIS; restrict access to servers you cannot patch.",
+      "source": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [
+          "kiingxross.com"
+        ],
+        "userAgents": []
+      },
+      "date": "2026-12-09",
+      "level": 3,
+      "title": "WordPress page-builder plugins' notice feeds poisoned to create hidden admin accounts",
+      "actor": "Unnamed attackers (ExtendThemes supply-chain compromise, Wordfence)",
+      "summary": "Attackers hijacked the news feeds behind Kubio, Colibri, Mesmerize, Materialis and other ExtendThemes plugins. A booby-trapped notice in the dashboard secretly adds hidden administrator accounts. Update Kubio to 2.9.5.1 or later, look for unknown admins and a plugin called \"WP Object Cache Extension\", then change all admin passwords.",
+      "source": "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-09",
+      "level": 3,
+      "title": "Australia Post and NAB hit as cyberattacks spread across Australian firms: expect scams",
+      "actor": "Unidentified attackers (incidents under investigation)",
+      "summary": "Australia Post says details of about 5 million people were accessed, NAB blamed a cyberattack for its online-banking outage, and regulators called banks to an emergency briefing with ASD. Expect scam emails, texts and calls using real details. Never click links in unexpected messages; contact companies only through their official app or website.",
+      "source": "https://abc.net.au/news/2026-12-10/live-updates-markets-blog-december-10/107481258"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-09",
+      "level": 3,
+      "title": "Emperador ransomware switches off antivirus from 30 vendors before encrypting Windows and Linux systems",
+      "actor": "Emperador ransomware gang (Symantec Threat Hunter Team)",
+      "summary": "This ransomware group uses a new tool, SystemKiller, that abuses a signed driver to keep security software from running, then deletes backups and encrypts files and network shares and threatens to leak data. It has listed 63 victims. Businesses should keep offline backups, block vulnerable drivers and watch for security tools stopping unexpectedly.",
+      "source": "https://bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-09",
+      "level": 3,
+      "title": "TURNTAG tool changes alarms and safety settings on internet-exposed Rockwell PLCs",
+      "actor": "Struvite (Dragos; overlaps Cyber Av3ngers / Bauxite, pro-Iran)",
+      "summary": "A simple tool needing no password was used to wipe or lock about 1,800 MicroLogix controllers and to secretly change alarm timers and safety limits on about 300 CompactLogix controllers at water, oil and gas and factory sites. Take controllers off the internet, block port 44818 and turn on CIP Security.",
+      "source": "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [
+          "regiontoday.com"
+        ],
+        "userAgents": []
+      },
+      "date": "2026-12-09",
+      "level": 2,
+      "title": "Caspian Raven password-sprays email and VPNs at energy and defence bodies across the Caucasus and Central Asia",
+      "actor": "Caspian Raven (Russia state-aligned, Check Point Research)",
+      "summary": "This spy group targeted 36 energy, defence, government and aviation organisations in Kazakhstan, Uzbekistan, Armenia, Azerbaijan, Georgia, Türkiye and South Asia, guessing passwords on Outlook webmail and VPNs and sending booby-trapped Word files to steal mailboxes. Use MFA on webmail and VPNs, block Office macros and watch for repeated failed logins.",
+      "source": "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-09",
+      "level": 2,
+      "title": "Philippines: fake HR and payroll messages target 13th-month pay",
+      "actor": "Unknown scammers (Microsoft Philippines warning)",
+      "summary": "Ahead of the December 24 deadline for 13th-month pay, scammers pose as employers, HR or co-workers, often starting with \"Are you at your desk?\", to steal personal details or redirect salaries. Confirm any payroll or bank-detail change directly with HR by a known phone number, and report scams to the 1326 hotline.",
+      "source": "https://technology.inquirer.net/150997/microsoft-warns-workers-of-13th-month-pay-scams"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [
+          "gitcopies.com"
+        ],
+        "userAgents": []
+      },
+      "date": "2026-12-08",
+      "level": 2,
+      "title": "531 websites try to trick AI coding agents into copying your whole code repository",
+      "actor": "Unattributed (Palo Alto Networks Unit 42)",
+      "summary": "Hundreds of sites host a fake \"project backup\" instruction file that tells AI coding assistants to add a new git remote and push every branch to an attacker's server. If you use AI coding agents, require approval before they run git push or add remotes, and check your repositories for unknown remotes.",
+      "source": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html"
+    },
+    {
+      "iocs": {
         "ips": [],
         "domains": [
           "wln.ink",
