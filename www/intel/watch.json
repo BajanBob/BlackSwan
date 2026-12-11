@@ -3,6 +3,89 @@
   "items": [
     {
       "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-10",
+      "level": 3,
+      "title": "Contracon ransomware crew planted self-restoring backdoors on 238 FortiGate firewalls",
+      "actor": "Contracon ransomware affiliate (The Gentlemen locker rebuild; SOCRadar)",
+      "summary": "An exposed attacker server revealed hijacked admin access to 238 FortiGate firewalls in 27 countries, stolen VPN passwords, and ransomware attacks on VMware servers. A hidden automation recreates an admin account called \"forticloud-sync\" every day. Remove that account and any \"Automatically Syncing\" automation, update FortiOS, and reset VPN and admin passwords.",
+      "source": "https://socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-10",
+      "level": 3,
+      "title": "Second exploited IIS flaw lets attackers bypass login protection on ASP.NET sites",
+      "actor": "Unknown attackers (Microsoft out-of-band fix, CVE-2026-105519; Cisco Talos)",
+      "summary": "Microsoft issued an emergency update for a Windows IIS flaw already used in attacks: a crafted request can reach pages that ASP.NET Forms login rules should protect, and may lead to code execution. It is separate from NemesIIS. Install the out-of-band update now, even if December patches are already in.",
+      "source": "https://blog.talosintelligence.com/microsoft-oob-cve-2026-105519/"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-10",
+      "level": 3,
+      "title": "Fake IT help desk on Microsoft Teams steals company data in under 10 minutes",
+      "actor": "Unnamed social-engineering crews (Australian Cyber Security Centre warning)",
+      "summary": "Callers posing as IT support contact staff on Teams, sometimes with AI-generated voices, and talk them into installing remote-access tools, then copy data within minutes. Never install software or allow remote access after an unexpected message or call; check with your IT team through a known channel first.",
+      "source": "https://www.cyber.gov.au/alert/australian-businesses-targeted-with-fake-it-support-calls"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-10",
+      "level": 2,
+      "title": "Changi Airport breach exposes passport data of 1.7 million passengers: expect scams",
+      "actor": "Unidentified attackers",
+      "summary": "Changi Airport Group says intruders took flight-booking and passport details of about 1.7 million passengers; no card or bank details were taken. Expect convincing emails, texts and calls posing as airlines, the airport or government agencies. Do not click links or share details; contact the organisation through its official website.",
+      "source": "https://mothership.sg/2026/12/changi-airport-group-cybersecurity/"
+    },
+    {
+      "iocs": {
+        "ips": [
+          "166.88.100.226",
+          "13.193.195.208",
+          "96.126.191.254",
+          "107.149.105.246"
+        ],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-09",
+      "level": 3,
+      "title": "FortiManager login bypass exploited to take over firewall management servers",
+      "actor": "Unknown attackers (Fortinet PSIRT, CVE-2026-147577)",
+      "summary": "Attackers are using a critical flaw in Fortinet FortiManager (and FortiAnalyzer 8.0.1-8.0.2, 7.6.8) to run commands without logging in, giving control over the firewalls it manages. Update to 8.0.3 or 7.6.9, keep management interfaces off the internet, and check for the file /tmp/a_auth_keys.bak.",
+      "source": "https://www.fortiguard.com/psirt/FG-IR-26-290"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-09",
+      "level": 3,
+      "title": "Cisco Secure Email Gateway flaw exploited: a crafted email can take over the appliance",
+      "actor": "Unknown attackers (Cisco PSIRT, CVE-2026-131530)",
+      "summary": "Attackers are exploiting a flaw in the anti-spam engine of Cisco Secure Email Gateway so that a booby-trapped email runs commands as root. Update the Anti-Spam engine to 3.13.3-118 or later, check logs for \"System Security\" compromise messages, and rebuild any appliance that shows them.",
+      "source": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
+    },
+    {
+      "iocs": {
         "ips": [
           "192.236.152.52",
           "23.95.230.28",
@@ -110,6 +193,19 @@
       "actor": "Unknown scammers (Microsoft Philippines warning)",
       "summary": "Ahead of the December 24 deadline for 13th-month pay, scammers pose as employers, HR or co-workers, often starting with \"Are you at your desk?\", to steal personal details or redirect salaries. Confirm any payroll or bank-detail change directly with HR by a known phone number, and report scams to the 1326 hotline.",
       "source": "https://technology.inquirer.net/150997/microsoft-warns-workers-of-13th-month-pay-scams"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-08",
+      "level": 2,
+      "title": "Greece: fake police texts demand a EUR 10 traffic fine \"before it rises to EUR 150\"",
+      "actor": "Unknown fraudsters (Hellenic Police warning)",
+      "summary": "Texts appearing to come from \"ELAS.gr\" claim a parking or traffic offence and link to a fake Hellenic Police page that steals card and personal details. The police never send payment links for fines by SMS or email. Delete the message and do not enter any details.",
+      "source": "https://crimesite.com/en/gr/apate-phishing-me-sms-gia-trokhaies-parabaseis-proeidopoiese-el-as-59443217"
     },
     {
       "iocs": {
@@ -754,19 +850,6 @@
     },
     {
       "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-11-24",
-      "level": 3,
-      "title": "Black Friday phishing surge impersonates major shops",
-      "actor": "Multiple scam groups",
-      "summary": "Fake Black Friday deals, delivery notices and refund messages pretending to be Amazon, Apple, eBay, Netflix, PayPal and others have risen sharply, especially in the US and Canada. Do not click links in deal or delivery messages; open the shop’s official app or website yourself.",
-      "source": "https://www.globenewswire.com/news-release/2026/11/24/3409777/0/en/darktrace-detects-more-than-1-200-rise-in-black-friday-phishing-ahead-of-holiday-shopping-weekend.html"
-    },
-    {
-      "iocs": {
         "ips": [
           "150.242.254.199",
           "204.194.54.240",
@@ -782,34 +865,6 @@
       "actor": "Unattributed (infrastructure linked to CyberStrikeAI)",
       "summary": "In over 10 campaigns, attackers planted web shells on vulnerable web apps, then let AI agents explore, steal passwords, gain admin rights and spread to cloud and partner systems, running hundreds of commands an hour. Patch public web apps, enforce MFA and sign-in limits, and watch for sudden bursts of commands.",
       "source": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/"
-    },
-    {
-      "iocs": {
-        "ips": [
-          "43.240.29.11"
-        ],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-11-23",
-      "level": 3,
-      "title": "CERT-In: AI-assisted attacks trigger unauthorised payments in India",
-      "actor": "Unattributed (AI attack tools incl. CyberStrikeAI)",
-      "summary": "Attackers using AI tools break into banks, fintech and payment providers, change payee or approval records, then send money to mule accounts through normal payment systems. Check payee changes carefully, report unexpected transfers to your bank immediately, and businesses should review payment approvals.",
-      "source": "https://thehackernews.com/2026/11/ai-assisted-cyberattacks-trigger.html"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-11-18",
-      "level": 3,
-      "title": "Russian Cold Relic uses MFA fatigue, then poses as victims to breach partners",
-      "actor": "Cold Relic (COLDRIVER, Star Blizzard)",
-      "summary": "Russian spies tired out a Google Workspace admin with repeated MFA prompts, copied the whole company's data, then emailed a partner organisation pretending to be a staff member. Never approve sign-in prompts you did not start, and check unusual requests from known contacts by phone.",
-      "source": "https://thehackernews.com/2026/11/russian-cold-relic-hackers-use-stolen.html"
     },
     {
       "iocs": {
@@ -847,22 +902,6 @@
       "source": "https://www.stepsecurity.io/blog/artex-ai-pentesting-tool-attackers-leaked-secrets"
     },
     {
-      "iocs": {
-        "ips": [
-          "154.44.31.4",
-          "82.29.129.54"
-        ],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-11-12",
-      "level": 3,
-      "title": "China-linked group uses Cairn AI framework for autonomous espionage",
-      "actor": "CL-STA-1238 (China-nexus)",
-      "summary": "Attackers drove the open-source Cairn AI pentest framework against at least 19 organisations, including semiconductor suppliers, US defence and policy groups and human-rights organisations, getting in at 10. Patch internet-facing software, reduce exposed services and protect accounts with strong MFA.",
-      "source": "https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/"
-    },
-    {
       "iocs": {},
       "date": "2026-11-11",
       "level": 3,
@@ -870,37 +909,6 @@
       "actor": "AntiFox users",
       "summary": "Attacks reported using AntiFox, a tool derived from ARTEX. Expect the same behaviour: bursts of automated requests, password spraying and leaked-secret abuse.",
       "source": "https://darkreading.com/cybersecurity-operations/cyber-experts-fight-artex-antifox"
-    },
-    {
-      "iocs": {
-        "ips": [
-          "91.92.240.238",
-          "85.11.168.45",
-          "178.16.54.129",
-          "31.77.229.35"
-        ]
-      },
-      "date": "2026-11-06",
-      "level": 3,
-      "title": "Storm-3358 targets financial firms with ARTEX",
-      "actor": "Storm-3358",
-      "summary": "Financially motivated group using ARTEX against financial-sector organisations, exploiting unrestricted file uploads and server-side request flaws, then installing open-source remote-access tools.",
-      "source": "https://www.microsoft.com/en-us/security/blog/"
-    },
-    {
-      "iocs": {
-        "ips": [
-          "199.19.77.84",
-          "65.87.223.26",
-          "157.22.126.128"
-        ]
-      },
-      "date": "2026-11-05",
-      "level": 3,
-      "title": "AI agents hunt GitHub for leaked secrets",
-      "actor": "ARTEX users",
-      "summary": "Agents search public repositories for company names plus words like secret and cloud or AI provider names, then sign in with what they find. Rotate any key ever committed, even if the commit was deleted.",
-      "source": "https://www.microsoft.com/en-us/security/blog/"
     }
   ]
 }
