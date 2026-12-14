@@ -7,6 +7,32 @@
         "domains": [],
         "userAgents": []
       },
+      "date": "2026-12-13",
+      "level": 2,
+      "title": "China-linked StormBamboo uses Nepal-Tibet flood lures to plant Sliver spyware on Tibetan groups",
+      "actor": "StormBamboo / Evasive Panda (Volexity)",
+      "summary": "Emails sent from a hacked Nepali provincial government account ask recipients to verify flood casualties and link to an archive that installs the Sliver remote-control implant. More than 200 Tibetan, Nepalese and international recipients were targeted. Do not open archive attachments from unexpected official emails; confirm by phone first.",
+      "source": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-13",
+      "level": 2,
+      "title": "South Korea: fake delivery-fee and traffic-fine texts lead to large overseas card charges",
+      "actor": "Unattributed smishing (Financial Supervisory Service alert)",
+      "summary": "Texts ask you to pay a small redelivery fee or traffic fine; the link opens a fake payment page that steals card details, then millions of won are charged abroad. Do not pay through text links; check on the courier's or police site. Fine notices come only via KakaoTalk or PASS. Suspend your card if you entered it.",
+      "source": "https://news.sbs.co.kr/english/article.do?news_id=N1008890552"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
       "date": "2026-12-11",
       "level": 3,
       "title": "Microsoft: attackers use ARTEX AI to steal ASP.NET keys from NemesIIS-hit servers, keeping access after patching",
@@ -108,6 +134,19 @@
       "actor": "Unidentified attackers (APEXX payment provider breach)",
       "summary": "Names, contact details and booking references of about 500,000 Ryanair passengers were stolen from payment firm APEXX. No card data was taken, but scammers can quote your real booking. Be wary of emails, texts or calls about your flight; Ryanair never asks for your full card number or security code.",
       "source": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-11",
+      "level": 3,
+      "title": "Ledger wallet flaw can expose private keys; Bitcoin Taproot users urged to move funds",
+      "actor": "Unknown attackers exploiting Ledger SDK signing flaw",
+      "summary": "Weak randomness in older Ledger app versions lets attackers work out private keys from past signatures; some Taproot wallets have already been emptied. Update the Bitcoin app to 2.6.0 and Ledger OS, then move funds to a new account. Kaspa, Qtum and five other apps are also affected. Ledger never asks for your recovery phrase.",
+      "source": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html"
     },
     {
       "iocs": {
@@ -244,6 +283,69 @@
       "actor": "Unidentified attackers",
       "summary": "Changi Airport Group says intruders took flight-booking and passport details of about 1.7 million passengers; no card or bank details were taken. Expect convincing emails, texts and calls posing as airlines, the airport or government agencies. Do not click links or share details; contact the organisation through its official website.",
       "source": "https://mothership.sg/2026/12/changi-airport-group-cybersecurity/"
+    },
+    {
+      "iocs": {
+        "ips": [
+          "156.240.9.93",
+          "156.233.235.221",
+          "182.16.82.194",
+          "148.66.59.46",
+          "148.66.13.106",
+          "148.66.13.70",
+          "154.36.161.241",
+          "23.132.132.30",
+          "23.132.132.70",
+          "186.244.247.196",
+          "23.153.36.167",
+          "23.153.36.230",
+          "186.241.121.142",
+          "23.132.132.45",
+          "23.132.132.134",
+          "38.55.150.245",
+          "156.238.235.191"
+        ],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-10",
+      "level": 3,
+      "title": "CyberSuperMan used ARTEX and CyberStrikeAI agents for a 54-hour break-in at a lender",
+      "actor": "CyberSuperMan (Group-IB)",
+      "summary": "An attacker's exposed server shows AI agents running a 54-hour intrusion into a South American lender, preparing a WordPress supply-chain attack on a Central Asian lender and building a payout-fraud console for South Asian payment systems. Group-IB counts 54 financial firms hit by AI agents. Patch internet-facing apps and limit payment keys.",
+      "source": "https://www.group-ib.com/blog/cybersuperman-ai-agent/"
+    },
+    {
+      "iocs": {
+        "ips": [
+          "103.183.115.177"
+        ],
+        "domains": [
+          "viewinvoicepdf.com",
+          "mailgoogle.app",
+          "mailgoogle.net"
+        ],
+        "userAgents": []
+      },
+      "date": "2026-12-10",
+      "level": 3,
+      "title": "Fake customer-complaint emails install Nvalt tool and PureHVNC remote-control malware",
+      "actor": "Unattributed (Fortinet FortiGuard Labs)",
+      "summary": "Emails posing as unhappy customers attach a PDF with a fake video error that links to a fake Google Drive download. It installs a new remote-management tool, Nvalt, then PureHVNC, which gives attackers control and hunts crypto wallets. Seen in 46 countries. Do not download files from complaint emails; report them to IT.",
+      "source": "https://gbhackers.com/fake-customer-complaint-emails"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-10",
+      "level": 2,
+      "title": "Avant lender breach exposes bank and ID details of nearly 11 million people: expect scams",
+      "actor": "N0n extortion group (claimed)",
+      "summary": "Hackers used a vendor's password to access US lender Avant from April to October, taking names, Social Security numbers, ID details and bank account numbers. Expect convincing loan and bank phishing. Freeze your credit, turn on bank alerts, and verify any breach letter by calling Avant's listed number before clicking links.",
+      "source": "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/"
     },
     {
       "iocs": {
@@ -585,47 +687,6 @@
       "iocs": {
         "ips": [],
         "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-07",
-      "level": 2,
-      "title": "Greece: fake tax-office texts ask taxpayers to \"change\" Taxisnet passwords",
-      "actor": "Unknown fraudsters",
-      "summary": "Texts and emails posing as Greece's tax authority AADE cite a cyberattack and urge taxpayers and accountants to click a link to reset Taxisnet passwords, stealing logins. AADE never sends links; change passwords only by typing myaade.gov.gr yourself. Delete the message.",
-      "source": "https://en.protothema.gr/2026/12/07/aade-issues-urgent-warning-over-misleading-text-messages-how-to-change-your-taxisnet-passwords/"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-07",
-      "level": 2,
-      "title": "TeamViewer fixes maximum-severity flaw that could let attackers take over computers",
-      "actor": "None known (no attacks seen yet)",
-      "summary": "TeamViewer patched a critical flaw chain in TeamViewer Remote, Tensor and ONE that could let attackers run code on machines with TeamViewer installed. No attacks are known yet, but remote-access tools are prime targets. Update TeamViewer now, or stop it until you can.",
-      "source": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [
-          "wtechnote.org"
-        ],
-        "userAgents": []
-      },
-      "date": "2026-12-07",
-      "level": 2,
-      "title": "Patchwork spies hit 123 organisations, mostly Pakistani government, with BADNEWS backdoor",
-      "actor": "Patchwork (Dropping Elephant), India-nexus",
-      "summary": "Group-IB says Patchwork sent spear-phishing from hijacked real mailboxes, with password-protected RAR files hiding a shortcut that installs the BADNEWS spy backdoor, and also password-sprayed mailboxes. Targets include governments, ISPs and telecoms in Pakistan, China and Sri Lanka. Be wary of archives with the password in the email and use MFA on mail.",
-      "source": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
         "userAgents": [
           "artex-auth-pentest"
         ]
@@ -636,19 +697,6 @@
       "actor": "Multiple actors using ARTEX and similar agentic frameworks",
       "summary": "The FBI warns that since October attackers worldwide have used AI agents such as ARTEX to run most steps of a break-in automatically, from scanning to stealing data. Organisations should reduce exposed services, use phishing-resistant MFA, rate-limit APIs, and watch for bursts of automated logins or user agents containing \"artex\".",
       "source": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-05",
-      "level": 2,
-      "title": "UltraMob spyware hid in Apple's App Store and fake Italian phone-carrier sites",
-      "actor": "UltraMob (attributed to Robco SpA / MKV Srls)",
-      "summary": "A commercial spyware posed as the iPhone app \"MySupport\" for six months and, on Android, as a \"Smart Scan\" app pushed by fake TIM, Vodafone, WindTre and other carrier pages. It can record audio, track location and read chats. Delete unknown support apps, never install APKs from links, and don't run Shortcuts or redeem codes from strangers.",
-      "source": "https://osservatorionessuno.org/blog/2026/11/ultramob-android-and-ios-spyware-framework/"
     },
     {
       "iocs": {
@@ -699,21 +747,6 @@
       "actor": "Unattributed",
       "summary": "Videos on 253 YouTube channels promote Roblox multi-account, shader and copying tools that are really malicious Chrome extensions stealing cookies, passwords, card numbers and crypto recovery phrases from email, social, AI and Roblox accounts. Only install extensions from the Chrome Web Store, avoid game hacks, and remove unknown extensions.",
       "source": "https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/"
-    },
-    {
-      "iocs": {
-        "ips": [
-          "5.39.253.206"
-        ],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-04",
-      "level": 2,
-      "title": "China-linked spies hit Russian and Belarusian organisations with EAGERBEE backdoor",
-      "actor": "CoughingDown (EAGERBEE, ShadowRelay, PhantomNet)",
-      "summary": "Kaspersky found dozens of government, science, education and business organisations in Russia and Belarus infected with backdoors that let attackers spy and run commands; a separate attack hijacked ViPNet software updates. Organisations should check servers for unknown services and side-loaded DLLs and verify software updates.",
-      "source": "https://securelist.com/eagerbee-phantomnet-2026-backdoors-hellonet/122145/"
     },
     {
       "iocs": {
@@ -802,19 +835,6 @@
       "actor": "TGR-STA-1128 (Cyber Av3ngers, Bauxite, Hydro Kitten, UNC5691)",
       "summary": "An IRGC-linked group is breaking into internet-exposed industrial controllers at US and UK water and energy sites, changing their logic and screens, and probing FortiGate firewalls in the Middle East. Take controllers off the internet, change default passwords and watch for unexpected logic changes.",
       "source": "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-03",
-      "level": 2,
-      "title": "DoorDash breach via AI-assisted attack: expect targeted phishing",
-      "actor": "Unknown attackers using automated AI tools",
-      "summary": "DoorDash says attackers used AI tools to exploit a flaw and copy customer and driver names, emails, phone numbers and delivery addresses. Passwords and card data were not taken. Expect convincing scam emails, texts and calls mentioning your orders; log in only through the official app and never share codes.",
-      "source": "https://bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack"
     },
     {
       "iocs": {
