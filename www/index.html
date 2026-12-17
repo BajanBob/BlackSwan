@@ -249,8 +249,10 @@
           <li><b>Servers:</b> block outbound traffic from servers to callback and tunnel services (webhook.site, interactsh, ngrok, trycloudflare) and to AI model services they don’t need; enforce IMDSv2 on AWS; reject unsigned SAML.</li>
           <li><b>Least privilege:</b> database accounts can’t run commands or write files; only a few accounts can read LAPS passwords.</li>
           <li><b>IIS servers (NemesIIS):</b> install the December 2026 .NET Framework update and restart; rotate ASP.NET machine keys on internet-facing servers; block w3wp.exe from starting cmd or PowerShell; check aspnet_client, system_web, Config and App_Start for <span class="code">_vti_*.aspx</span> files.</li>
+          <li><b>Web-server worms (Autohunt):</b> stop web servers opening new outbound connections they don’t need; look for <span class="code">WinDefUpd</span> tasks and unknown Defender exclusions; isolate an infected server before restarting it.</li>
+          <li><b>Microsoft 365 accounts:</b> require a trusted device or temporary pass to add sign-in methods; after a phishing hit, remove unknown authenticators (<span class="code">NO_DEVICE</span>) and dot-named inbox rules as well as resetting the password.</li>
           <li><b>Ransomware readiness:</b> turn on Defender Tamper Protection and Microsoft’s vulnerable-driver blocklist; alert when security services stop or backups are deleted; keep one backup offline.</li>
-          <li><b>AI coding agents:</b> make them ask before <span class="code">git push</span> or adding remotes, limit their network access, and remove git remotes nobody recognises.</li>
+          <li><b>AI coding agents:</b> make them ask before <span class="code">git push</span> or adding remotes, limit their network access, and remove git remotes nobody recognises. Review <span class="code">.claude</span>, <span class="code">.gemini</span>, <span class="code">.cursor</span> and <span class="code">.vscode</span> files in a project like code before opening it.</li>
           <li><b>Deception:</b> plant decoy keys and accounts that nothing legitimate uses. AI agents grab them eagerly, and any use is a certain alarm.</li>
           <li><b>Response:</b> disable a suspicious app or key automatically, then confirm; export sign-in and audit logs before deleting anything.</li>
         </ol>

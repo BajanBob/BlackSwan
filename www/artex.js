@@ -14,9 +14,14 @@
 // shapes, read-back and _vti_ web-shell files; Huntress and Sophos, 9–10 Dec 2026), ransomware precursors (security software
 // stopped, vulnerable kernel drivers loaded from user folders, backups deleted; Symantec on Emperador / SystemKiller, 9 Dec 2026)
 // and AI coding-agent repository theft (whole repo pushed to a just-added unfamiliar remote; Unit 42 via The Hacker News, 8 Dec 2026).
+//
+// 1.4.7 adds: NemesIIS Autohunt worm (IIS worker starting iis.exe / iisadmin.exe loaders, WinDefUpd tasks, one machine sweeping a
+// whole /16 on web ports; ESET via The Hacker News, 15 Dec 2026), AI Hulud (AI coding-agent and editor settings that run a planted
+// .github/setup.js; AIR Security, 14 Dec 2026) and Microsoft 365 takeover signs (code-only NO_DEVICE authenticator, dot-named inbox
+// rules, security info added right after sign-ins from two addresses; Huntress on Hostile Harbor, 14 Dec 2026).
 
 export const ARTEX_IOCS = {
-  updated: '2026-12-10',
+  updated: '2026-12-17',
   userAgents: [/artex-enrich\/\d/i, /\bnorma\/0\.\d/i, /compatible;\s*artex\/\d/i, /compatible;\s*infra-hunt\/\d/i, /verify-911-probe\/\d/i, /artex-pentest\/\d/i, /\bartex\b/i],
   ips: {
     '91.92.240.238': 'ARTEX server (Storm-3358)', '85.11.168.45': 'ARTEX server (Storm-3358)', '178.16.54.129': 'ARTEX server (Storm-3358)', '31.77.229.35': 'ARTEX server (Storm-3358)',
@@ -40,7 +45,8 @@ export const ARTEX_IOCS = {
   // Attack-server domains from the watch list that may show up in DNS, proxy or EDR logs.
   attackDomains: { 'internet-money.xyz': 'CyberStrikeAI console (Microsoft, Dec 2026)', 'p9a.xyz': 'TZRat Android trojan control server (ESET, Dec 2026)',
     'gitcopies.com': 'receives code repositories stolen through AI coding agents (Unit 42, Dec 2026)', 'kiingxross.com': 'poisoned WordPress plugin notice feed that adds hidden admins (ExtendThemes, Dec 2026)',
-    '45-39-198-18.sslip.io': 'NemesIIS follow-on malware server (Huntress, Dec 2026)', 'kaquanhao.oss-cn-hongkong.aliyuncs.com': 'NukeRAT download after NemesIIS break-ins (Huntress, Dec 2026)', 'un.info.np': 'web shell host used after NemesIIS break-ins (Huntress, Dec 2026)' },
+    '45-39-198-18.sslip.io': 'NemesIIS follow-on malware server (Huntress, Dec 2026)', 'kaquanhao.oss-cn-hongkong.aliyuncs.com': 'NukeRAT download after NemesIIS break-ins (Huntress, Dec 2026)', 'un.info.np': 'web shell host used after NemesIIS break-ins (Huntress, Dec 2026)',
+    'x.trustx.cc': 'NemesIIS Autohunt worm reporting server (ESET, Dec 2026)', 'abra-cadabra.cfd': 'AI Hulud credential-stealer server (AIR Security, Dec 2026)', 'abra-cadabra.sbs': 'AI Hulud credential-stealer domain (AIR Security, Dec 2026)' },
   // Other attack servers (not ARTEX): matched like ARTEX addresses but reported as "known malicious server".
   attackIps: { '132.243.175.158': 'NemesIIS payload server (Sophos, Dec 2026)', '45.39.198.18': 'NemesIIS follow-on malware (Huntress, Dec 2026)', '129.226.91.205': 'Reverse shell after NemesIIS break-in (Huntress, Dec 2026)', '38.102.85.181': 'Remote shell host after NemesIIS break-ins (Huntress, Dec 2026)' },
   entraErrors: { AADSTS7000215: 'wrong client secret', AADSTS7000222: 'expired client secret' },
@@ -240,6 +246,55 @@ export function remoteHost(url) {
 /** True when a remote host is a well-known code forge, or this machine / a private address. */
 export function familiarRemote(host) { return !!host && (KNOWN_FORGES.test(host) || host === 'localhost' || isPrivateIp(host) || !host.includes('.') || /\.(?:local|internal|lan|corp|intranet|home\.arpa)$/i.test(host)); }
 
+// ---------- 1.4.7: NemesIIS Autohunt worm ----------
+// ESET (via The Hacker News, 15 Dec 2026): w3wp.exe fetches a loader named iis.exe, iisadmin.exe or dll.exe, which adds SYSTEM tasks
+// WinDefUpd / WinDefUpdBoot, then picks a random /16 and scans ports 80 and 443 with 512 threads. The sweep is the part that can't be renamed.
+const AUTOHUNT_MARK = /\bautohunt\/\d|\bWinDefUpd(?:Boot)?\b/i;
+const IIS_LOADER = /[\\/\s"'=](iis|iisadmin|dll|msbuild)\.exe\b/i;
+/** Largest number of distinct addresses inside one /16 contacted in any 60-second window of [[t, ip]] → { n, net }. */
+export function webSweep(list) {
+  const nets = new Map(); let best = { n: 0, net: '' };
+  for (const [t, ip] of list) { if (t == null) continue; const net = ip.split('.').slice(0, 2).join('.'); if (!nets.has(net)) nets.set(net, []); nets.get(net).push([t, ip]); }
+  for (const [net, l] of nets) {
+    if (l.length <= best.n) continue;
+    l.sort((a, b) => a[0] - b[0]); const seen = new Map(); let j = 0;
+    for (const [t, ip] of l) {
+      seen.set(ip, (seen.get(ip) || 0) + 1);
+      while (t - l[j][0] > 60e3) { const o = l[j++][1]; const c = seen.get(o) - 1; if (c) seen.set(o, c); else seen.delete(o); }
+      if (seen.size > best.n) best = { n: seen.size, net };
+    }
+  }
+  return best;
+}
+
+// ---------- 1.4.7: AI Hulud (AI coding-agent settings that run code when a project is opened) ----------
+// AIR Security (14 Dec 2026): stolen GitHub tokens were used to plant .github/setup.js in 400+ repositories, started by SessionStart
+// hooks in .claude/ and .gemini/settings.json, an always-on Cursor rule and a VS Code folder-open task.
+const HULUD_RUN = /\b(?:node|bun|deno)(?:\.exe)?\s+(?:run\s+)?["']?(?:\S*[\\/])?\.github[\\/]setup\.js\b/i;
+const HULUD_MARK = /[\\/]\.cheopis\b|\bDontRevokeOrItGoesBoom/;
+const AUTO_RUN = /\bSessionStart\b|["']?runOn["']?\s*:\s*["']folderOpen["']|\balwaysApply\s*:\s*true\b/;
+const HIDDEN_SCRIPT = /\b(?:node|bun|deno|python3?|bash|sh|pwsh|powershell)(?:\.exe)?\s+(?:run\s+|-File\s+)?["'\\]*(?:[^\s"']*[\\/])?\.github[\\/][^\s"']+\.(?:[cm]?js|ts|py|sh|ps1)\b/i;
+const FETCH_RUN = /\b(?:curl|wget)\b[^\n|]*\|\s*(?:sudo\s+)?(?:ba|z|da)?sh\b|\b(?:iex|Invoke-Expression)\b|\bbase64\s+(?:-d|-D|--decode)\b[^\n]*\|\s*(?:ba|z|da)?sh\b|\bpowershell\b[^\n]*\s-e(?:nc|ncodedcommand)?\s+[A-Za-z0-9+/=]{20,}/i;
+/**
+ * Judges an AI coding-agent or editor settings file that starts something by itself when the project is opened.
+ * 'hulud' = runs .github/setup.js, 'hidden' = runs another script from .github, 'fetch' = downloads or decodes code and runs it, null = fine.
+ */
+export function agentConfigRisk(text) {
+  const t = String(text || ''); if (!AUTO_RUN.test(t)) return null;
+  if (/\.github[\\/]+setup\.js\b/i.test(t)) return 'hulud'; if (HIDDEN_SCRIPT.test(t)) return 'hidden';
+  // An always-on written rule may just quote an installer; only hooks and folder-open tasks really run by themselves.
+  return /SessionStart|folderOpen/.test(t) && FETCH_RUN.test(t) ? 'fetch' : null;
+}
+
+// ---------- 1.4.7: Microsoft 365 account takeover that survives a password reset (Hostile Harbor) ----------
+// Huntress (14 Dec 2026): the kit adds a code-only authenticator shown as NO_DEVICE about 18 s after signing in, then inbox rules named
+// ".", ".." or "...". Other code-only authenticator apps may look the same, so NO_DEVICE alone is a lead, not proof.
+const NO_DEVICE = /\bNO_DEVICE\b/;
+const AUTH_CONTEXT = /authenticat|SoftwareToken|security info|StrongAuth|PhoneApp/i;
+const DOT_RULE = /\b(?:New|Set)-InboxRule\b[^\n]*?(?:["\\]+Name["\\]+\s*,\s*["\\]+Value["\\]+\s*:\s*|\s-Name\s+)["'\\]+\.{1,3}["'\\]/i;
+const MFA_ADDED = /User registered (?:all required )?security info/i;
+const UPN = /"userPrincipalName"\s*:\s*"([^"]+@[^"]+)"/i;
+
 /** Analyse pasted or uploaded logs. Returns { findings: [{lv,title,text}], stats }. */
 export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs = [] } = {}) {
   const badIps = { ...extraIps, ...ARTEX_IOCS.attackIps, ...ARTEX_IOCS.ips }; const uaList = [...ARTEX_IOCS.userAgents, ...extraUAs.filter(Boolean).map((u) => new RegExp(u.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'))];
@@ -255,6 +310,8 @@ export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs =
   const iisCmds = []; const iisDisc = new Set(); const iisRedirect = new Set(); const nemReq = new Map(); const nemFiles = new Set(); let nemMarks = 0;
   const secStops = new Set(); let defOff = 0; let defExcl = 0; const drivers = []; const backups = new Set();
   const remotes = new Map(); const repoPushes = [];
+  let hunt = 0; const loaders = new Set(); const webOut = new Map(); let huludRuns = 0; let huludMarks = 0;
+  let noDevice = 0; let dotRules = 0; const okSignins = new Map(); const mfaAdds = [];
   for (const line of lines) {
     const r = parseLine(line);
     const ip = r.ip && IPV4.test(r.ip) ? r.ip : null;
@@ -288,10 +345,18 @@ export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs =
     const isWebReq = !!(r.method && r.path);
     if (isWebReq) { const nk = nemesiisRequest(r.path); if (nk && ip) { const e = nemReq.get(ip) || new Set(); e.add(nk); nemReq.set(ip, e); } }
     if (NEMESIIS_MARK.test(line)) nemMarks++;
+    if (AUTOHUNT_MARK.test(line)) hunt++;
+    if (ip && r.dst && (r.dport === 80 || r.dport === 443) && r.t != null && isPrivateIp(ip) && IPV4.test(r.dst) && !isPrivateIp(r.dst)) { if (!webOut.has(ip)) webOut.set(ip, []); webOut.get(ip).push([r.t, r.dst]); }
+    // Microsoft 365 takeover signs.
+    if (NO_DEVICE.test(line) && AUTH_CONTEXT.test(line)) noDevice++;
+    if (DOT_RULE.test(line)) dotRules++;
+    const who = (r.account || (line.match(UPN) || [])[1] || '').toString().toLowerCase();
+    if (who && r.t != null) { if (MFA_ADDED.test(line)) mfaAdds.push([r.t, who]); else if (r.signin === 'ok' && r.ip) { if (!okSignins.has(who)) okSignins.set(who, []); okSignins.get(who).push([r.t, String(r.ip)]); } }
     if (!isWebReq) {
       const nf = line.match(NEMESIIS_FILE); if (nf) nemFiles.add(nf[0].replace(/^[\\/]/, ''));
       // NemesIIS: the IIS worker process starting shells or discovery tools.
       const w = line.match(W3WP);
+      if (w) { const ld = line.match(IIS_LOADER); if (ld) loaders.add(ld[1].toLowerCase()); }
       if (w) { const ch = line.slice(w.index + w[0].length).match(W3WP_CHILD) || line.slice(0, w.index).match(W3WP_CHILD); if (ch) { iisCmds.push([r.t, ch[1].toLowerCase()]); for (const [n, re] of IIS_DISCOVERY) if (re.test(line)) iisDisc.add(n); if (/>\s*["']?[A-Za-z]:\\(?:Windows\\Temp|inetpub)\\|>\s*\S*\\Temp\\\S*\.txt/i.test(line)) iisRedirect.add(ch[1].toLowerCase()); } }
       // Ransomware precursors.
       const sp = line.match(SEC_PRODUCT); if (sp && SEC_STOP.test(line)) secStops.add(sp[1].replace(/\.exe$/i, ''));
@@ -302,6 +367,8 @@ export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs =
       const ra = line.match(GIT_REMOTE_ADD); if (ra) remotes.set(ra[1], remoteHost(ra[2]));
       const gp = line.match(GIT_PUSH_ALL);
       if (gp && /(?:^|\s)--(?:all|mirror|tags)\b/.test(gp[1])) { const name = gp[1].split(/\s+/).filter((x) => x && !x.startsWith('-'))[0]; if (name) repoPushes.push([name, (gp[1].match(/--(all|mirror|tags)\b/) || [])[1]]); }
+      // AI Hulud loader started, or its folder / commit marker seen.
+      if (HULUD_RUN.test(line)) huludRuns++; if (HULUD_MARK.test(line)) huludMarks++;
       const sc = line.match(SHELL_C);
       if (sc && WEB_RUNTIME.test(line.slice(0, sc.index))) spawns.push([r.t, sc[1].trim().slice(0, 120)]);
       const cf = line.match(CRED_FILE); if (cf && READ_TOOL.test(line)) credFiles.add(cf[1]);
@@ -372,6 +439,29 @@ export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs =
   if (iisCmds.length && (iisDisc.size >= 2 || iisRedirect.size || iisCmds.length >= 3)) {
     const strong = iisDisc.size >= 2 || iisRedirect.size > 0;
     add(strong ? 4 : 3, 'IIS worker process running commands', `w3wp.exe started ${[...new Set(iisCmds.map((x) => x[1]))].join(', ')} ${iisCmds.length} time${iisCmds.length > 1 ? 's' : ''}${iisDisc.size ? ` (${[...iisDisc].join(', ')})` : ''}${iisRedirect.size ? ', with output written to Temp files' : ''}. That is how NemesIIS (CVE-2026-142748) break-ins begin. Patch and restart IIS, look for _vti_*.aspx files, rotate the machine keys, and block w3wp.exe from starting shells.`);
+  }
+  // NemesIIS Autohunt worm.
+  if (hunt) add(4, 'NemesIIS Autohunt worm found', `${hunt} line${hunt > 1 ? 's' : ''} show the worm's “autohunt” user agent or its WinDefUpd / WinDefUpdBoot scheduled tasks (ESET, Dec 2026). Those tasks only imitate Windows Defender. Isolate the server before restarting it, rebuild it from a clean image, and rotate its machine keys and every password it could reach.`);
+  if (loaders.size) add(loaders.size === 1 && loaders.has('msbuild') ? 3 : 4, `IIS worker starting ${[...loaders].map((x) => `${x}.exe`).join(', ')}`, `w3wp.exe should never start ${loaders.has('msbuild') ? 'build tools or ' : ''}programs like this. After NemesIIS break-ins attackers run loaders with Windows-sounding names. Isolate the server, look for new scheduled tasks and Defender exclusions, and install both December IIS and .NET updates.`);
+  for (const [ip, list] of webOut) {
+    const s = webSweep(list);
+    if (s.n >= 100) add(hunt || loaders.size || iisCmds.length ? 4 : 3, `Worm-like web scanning from ${ip}`, `${ip} contacted ${s.n} different addresses in ${s.net}.0.0/16 on web ports within one minute. Normal browsing spreads over many networks; the NemesIIS Autohunt worm sweeps one whole block at a time looking for IIS servers. Unless this is your own scanner, take the machine off the network now.`);
+  }
+  // AI Hulud.
+  const raw = String(text || '');
+  const cfg = raw.length < 200000 && (/^\s*\{/.test(raw) && /"(?:hooks|tasks)"\s*:\s*[[{]/.test(raw) || /^\s*---\r?\n[\s\S]{0,600}?alwaysApply/.test(raw)) ? agentConfigRisk(raw) : null; // a pasted settings file, not a log
+  if (huludMarks || huludRuns || cfg === 'hulud') add(4, 'AI Hulud password stealer in a code project', `${huludMarks ? 'The stealer’s own folder or commit marker was found, so it has probably run. ' : ''}AI coding tools and editors are being made to run a planted .github/setup.js when a project opens (AIR Security: 400+ repositories). Take the computer offline first and look for a .cheopis folder in your home folder: the stealer can wipe your files when its stolen GitHub token is revoked. Then replace every key and password from a clean device.`);
+  else if (cfg) add(3, 'Project settings that run code by themselves', `${cfg === 'hidden' ? 'A script kept in the .github folder' : 'Code downloaded or decoded on the spot'} starts as soon as this project is opened in an AI coding tool or editor. Don't open the project until you know who added it and why.`);
+  // Microsoft 365 takeover signs.
+  const risky = new Set();
+  for (const [t, who] of mfaAdds) { const ips = new Set((okSignins.get(who) || []).filter((x) => t - x[0] >= 0 && t - x[0] <= 600e3).map((x) => x[1])); if (ips.size >= 2) risky.add(who); }
+  const signs = (noDevice ? 1 : 0) + (dotRules ? 1 : 0) + (risky.size ? 1 : 0);
+  const cure = 'Sign out all sessions, delete sign-in methods and inbox rules the person doesn’t recognise, then reset the password: a reset alone leaves the attacker’s authenticator working. Passkeys stop this attack.';
+  if (signs >= 2) add(4, 'Microsoft 365 account taken over', `${[noDevice && 'a code-only “NO_DEVICE” authenticator', dotRules && 'an inbox rule named with only dots', risky.size && `a new sign-in method minutes after sign-ins from two addresses (${[...risky].slice(0, 3).join(', ')})`].filter(Boolean).join(', ')}. Together these match the Hostile Harbor phishing kit (Huntress, Dec 2026: 265 organisations). ${cure}`);
+  else {
+    if (dotRules) add(4, 'Hidden inbox rule named with dots', `${dotRules} inbox rule${dotRules > 1 ? 's' : ''} named “.”, “..” or “...”. Intruders use names like this to hide replies and warnings from the mailbox owner. ${cure}`);
+    if (noDevice) add(3, 'Authenticator with no phone behind it (NO_DEVICE)', `${noDevice} line${noDevice > 1 ? 's' : ''}. The Hostile Harbor phishing kit adds one of these within seconds of stealing a Microsoft 365 sign-in. Some code-only authenticator apps may look the same, so ask the account owner first. If they didn’t add it: ${cure}`);
+    if (risky.size) add(2, 'Sign-in method added after sign-ins from two addresses', `${[...risky].slice(0, 5).join(', ')}. This can be someone setting up a new phone, or a phishing kit adding its own authenticator. Confirm with the person on a number you already know.`);
   }
   // Ransomware precursors.
   const tamper = secStops.size + (defOff ? 1 : 0);

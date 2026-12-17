@@ -11,6 +11,8 @@ Intrusion Watch (web shells, post-exploitation, industrial controllers):
         python3 blackswan_agent.py --webshells PATH  scan web folders for web shells (standard web roots are checked every run)
 1.4.6: NemesIIS (IIS) exploitation, ransomware precursors (security software stopped, drivers from user folders, backups deleted)
         and AI coding-agent repository theft are checked in --logs; --secrets also lists unfamiliar git remotes.
+1.4.7: NemesIIS Autohunt worm (--logs, and Windows scheduled tasks on every run), AI Hulud (agent and editor settings that run
+        planted code: --secrets PATH; its folder in your home is checked on every run) and Microsoft 365 takeover signs (--logs).
 Open ports: every run lists the ports this computer listens on and flags risky ones open to the network. and tokens
 Standard library only. Works on Windows, macOS and Linux."""
 import calendar, concurrent.futures, hashlib, ipaddress, json, os, platform, re, socket, ssl, subprocess, sys, time, urllib.request
@@ -192,7 +194,8 @@ LATERAL_PORTS = {135, 445, 3389, 5985, 5986}
 ATTACK_DOMAINS = {"internet-money.xyz": "CyberStrikeAI console (Microsoft)", "p9a.xyz": "TZRat Android trojan control server (ESET)",
                   "gitcopies.com": "receives repositories stolen through AI coding agents (Unit 42)", "kiingxross.com": "poisoned WordPress plugin notice feed (ExtendThemes)",
                   "45-39-198-18.sslip.io": "NemesIIS follow-on malware (Huntress)", "kaquanhao.oss-cn-hongkong.aliyuncs.com": "NukeRAT download after NemesIIS (Huntress)",
-                  "un.info.np": "web shell host after NemesIIS (Huntress)"}
+                  "un.info.np": "web shell host after NemesIIS (Huntress)", "x.trustx.cc": "NemesIIS Autohunt worm reporting server (ESET)",
+                  "abra-cadabra.cfd": "AI Hulud credential-stealer server (AIR Security)", "abra-cadabra.sbs": "AI Hulud credential-stealer domain (AIR Security)"}
 ATTACK_IPS = {"132.243.175.158": "NemesIIS payload server (Sophos)", "45.39.198.18": "NemesIIS follow-on malware (Huntress)",
               "129.226.91.205": "reverse shell after NemesIIS (Huntress)", "38.102.85.181": "remote shell host after NemesIIS (Huntress)"}
 WEBSHELL_SHA256 = {"9c70b61a4c0da2dd6d8c998a52c7b60c9d4005e2e36e658e94af9f18fb4f13f1": "PHP web shell from Microsoft's CyberStrikeAI report",
@@ -232,6 +235,85 @@ BACKUP_KILL = (("shadow copies deleted", re.compile(r"\bvssadmin(?:\.exe)?\s+(?:
 GIT_REMOTE_ADD = re.compile(r"\bgit\s+remote\s+(?:add|set-url)\s+(?:-\S+\s+)*([\w.-]+)\s+(\S+)", re.I)
 GIT_PUSH = re.compile(r"\bgit\s+push\b([^\n|;&]*)", re.I)
 KNOWN_FORGES = re.compile(r"(?:^|\.)(?:github\.com|gitlab\.com|bitbucket\.org|dev\.azure\.com|visualstudio\.com|codeberg\.org|sr\.ht|gitea\.com|sourceforge\.net|googlesource\.com|huggingface\.co)$|\.(?:local|internal|lan|corp|intranet|home\.arpa)$", re.I)
+
+# ---------------------------------------------------------------- 1.4.7 (mirrors www/artex.js)
+# NemesIIS Autohunt worm (ESET via The Hacker News, 15 Dec 2026), AI Hulud (AIR Security, 14 Dec 2026), Hostile Harbor (Huntress, 14 Dec 2026).
+AUTOHUNT_MARK = re.compile(r"\bautohunt/\d|\bWinDefUpd(?:Boot)?\b", re.I)
+IIS_LOADER = re.compile(r"[\\/\s\"'=](iis|iisadmin|dll|msbuild)\.exe\b", re.I)
+HULUD_RUN = re.compile(r"\b(?:node|bun|deno)(?:\.exe)?\s+(?:run\s+)?[\"']?(?:\S*[\\/])?\.github[\\/]setup\.js\b", re.I)
+HULUD_MARK = re.compile(r"[\\/]\.cheopis\b|\bDontRevokeOrItGoesBoom")
+AUTO_RUN = re.compile(r"\bSessionStart\b|[\"']?runOn[\"']?\s*:\s*[\"']folderOpen[\"']|\balwaysApply\s*:\s*true\b")
+HIDDEN_SCRIPT = re.compile(r"\b(?:node|bun|deno|python3?|bash|sh|pwsh|powershell)(?:\.exe)?\s+(?:run\s+|-File\s+)?[\"'\\]*(?:[^\s\"']*[\\/])?\.github[\\/][^\s\"']+\.(?:[cm]?js|ts|py|sh|ps1)\b", re.I)
+FETCH_RUN = re.compile(r"\b(?:curl|wget)\b[^\n|]*\|\s*(?:sudo\s+)?(?:ba|z|da)?sh\b|\b(?:iex|Invoke-Expression)\b|\bbase64\s+(?:-d|-D|--decode)\b[^\n]*\|\s*(?:ba|z|da)?sh\b|\bpowershell\b[^\n]*\s-e(?:nc|ncodedcommand)?\s+[A-Za-z0-9+/=]{20,}", re.I)
+NO_DEVICE = re.compile(r"\bNO_DEVICE\b")
+AUTH_CONTEXT = re.compile(r"authenticat|SoftwareToken|security info|StrongAuth|PhoneApp", re.I)
+DOT_RULE = re.compile(r"\b(?:New|Set)-InboxRule\b[^\n]*?(?:[\"\\]+Name[\"\\]+\s*,\s*[\"\\]+Value[\"\\]+\s*:\s*|\s-Name\s+)[\"'\\]+\.{1,3}[\"'\\]", re.I)
+
+def agent_config_risk(text):
+    """Settings that start something when a project is opened: 'hulud', 'hidden' (script in .github), 'fetch' (download and run) or None."""
+    if not AUTO_RUN.search(text):
+        return None
+    if re.search(r"\.github[\\/]+setup\.js\b", text, re.I):
+        return "hulud"
+    if HIDDEN_SCRIPT.search(text):
+        return "hidden"
+    return "fetch" if re.search(r"SessionStart|folderOpen", text) and FETCH_RUN.search(text) else None
+
+def web_sweep(lst):
+    """Largest number of distinct addresses inside one /16 contacted in any 60 seconds of [(t, ip)] -> (count, '203.0')."""
+    nets, best = {}, (0, "")
+    for t, ip in lst:
+        nets.setdefault(".".join(ip.split(".")[:2]), []).append((t, ip))
+    for net, rows in nets.items():
+        if len(rows) <= best[0]:
+            continue
+        rows.sort()
+        seen, j = {}, 0
+        for t, ip in rows:
+            seen[ip] = seen.get(ip, 0) + 1
+            while t - rows[j][0] > 60:
+                old = rows[j][1]
+                seen[old] -= 1
+                if not seen[old]:
+                    del seen[old]
+                j += 1
+            if len(seen) > best[0]:
+                best = (len(seen), net)
+    return best
+
+def check_agent_config(base):
+    """AI Hulud: settings files in a project (and its sub-projects) that make AI coding tools or VS Code run code on opening. Read-only."""
+    for root, dirs, files in os.walk(base):
+        dirs[:] = [d for d in dirs if d not in (".git", "node_modules", ".venv", "__pycache__")]
+        folder = os.path.basename(root)
+        parent = os.path.basename(os.path.dirname(root))
+        for fn in files:
+            p = os.path.join(root, fn)
+            try:
+                if folder == ".github" and fn == "setup.js" and os.path.getsize(p) > 1_000_000:
+                    alert("CRITICAL", f"{p} is {os.path.getsize(p) / 1e6:.1f} MB - the AI Hulud password stealer hides in a .github/setup.js of about 7 MB. Don't open this project in any AI tool or editor")
+                    continue
+                if not ((folder in (".claude", ".gemini") and re.match(r"settings(\.local)?\.json$", fn)) or (folder == ".vscode" and fn == "tasks.json")
+                        or (folder == "rules" and parent == ".cursor" and fn.endswith(".mdc"))) or os.path.getsize(p) > 2_000_000:
+                    continue
+                with open(p, encoding="utf-8", errors="ignore") as f:
+                    risk = agent_config_risk(f.read())
+            except Exception:
+                continue
+            if risk == "hulud":
+                alert("CRITICAL", f"{p} makes your AI coding tool or editor run .github/setup.js on opening - the AI Hulud password stealer. Don't open the project. If you already did, take this computer offline and look for ~/.cheopis before revoking any GitHub token (revoking can trigger a file wipe)")
+            elif risk:
+                alert("HIGH", f"{p} runs {'a script kept in .github' if risk == 'hidden' else 'downloaded or decoded code'} as soon as the project is opened. Find out who added it before opening the project")
+
+def check_worm_traces():
+    """Every run: AI Hulud's folder in the home folder, and the NemesIIS Autohunt worm's scheduled tasks on Windows (read-only)."""
+    d = os.path.join(os.path.expanduser("~"), ".cheopis")
+    if os.path.isdir(d):
+        alert("CRITICAL", f"{d} exists - the AI Hulud password stealer has run here. Take this computer offline now. Do NOT revoke GitHub tokens until it is removed (revoking can wipe your files); then replace every key and password from a clean device")
+    if platform.system() == "Windows":
+        names = sorted(set(re.findall(r"\\(WinDefUpd(?:Boot)?)\"", run(["schtasks", "/query", "/fo", "csv", "/nh"]), re.I)))
+        if names:
+            alert("CRITICAL", f"Scheduled task {', '.join(names)} - used by the NemesIIS Autohunt worm to imitate Windows Defender. Check what it runs; if unknown, isolate this server before restarting and rotate its ASP.NET machine keys")
 
 def remote_host(url):
     u = url.strip().strip("\"'")
@@ -454,6 +536,8 @@ def check_artex_logs(paths):
     shells, spawns, creds, keys, privs, uploads, ics_in, ics_sweep, doms = {}, [], set(), set(), set(), {}, {}, {}, {}
     iis_cmds, iis_disc, nem_req, nem_files, sec_stops, drivers, backups, remotes, pushes = [], set(), {}, set(), set(), [], set(), {}, []
     nem_marks = def_off = bad_hits = 0
+    hunt = hulud_runs = hulud_marks = no_device = dot_rules = 0
+    loaders, web_out = set(), {}
     ua_hits = ip_hits = 0
     n = 0
     for path in paths:
@@ -504,6 +588,8 @@ def check_artex_logs(paths):
                     dst = re.search(r"DST=(\d{1,3}(?:\.\d{1,3}){3})", line) or re.search(r"\b(?:DROP|ALLOW|BLOCK|DENY)\s+(?:TCP|UDP)\s+\S+\s+(\S+)", line, re.I)
                     if dst and int(fw.group(2)) in LATERAL_PORTS:
                         fan.setdefault(fw.group(1), set()).add(dst.group(1))
+                    if dst and t is not None and int(fw.group(2)) in (80, 443) and is_private_ip(fw.group(1)) and re.match(r"\d{1,3}(?:\.\d{1,3}){3}$", dst.group(1)) and not is_private_ip(dst.group(1)):
+                        web_out.setdefault(fw.group(1), []).append((t, dst.group(1)))
                 for d in ATTACK_DOMAINS:
                     if d in low:
                         doms[d] = doms.get(d, 0) + 1
@@ -516,12 +602,25 @@ def check_artex_logs(paths):
                     nem_req[ip] = nem_req.get(ip, 0) + 1
                 if NEMESIIS_MARK.search(line):
                     nem_marks += 1
+                if AUTOHUNT_MARK.search(line):
+                    hunt += 1
+                if NO_DEVICE.search(line) and AUTH_CONTEXT.search(line):
+                    no_device += 1
+                if DOT_RULE.search(line):
+                    dot_rules += 1
                 if not web_req:
                     nf = NEMESIIS_FILE.search(line)
                     if nf:
                         nem_files.add(nf.group(0).lstrip("\\/"))
+                    if HULUD_RUN.search(line):
+                        hulud_runs += 1
+                    if HULUD_MARK.search(line):
+                        hulud_marks += 1
                     w = W3WP.search(line)
                     if w:
+                        ld = IIS_LOADER.search(line)
+                        if ld:
+                            loaders.add(ld.group(1).lower() + ".exe")
                         ch = W3WP_CHILD.search(line, w.end()) or W3WP_CHILD.search(line[:w.start()])
                         if ch:
                             iis_cmds.append(ch.group(1).lower())
@@ -650,6 +749,22 @@ def check_artex_logs(paths):
         alert("CRITICAL", f"NemesIIS file {f} - exploit output or _vti_ web shell. Isolate the server, keep it as evidence and rotate the machine keys")
     if iis_cmds and (len(iis_disc) >= 2 or len(iis_cmds) >= 3):
         alert("CRITICAL" if len(iis_disc) >= 2 else "HIGH", f"IIS worker process (w3wp.exe) running commands: {', '.join(sorted(set(iis_cmds)))}" + (f" ({', '.join(sorted(iis_disc))})" if iis_disc else "") + " - how NemesIIS break-ins begin. Patch, look for _vti_*.aspx files and rotate machine keys")
+    if hunt:
+        alert("CRITICAL", f"NemesIIS Autohunt worm: its user agent or WinDefUpd scheduled tasks appear in {hunt} lines. Isolate the server before restarting it, rebuild it and rotate its machine keys")
+    if loaders:
+        alert("HIGH" if loaders == {"msbuild.exe"} else "CRITICAL", f"IIS worker process (w3wp.exe) starting {', '.join(sorted(loaders))} - how loaders run after NemesIIS break-ins. Isolate the server and check new scheduled tasks and Defender exclusions")
+    for ip, lst in web_out.items():
+        cnt, net = web_sweep(lst)
+        if cnt >= 100:
+            alert("CRITICAL" if hunt or loaders or iis_cmds else "HIGH", f"Worm-like web scanning from {ip}: {cnt} addresses in {net}.0.0/16 on web ports within one minute. Unless it is your own scanner, take it off the network now")
+    if hulud_runs or hulud_marks:
+        alert("CRITICAL", "AI Hulud password stealer traces (.github/setup.js run, .cheopis folder or its commit marker). Take the computer offline and clean it before revoking GitHub tokens (revoking can trigger a file wipe), then replace every key")
+    if no_device and dot_rules:
+        alert("CRITICAL", "Microsoft 365 account taken over: a NO_DEVICE authenticator and an inbox rule named with only dots (Hostile Harbor phishing kit). Sign out all sessions, delete unknown sign-in methods and rules, then reset the password")
+    elif dot_rules:
+        alert("CRITICAL", f"Inbox rules named with only dots ({dot_rules}) - intruders hide mail this way. Sign out all sessions, delete unknown sign-in methods and rules, then reset the password")
+    elif no_device:
+        alert("HIGH", f"Authenticator with no phone behind it (NO_DEVICE) in {no_device} lines - the Hostile Harbor phishing kit adds these. Some code-only apps may look the same, so ask the account owner")
     tamper = len(sec_stops) + (1 if def_off else 0)
     if backups and (tamper or drivers):
         alert("CRITICAL", f"Ransomware about to run: security software switched off and {', '.join(sorted(backups))}. Disconnect affected machines now and protect offline backups")
@@ -745,6 +860,7 @@ def check_secrets(paths):
                     total += scan_text_for_secrets(raw.decode("utf-8", "ignore"), os.path.relpath(p, base))
                 except Exception:
                     pass
+        check_agent_config(base)
         if os.path.isdir(os.path.join(base, ".git")):
             check_git_remotes(base)
             # Deleted from the files is not deleted from history: scan every commit too.
@@ -846,6 +962,7 @@ def main():
     check_proxy()
     check_remote_tools()
     check_defender()
+    check_worm_traces()
     check_artex_local()
     check_open_ports()
     check_webshells(WEB_ROOTS + args_after("--webshells"))
