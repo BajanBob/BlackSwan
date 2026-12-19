@@ -3,6 +3,113 @@
   "items": [
     {
       "iocs": {
+        "ips": [],
+        "domains": [
+          "moible.online",
+          "depositsecure.site",
+          "refund.ac",
+          "chase.moible.online",
+          "schwab.depositsecure.site",
+          "sip.refund.ac"
+        ],
+        "userAgents": []
+      },
+      "date": "2026-12-18",
+      "level": 3,
+      "title": "Jugged: live phone scammers use fake pages for about 40 US and UK banks",
+      "actor": "Jugged toolkit seller and linked phishing operator, unidentified (urlscan)",
+      "summary": "Callers posing as your bank direct you to a fake site and ask for your login, one-time codes and card details while you are on the phone. Hang up and ring the number on your card. Never read out a code or type details into a site a caller gives you.",
+      "source": "https://www.helpnetsecurity.com/2026/12/18/vishing-phishing-kit-us-uk-banks/"
+    },
+    {
+      "iocs": {
+        "ips": [
+          "146.70.139.165",
+          "62.3.53.87",
+          "86.106.87.134"
+        ],
+        "domains": [
+          "cdnbox7258.com",
+          "syncjob4080.com",
+          "webupdate6281.net",
+          "authmail8781.net",
+          "glegchner.com",
+          "linktrust1611.com",
+          "syncservice9638.com"
+        ],
+        "userAgents": []
+      },
+      "date": "2026-12-18",
+      "level": 3,
+      "title": "SUOMIRAT: fake \"verify you are human\" pages install Windows backdoor that can spread",
+      "actor": "KongTuke delivery network, tracked as REF1732 (Elastic Security Labs)",
+      "summary": "Hacked WordPress sites ask visitors to paste a command, which installs a backdoor that can take screenshots, run commands and spread across office networks. No real website check asks you to paste commands. If you did, disconnect the PC and get help. Site owners should look for an unknown \"wmedia-optimizer\" plugin.",
+      "source": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke"
+    },
+    {
+      "iocs": {
+        "ips": [
+          "95.164.93.127",
+          "77.239.120.155"
+        ],
+        "domains": [
+          "atlanticcouncil.co",
+          "meet.atlanticcouncil.co",
+          "meet.atlanticcouncil.live",
+          "cbsnews.date",
+          "politicsurvey.com",
+          "politicrand.org"
+        ],
+        "userAgents": []
+      },
+      "date": "2026-12-18",
+      "level": 2,
+      "title": "Fake Atlantic Council and CBS News invitations install backdoors on Mac and Windows",
+      "actor": "Suspected Iran-linked espionage group, RandApp campaign (Iru)",
+      "summary": "Policy experts, former officials and commentators get fake meeting or interview invitations. The page asks them to paste a command, which gives attackers remote access. Confirm invitations through a contact you already know, and never paste commands from a website into Terminal or PowerShell.",
+      "source": "https://www.iru.com/blog/randapp-iranian-espionage-campaign"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-17",
+      "level": 3,
+      "title": "GhostBroker takes over Android phones through fake AuroraEx investment app",
+      "actor": "Unattributed romance-investment scam operation (ESET)",
+      "summary": "Scammers who befriend victims online push a fake investment platform, AuroraEx. Its Android app can seize full control of the phone; a fake iPhone VPN, AuraTunnel, targets crypto wallets and notes. Install apps only from official stores, keep your phone updated, and distrust investment tips from online friends.",
+      "source": "https://www.globenewswire.com/news-release/2026/12/17/3423302/0/en/ghostbroker-roots-android-devices-and-darkswordbroker-targets-ios-eset-research-discovers.html"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-17",
+      "level": 3,
+      "title": "IIS2Bleed: second Windows web server flaw now exploited to steal keys and break in",
+      "actor": "Unknown attackers (Microsoft, CISA, Lupovis; CVE-2026-145705)",
+      "summary": "Microsoft confirms attackers are using this flaw to steal secret keys from Windows IIS web servers and take them over. Organisations should install the 8 December updates now, then replace ASP.NET machine keys and other exposed passwords, because patching does not cancel keys already stolen.",
+      "source": "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/"
+    },
+    {
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      },
+      "date": "2026-12-17",
+      "level": 2,
+      "title": "Booking.com warns ID check data may be exposed: expect convincing travel scams",
+      "actor": "Unidentified attacker at an outside ID-check provider (Booking.com notice)",
+      "summary": "Identity document details and images held by an outside provider may have been accessed. The number of people affected is not disclosed. Be suspicious of messages about your booking, even with correct details. Use the Booking.com app, do not pay through links, and watch for misuse of your identity.",
+      "source": "https://www.malwarebytes.com/blog/data-breaches/2026/12/booking-com-data-breach-puts-customers-passports-and-ids-at-risk"
+    },
+    {
+      "iocs": {
         "ips": [
           "204.194.50.215",
           "204.194.51.216",
@@ -768,19 +875,23 @@
     {
       "iocs": {
         "ips": [
-          "167.254.242.39"
+          "46.8.229.17",
+          "92.223.84.254"
         ],
         "domains": [
-          "verify.windows-upgrade.app"
+          "ukrainian-queens.com",
+          "fdghertherthrthertherthert.shop",
+          "akgdsakfnsdkfgnsdgnjanfjabgjsdnfkdsagjdanfsanf.top",
+          "mdm-server-update-telemetry-bbestlite.sbs"
         ],
         "userAgents": []
       },
-      "date": "2026-12-11",
+      "date": "2026-12-13",
       "level": 3,
-      "title": "Exposed Vite developer servers hacked to install Havoc remote-control malware",
-      "actor": "Unattributed (Palo Alto Networks Unit 42, VulnCheck; CVE-2026-140097)",
-      "summary": "Attackers exploit a critical Vite flaw on developer servers reachable from the internet to run commands, steal cloud and AI keys and install the Havoc implant. Update Vite to 8.3.7, 8.2.5, 8.1.7, 7.3.8 or 6.4.6, never expose the dev server to the internet, and rotate keys on exposed machines.",
-      "source": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
+      "title": "Fake \"Ukrainian Queens\" dating app steals photos and hijacks Windows PCs",
+      "actor": "UAC-0244, also reported as UAC-0247 (Synaptic Systems)",
+      "summary": "A fake dating and modelling service offers Android and Windows apps. The Android app copies photos, contacts, call records and location; the Windows version gives attackers remote control. Do not install dating apps from links or chats. If you installed it, disconnect the device, remove the app and change passwords from another device.",
+      "source": "https://blog.synapticsystems.de/swipe-right-for-silentloop-inside-uac-0244s-ukrainian-queens-campaign"
     },
     {
       "iocs": {
@@ -820,44 +931,6 @@
       "actor": "Unknown attackers exploiting Ledger SDK signing flaw",
       "summary": "Weak randomness in older Ledger app versions lets attackers work out private keys from past signatures; some Taproot wallets have already been emptied. Update the Bitcoin app to 2.6.0 and Ledger OS, then move funds to a new account. Kaspa, Qtum and five other apps are also affected. Ledger never asks for your recovery phrase.",
       "source": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [
-          "adoptionsanjose.com",
-          "asia.adoptionsanjose.com",
-          "usa.adoptionsanjose.com"
-        ],
-        "userAgents": [
-          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) CFNetwork/Darwin 26.0.0 AppleWebKit/537.36"
-        ]
-      },
-      "date": "2026-12-10",
-      "level": 3,
-      "title": "Hijacked Zotero MCP server release installs malware on Windows and Mac",
-      "actor": "Unattributed supply-chain attack (SafeDep)",
-      "summary": "Version 0.18.1 of zotero-mcp-server, an add-on linking AI assistants to the Zotero research library, was hijacked to download and run malware. Go back to version 0.18.0 and clear your package caches. If you ran 0.18.1 on Windows or Mac, treat the computer as compromised and replace passwords and API keys from a clean device.",
-      "source": "https://safedep.io/blog/zotero-mcp-server-pypi-compromise"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [
-          "vcred-lb.club",
-          "vcre-labs.club",
-          "serviceupd.club",
-          "authgatemeforever.xyz",
-          "tg-cloud.docfilebox.com"
-        ],
-        "userAgents": []
-      },
-      "date": "2026-12-10",
-      "level": 2,
-      "title": "COBA backdoor hits Ukrainian government and defence bureaus through fake official paperwork",
-      "actor": "Unattributed (reported as Russia-linked; ExaTrack analysis)",
-      "summary": "Ukrainian-language emails posing as information requests or committee ballots deliver a RAR archive that sideloads the COBA backdoor through a renamed Office program, giving attackers remote command access. Do not open archived attachments from unexpected official senders and block the listed domains.",
-      "source": "https://cyberpress.org/coba-backdoor-cyber-espionage-campaign"
     },
     {
       "iocs": {
@@ -925,24 +998,6 @@
     {
       "iocs": {
         "ips": [
-          "166.88.100.226",
-          "13.193.195.208",
-          "96.126.191.254",
-          "107.149.105.246"
-        ],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-09",
-      "level": 3,
-      "title": "FortiManager login bypass exploited to take over firewall management servers",
-      "actor": "Unknown attackers (Fortinet PSIRT, CVE-2026-147577)",
-      "summary": "Attackers are using a critical flaw in Fortinet FortiManager (and FortiAnalyzer 8.0.1-8.0.2, 7.6.8) to run commands without logging in, giving control over the firewalls it manages. Update to 8.0.3 or 7.6.9, keep management interfaces off the internet, and check for the file /tmp/a_auth_keys.bak.",
-      "source": "https://www.fortiguard.com/psirt/FG-IR-26-290"
-    },
-    {
-      "iocs": {
-        "ips": [
           "192.236.152.52",
           "23.95.230.28",
           "188.253.112.109",
@@ -967,21 +1022,6 @@
       "actor": "Multiple opportunistic attackers (Huntress, watchTowr, Previdian, UK NCSC)",
       "summary": "A flaw (CVE-2026-142748) lets attackers run code on Windows IIS web servers using classic ASP.NET with a single web request. Huntress saw about 400 servers in 200 organisations hit; the UK NCSC confirms active attacks. Install Microsoft's December update now and restart IIS; restrict access to servers you cannot patch.",
       "source": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [
-          "kiingxross.com"
-        ],
-        "userAgents": []
-      },
-      "date": "2026-12-09",
-      "level": 3,
-      "title": "WordPress page-builder plugins' notice feeds poisoned to create hidden admin accounts",
-      "actor": "Unnamed attackers (ExtendThemes supply-chain compromise, Wordfence)",
-      "summary": "Attackers hijacked the news feeds behind Kubio, Colibri, Mesmerize, Materialis and other ExtendThemes plugins. A booby-trapped notice in the dashboard secretly adds hidden administrator accounts. Update Kubio to 2.9.5.1 or later, look for unknown admins and a plugin called \"WP Object Cache Extension\", then change all admin passwords.",
-      "source": "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html"
     },
     {
       "iocs": {
@@ -1017,26 +1057,6 @@
       "actor": "Unnamed ClickFix operator (Microsoft Threat Intelligence)",
       "summary": "Hacked sites show a fake \"verify you are human\" step telling Windows users to paste a command into Run. It installs a fake \"PDF Viewer\" extension that steals cookies and form entries, and misuses the OpenCode AI agent to upload browser data. Never paste commands from a web page; remove unknown extensions.",
       "source": "https://microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent"
-    },
-    {
-      "iocs": {
-        "ips": [
-          "103.65.234.235",
-          "103.77.242.187",
-          "13.140.166.117",
-          "160.187.147.119",
-          "85.155.224.121",
-          "124.46.130.180"
-        ],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-08",
-      "level": 2,
-      "title": "Kimsuky targets Japanese organisations with fake-PDF shortcuts that install AnyDesk",
-      "actor": "Kimsuky (North Korea-linked, JPCERT/CC)",
-      "summary": "Spoofed emails link to a cloud-stored archive holding a shortcut disguised as a PDF. Opening it runs scripts that show a decoy document and quietly set up AnyDesk so the attackers can control the computer. Don't open shortcut files from emails; report unexpected AnyDesk installs.",
-      "source": "https://blogs.jpcert.or.jp/en/2026/12/kimsuky.html"
     },
     {
       "iocs": {
@@ -1082,21 +1102,6 @@
       "actor": "Unknown attackers (not yet attributed)",
       "summary": "A booby-trapped email opened in Outlook on the web on self-hosted Exchange servers can run code that reads or sends mail as the victim. Microsoft sees attacks and has no patch yet. Admins: confirm the emergency mitigation is applied. Exchange Online (Microsoft 365) is not affected.",
       "source": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html"
-    },
-    {
-      "iocs": {
-        "ips": [
-          "84.75.40.95"
-        ],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-07",
-      "level": 3,
-      "title": "AI-assisted hacker breaks into Apereo CAS logins and steals 9,000 MFA secrets",
-      "actor": "Unattributed operator using an AI agent workflow (CrowdStrike)",
-      "summary": "CrowdStrike says an attacker using AI agents exploited an Apereo CAS single sign-on flaw at insurance and logistics firms, stealing passwords and about 9,000 authenticator-app secrets, likely to sell access to ransomware gangs. Update CAS, and re-enrol MFA if your CAS server may be affected.",
-      "source": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html"
     },
     {
       "iocs": {
