@@ -18,6 +18,32 @@
       }
     },
     {
+      "date": "2026-12-21",
+      "level": 3,
+      "title": "Storm-3429: AI-driven attackers abuse stolen Ivanti cloud credentials to read Microsoft 365 mailboxes",
+      "actor": "Storm-3429 (Microsoft name; suspected agentic AI framework)",
+      "summary": "Attackers used app credentials stolen from Ivanti's cloud service-desk platform to search company mailboxes and keep access through Microsoft Graph. Ivanti took services offline. Organisations using Ivanti Cloud ITSM should rotate connected secrets (email, identity first) and review app sign-ins.",
+      "source": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "level": 3,
+      "title": "LeaderboardCoup: thousands of fake AI agent skills on skills.sh install a Windows password stealer",
+      "actor": "Unknown (LeaderboardCoup campaign)",
+      "summary": "Thousands of fake \"skills\" for AI coding assistants were pushed up the skills.sh popularity list. Their instructions make the assistant run a hidden script that steals browser passwords, cookies, crypto wallets and Steam or Roblox logins on Windows. Only install skills from authors you trust and read what they run first.",
+      "source": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
       "date": "2026-12-20",
       "level": 2,
       "title": "Yotpo breach exposes shopper orders at Barnes & Noble, Kmart, Liverpool FC and dozens more stores",
@@ -197,6 +223,26 @@
       "iocs": {
         "ips": [],
         "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-18",
+      "level": 3,
+      "title": "LimoLane: fake LastPass security alerts steal master passwords and 2FA codes in real time",
+      "actor": "LimoLane (linked to DontCallMeBaby phishing kit)",
+      "summary": "Emails claiming your LastPass authenticator was disconnected or a recovery was started lead, via a fake \"verify you are human\" page, to a perfect copy of the LastPass login that passes your password and code to criminals. LastPass is not sending these. Open the app yourself instead of clicking.",
+      "source": "https://blog.lastpass.com/posts/limolane-phishing-campaign",
+      "iocs": {
+        "ips": [
+          "103.192.228.11"
+        ],
+        "domains": [
+          "stretchlimorentals.com",
+          "shortrunpostcards.com",
+          "redir212.at",
+          "lastpass.co.com"
+        ],
         "userAgents": []
       }
     },
@@ -1011,50 +1057,11 @@
         "userAgents": []
       },
       "date": "2026-12-11",
-      "level": 3,
-      "title": "WalletLink browser extension secretly redirects bank transfers in Italy and Germany",
-      "actor": "Unattributed fraud operation (Cleafy)",
-      "summary": "Malware from fake invoice emails forces a hidden Chrome or Edge extension onto Windows PCs. It swaps the payee of your bank transfers while showing you the original details. Look for an unknown extension named \"Cloud\" plus random letters, confirm big payments another way, and wipe infected PCs.",
-      "source": "https://www.cleafy.com/cleafy-labs/walletlink-a-malicious-browser-extension-adapted-for-fraud-operations"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-11",
       "level": 2,
       "title": "Google warns of holiday scams: QR-code business impersonation, fake support numbers, fake toll and parcel sites",
       "actor": "Multiple scam groups (Google Trust & Safety advisory)",
       "summary": "Scammers send urgent texts with QR codes posing as companies, plant fake helpline numbers on real websites, run fake toll and delivery sites that steal card codes, and use AI voices and faces in romance and investment scams. Look up support numbers on official sites, never share bank codes, and ignore unexpected QR codes.",
       "source": "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-11",
-      "level": 3,
-      "title": "Ledger wallet flaw can expose private keys; Bitcoin Taproot users urged to move funds",
-      "actor": "Unknown attackers exploiting Ledger SDK signing flaw",
-      "summary": "Weak randomness in older Ledger app versions lets attackers work out private keys from past signatures; some Taproot wallets have already been emptied. Update the Bitcoin app to 2.6.0 and Ledger OS, then move funds to a new account. Kaspa, Qtum and five other apps are also affected. Ledger never asks for your recovery phrase.",
-      "source": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-10",
-      "level": 3,
-      "title": "Fake IT help desk on Microsoft Teams steals company data in under 10 minutes",
-      "actor": "Unnamed social-engineering crews (Australian Cyber Security Centre warning)",
-      "summary": "Callers posing as IT support contact staff on Teams, sometimes with AI-generated voices, and talk them into installing remote-access tools, then copy data within minutes. Never install software or allow remote access after an unexpected message or call; check with your IT team through a known channel first.",
-      "source": "https://www.cyber.gov.au/alert/australian-businesses-targeted-with-fake-it-support-calls"
     },
     {
       "iocs": {
