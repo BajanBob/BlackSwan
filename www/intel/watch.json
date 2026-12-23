@@ -2,6 +2,139 @@
   "about": "BlackSwan curated watch list: new threat actors, AI attack tools and campaigns. Updated by BlackSwan's daily research agent and by hand. Each item: date (YYYY-MM-DD), level (2 caution, 3 danger, 4 critical), title, actor, summary, source (URL), iocs {ips, domains, userAgents}.",
   "items": [
     {
+      "date": "2026-12-22",
+      "level": 3,
+      "title": "Demon Cookies phishing kit takes over Microsoft 365 accounts despite MFA using fake Adobe Sign requests",
+      "actor": "Demon Cookies phishing-as-a-service kit (found by ZeroBEC)",
+      "summary": "Emails and calendar invites posing as Adobe Sign documents or payment reminders lead to a fake \"verification code\" step and then a copy of the Microsoft 365 login that steals the session, even with MFA. Open shared documents only from known senders; report unexpected signing requests.",
+      "source": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+      "iocs": {
+        "ips": [
+          "94.154.32.198"
+        ],
+        "domains": [
+          "noacss.pk",
+          "98oiukjq.f1maimigp.com",
+          "av.f1maimigp.com"
+        ],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "level": 3,
+      "title": "Hackers abuse Microsoft partner admin access and ClickDimensions app secrets to break into company Microsoft 365 tenants",
+      "actor": "Unnamed actor (Dicker Data partner tenants and ClickDimensions app secrets; shared infrastructure)",
+      "summary": "Attackers used stolen credentials at distributor Dicker Data to create admins and reset passwords in 62 partner-managed tenants, and abused ClickDimensions app secrets in 18 more. Organisations should check for new admin accounts, app secrets and password resets, and rotate the Click app secret.",
+      "source": "https://bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "level": 3,
+      "title": "iPhone hacking kits Coruna and DarkSword hidden on hundreds of hacked websites; Apple patches exploited flaw",
+      "actor": "Coruna and DarkSword iOS exploit kit operators",
+      "summary": "Hacked church, school and small-business sites and fake gambling pages load code that tries to break into iPhones running older iOS versions and steal data. Apple also fixed an actively exploited iOS flaw (CVE-2026-145459). Update iPhones and iPads now (iOS 27.3.1 or the latest for your device).",
+      "source": "https://cybersecuritynews.com/iphone-exploit-kits/",
+      "iocs": {
+        "ips": [],
+        "domains": [
+          "solidgatedomain.com",
+          "ai2.0neclaw.com",
+          "carrieronboardpack.com",
+          "feedbuzzly.com",
+          "land.k8n8.shop",
+          "0tx.bar",
+          "c.0tx.bar",
+          "c2.0tx.bar",
+          "pdcore01.com",
+          "nfhz6f2pl1izzr6.icu",
+          "whcltjkyl.com",
+          "hallo.jiaoyang677.sbs"
+        ],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "level": 2,
+      "title": "PyMilvus 3.0.6 on PyPI briefly carried a password stealer for cloud and AI coding tool keys",
+      "actor": "Unknown (abused PyMilvus release pipeline)",
+      "summary": "A malicious PyMilvus 3.0.6 release was live for about 30 minutes and tried to steal cloud keys, GitHub tokens and AI coding assistant logins when imported. Developers should pin 3.0.5, rebuild affected environments and rotate any keys on machines that installed 3.0.6.",
+      "source": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+      "iocs": {
+        "ips": [
+          "131.162.125.176"
+        ],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "level": 2,
+      "title": "Guitar Center: card details of 4.3 million online shoppers stolen; expect card fraud and scam messages",
+      "actor": "Unknown",
+      "summary": "Hackers stole card numbers, names, addresses, emails and phone numbers for online orders from 2015 to November 2026. Many cards have expired. Check card statements, report unknown charges and ignore calls or emails about \"refunds\" or \"fraud checks\" asking for card codes.",
+      "source": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "level": 3,
+      "title": "ARTEX and Hermes AI agents probe 130 defence and aerospace suppliers, gain admin on Artifactory servers",
+      "actor": "Unnamed operator using ARTEX and Hermes AI agents (reported by Hunt.io)",
+      "summary": "An AI-driven campaign scanned defence and aerospace suppliers in the US and Europe, exploited old F5 and Palo Alto flaws and took admin control of exposed JFrog Artifactory servers. Organisations should patch edge devices, close internet-exposed admin panels and change default or reused passwords.",
+      "source": "https://cybersecuritynews.com/defense-suppliers/",
+      "iocs": {
+        "ips": [
+          "130.94.114.30",
+          "64.94.85.174",
+          "203.25.119.71",
+          "96.44.157.145",
+          "198.44.51.39",
+          "198.44.58.7",
+          "128.14.226.191"
+        ],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "level": 3,
+      "title": "CyberStrikeAI and \"Hounded\" (rebranded ARTEX) used to break into an internet provider in 13 minutes",
+      "actor": "Unnamed operator using CyberStrikeAI, later Hounded (modified ARTEX)",
+      "summary": "Microsoft saw an AI-assisted attacker use a flaw in a public web app at an internet provider, read subscriber records and plant web shells on three more servers within 13 minutes. Organisations should patch internet-facing web apps, keep passwords out of config files and alert on new web shells.",
+      "source": "https://microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-21",
+      "level": 2,
+      "title": "Fake \"Muse\" AI apps on the App Store hijacked Facebook and ad accounts even with 2FA on",
+      "actor": "Unknown operators of fake Meta Muse AI apps",
+      "summary": "Five iPhone apps posing as Meta's Muse AI assistant later showed a \"Log in with Facebook\" button and stole the signed-in session, giving access to Facebook pages and ad accounts. Delete such apps, sign out of all Facebook sessions in Accounts Center and check ad spending.",
+      "source": "https://cybersecuritynews.com/fake-muse-apps/",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
       "date": "2026-12-21",
       "level": 2,
       "title": "CryRaster: fake npm image packages hide a Windows remote-control trojan inside an SVG file",
@@ -886,19 +1019,6 @@
       "iocs": {
         "ips": [],
         "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-14",
-      "level": 3,
-      "title": "Suspected AI-driven attackers hijack DEUTZ SerDia software updates to steal passwords",
-      "actor": "Unattributed; Microsoft suspects an AI attack framework, possibly an ARTEX derivative (lower confidence)",
-      "summary": "Attackers tampered with updates for DEUTZ SerDia engine-diagnostic software, stealing browser, Windows, VPN and cloud credentials from over 1,000 devices at hundreds of companies since 2 December. If you use SerDia, isolate the computer, block the updater until DEUTZ confirms it is safe, and change all passwords from a clean device.",
-      "source": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
         "userAgents": [
           "nemesiis-cve-2026-142748-poc"
         ]
@@ -909,19 +1029,6 @@
       "actor": "Chinese-speaking actor using ARTEX or a fork (Infrawatch)",
       "summary": "An attacker using the ARTEX AI framework planted hidden backdoors on 81 US federal, state and local government servers through the NemesIIS Windows web-server flaw. Other groups now use the same flaw to deploy ransomware. Server owners should patch, then search for backdoors and replace ASP.NET machine keys: patching alone does not remove intruders.",
       "source": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-14",
-      "level": 3,
-      "title": "SoftSeal: fake emails from 100+ real brands passed Microsoft 365 security checks",
-      "actor": "Unattributed phishing operation (Guardio Labs)",
-      "summary": "Since October, attackers abused a Microsoft 365 flaw to send emails that looked genuinely sent by GitHub, Cisco, Hilton and about 100 other brands. Microsoft deployed a fix on 6 December, but older messages may still be in inboxes. Do not click links in account warnings; open the company's site or app yourself.",
-      "source": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html"
     },
     {
       "iocs": {
@@ -956,112 +1063,6 @@
       "actor": "Hostile Harbor kit operators (Huntress; likely RedLogin variant)",
       "summary": "Fake Microsoft 365 sign-in pages capture your password and code, then add the attacker's own authenticator within seconds, so resetting the password is not enough. 265 organisations were hit. If affected, sign out all sessions, delete unknown authenticators (often \"NO_DEVICE\") and inbox rules, then reset the password. Passkeys block this attack.",
       "source": "https://www.huntress.com/blog/hostile-harbor-phishing-kit"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [
-          "bleakmidnight.com"
-        ],
-        "userAgents": []
-      },
-      "date": "2026-12-14",
-      "level": 3,
-      "title": "Official Mailbird email app downloads and updates for Windows carried malware",
-      "actor": "Unattributed supply-chain attack (Mailbird security notice)",
-      "summary": "Some official installers and in-app updates of Mailbird Next 4.38.2 (64-bit Windows) were tampered with to give attackers access to the PC. Update to 4.39.1 or later, which detects and removes the malware, and run a full antivirus scan. If anything is found, change passwords from another device and consider reinstalling Windows.",
-      "source": "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html"
-    },
-    {
-      "iocs": {
-        "ips": [
-          "45.200.16.56",
-          "103.117.145.118",
-          "111.68.5.134"
-        ],
-        "domains": [
-          "indianoil.cc",
-          "www.indianoil.cc",
-          "vm7um.cc",
-          "jin.vm7um.cc",
-          "k4.vm7um.cc",
-          "majin.vm7um.cc",
-          "aovpr.cc",
-          "hc9m8.cc",
-          "api.gamevixoluna.com",
-          "api.globalgamingplatform.com"
-        ],
-        "userAgents": []
-      },
-      "date": "2026-12-14",
-      "level": 3,
-      "title": "RatHat Android banking trojan spreads through fake IndianOil gift-card app",
-      "actor": "RatHat operators (CyberXTron)",
-      "summary": "Adverts and a fake IndianOil site offer Android users in India a Rs 1,500 fuel card. The app steals bank logins, OTPs and PINs, takes control of the phone and can survive uninstalling. Never install apps from adverts or links, and refuse Accessibility access. If installed, disconnect, call your bank and factory-reset the phone.",
-      "source": "https://cybersecuritynews.com/fake-indianoil"
-    },
-    {
-      "iocs": {
-        "ips": [
-          "204.76.203.204",
-          "204.76.203.216"
-        ],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-14",
-      "level": 3,
-      "title": "Mitel MiCollab phone-system flaws exploited, with AI-assisted data theft",
-      "actor": "Unidentified actors, at least one using AI-assisted tooling (Accenture APEX Labs)",
-      "summary": "Attackers are breaking into Mitel MiCollab business phone servers and using them to reach the rest of the company network and steal data. Organisations using MiCollab should install Mitel's patch and latest hardening script, take the web-conferencing component off the internet, check for intrusion and reset directory passwords if compromised.",
-      "source": "https://accenture.github.io/cyber-intelligence/micollab-exploitation/"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-14",
-      "level": 2,
-      "title": "UK cyber agency warns of SIM-swap fraud: move away from text-message codes",
-      "actor": "Multiple fraud groups (UK NCSC warning)",
-      "summary": "Criminals pretend to be you and persuade your mobile carrier to move your number to their SIM, then receive your login codes and password resets. Use passkeys or an authenticator app instead of text codes, and never share security codes. If your phone suddenly loses service, call your carrier and bank immediately.",
-      "source": "https://www.forbes.com/sites/daveywinder/2026/12/14/new-national-cyber-security-agency-sim-swap-warning-5-ways-to-protect-yours/"
-    },
-    {
-      "iocs": {
-        "ips": [
-          "46.8.229.17",
-          "92.223.84.254"
-        ],
-        "domains": [
-          "ukrainian-queens.com",
-          "fdghertherthrthertherthert.shop",
-          "akgdsakfnsdkfgnsdgnjanfjabgjsdnfkdsagjdanfsanf.top",
-          "mdm-server-update-telemetry-bbestlite.sbs"
-        ],
-        "userAgents": []
-      },
-      "date": "2026-12-13",
-      "level": 3,
-      "title": "Fake \"Ukrainian Queens\" dating app steals photos and hijacks Windows PCs",
-      "actor": "UAC-0244, also reported as UAC-0247 (Synaptic Systems)",
-      "summary": "A fake dating and modelling service offers Android and Windows apps. The Android app copies photos, contacts, call records and location; the Windows version gives attackers remote control. Do not install dating apps from links or chats. If you installed it, disconnect the device, remove the app and change passwords from another device.",
-      "source": "https://blog.synapticsystems.de/swipe-right-for-silentloop-inside-uac-0244s-ukrainian-queens-campaign"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-11",
-      "level": 2,
-      "title": "Google warns of holiday scams: QR-code business impersonation, fake support numbers, fake toll and parcel sites",
-      "actor": "Multiple scam groups (Google Trust & Safety advisory)",
-      "summary": "Scammers send urgent texts with QR codes posing as companies, plant fake helpline numbers on real websites, run fake toll and delivery sites that steal card codes, and use AI voices and faces in romance and investment scams. Look up support numbers on official sites, never share bank codes, and ignore unexpected QR codes.",
-      "source": "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/"
     },
     {
       "iocs": {
