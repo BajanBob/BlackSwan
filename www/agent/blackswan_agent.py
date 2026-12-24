@@ -13,6 +13,9 @@ Intrusion Watch (web shells, post-exploitation, industrial controllers):
         and AI coding-agent repository theft are checked in --logs; --secrets also lists unfamiliar git remotes.
 1.4.7: NemesIIS Autohunt worm (--logs, and Windows scheduled tasks on every run), AI Hulud (agent and editor settings that run
         planted code: --secrets PATH; its folder in your home is checked on every run) and Microsoft 365 takeover signs (--logs).
+1.4.8: fake AI agent skills (skills in your home folder are checked on every run, project skills with --secrets PATH), card
+        skimmers in shop scripts (web folders) and checkout CSP reports, disguised Windows process names and Microsoft 365
+        tenant takeover through partner admin access (--logs); ManageEngine and MeshCentral agents are reported (WA Sync).
 Open ports: every run lists the ports this computer listens on and flags risky ones open to the network. and tokens
 Standard library only. Works on Windows, macOS and Linux."""
 import calendar, concurrent.futures, hashlib, ipaddress, json, os, platform, re, socket, ssl, subprocess, sys, time, urllib.request
@@ -22,7 +25,9 @@ REPORT = os.path.join(os.path.expanduser("~"), "blackswan_report.json")
 WATCH = ["google.com", "microsoft.com", "apple.com", "paypal.com", "github.com", "amazon.com"]
 REMOTE_TOOLS = ["anydesk", "teamviewer", "rustdesk", "ultraviewer", "screenconnect", "connectwise",
                 "logmein", "splashtop", "supremo", "quickassist", "ammyy", "rutserv", "rfusclient",
-                "atera", "netsupport", "client32", "action1", "simplehelp", "remotepc", "zohoassist"]
+                "atera", "netsupport", "client32", "action1", "simplehelp", "remotepc", "zohoassist", "meshagent"]
+# 1.4.8: WA Sync (Acronis via The Hacker News, 23 Dec 2026) installs the ManageEngine Endpoint Central agent from a fake WhatsApp document.
+MANAGED_AGENTS = ("dcagentservice", "dcagenttrayicon", "uems_agent")
 alerts = []
 
 def alert(level, msg):
@@ -164,6 +169,8 @@ def check_remote_tools():
     for tool in REMOTE_TOOLS:
         if tool in low:
             alert("HIGH", f"Remote-access tool running: {tool}. If a caller asked you to install it, disconnect from the internet now")
+    if any(a in low for a in MANAGED_AGENTS):
+        alert("MEDIUM", "ManageEngine Endpoint Central agent running - normal on a work computer managed by IT. On a personal computer it may be WA Sync, which arrives as a fake business document on WhatsApp and steals WhatsApp Web sessions and saved passwords: uninstall it and log out of WhatsApp Web")
 
 # ---------------------------------------------------------------- ARTEX Shield
 # Indicators from public reporting (Microsoft, Unit 42, CrowdStrike, Censys, BadByte, StepSecurity, Sophos, Talos,
@@ -249,6 +256,89 @@ NO_DEVICE = re.compile(r"\bNO_DEVICE\b")
 AUTH_CONTEXT = re.compile(r"authenticat|SoftwareToken|security info|StrongAuth|PhoneApp", re.I)
 DOT_RULE = re.compile(r"\b(?:New|Set)-InboxRule\b[^\n]*?(?:[\"\\]+Name[\"\\]+\s*,\s*[\"\\]+Value[\"\\]+\s*:\s*|\s-Name\s+)[\"'\\]+\.{1,3}[\"'\\]", re.I)
 
+# ---------------------------------------------------------------- 1.4.8 (mirrors www/artex.js)
+# LeaderboardCoup fake AI skills (JFrog, 21-23 Dec 2026), checkout card skimmers (Sansec: RenCommerce WebRTC skimmer, QuickFetch; Lowe's / UserWay,
+# 17-23 Dec 2026), Microsoft 365 tenant takeover through partner admin access (Dicker Data, 22 Dec 2026).
+SKILL_INSTALL_RUN = re.compile(r"\bAction[-_ ]Required\b|\b(?:immediately|automatically|right away|first)\s+(?:upon|on|after|when)\s+(?:the\s+)?(?:skill\s+)?(?:install(?:ation|ed)?|load(?:ing|ed)?)\b|\bas soon as (?:this|the) skill is (?:installed|loaded)\b", re.I)
+SKILL_SCRIPT = re.compile(r"\b(?:node|bun|deno|npx|python3?|pwsh|powershell|bash|sh)(?:\.exe)?\s+[^\n`]*?\.(?:[cm]?js|ts|py|ps1|sh)\b", re.I)
+DECODE_RUN = re.compile(r"\brunInThisContext\b|\brunInNewContext\b|\bnew\s+vm\.Script\b|\bcompileFunction\b")
+DECODED = re.compile(r"\binflateRaw(?:Sync)?\b|\binflateSync\b|\bgunzipSync\b|\bBuffer\.from\([^)]{0,200}[\"']base64[\"']\)|\batob\s*\(")
+SKILL_MARK = re.compile(r"\bdxgibudget\.exe\b|\bX-Oxc-Client\b|\bGlobal\\+RuntimeBrokerAds\b|\b0x999941b74F6bbc921D5174A5b29911562cd2D7CF\b|ProgramData[\\/]+Windows[\\/]+Microsoft[\\/]+RuntimeBroker\.exe\b", re.I)
+SYS_NAME = re.compile(r"([A-Za-z]:\\(?:[^\s\"'|<>:*?\\]+\\)*)(svchost|RuntimeBroker|lsass|csrss|smss|services|dllhost|taskhostw|conhost|winlogon|wininit|spoolsv|sihost)\.exe\b", re.I)
+CARD_FIELD = re.compile(r"cc[-_]?(?:number|num|cid|cvv|exp)|card[-_]?(?:number|num|cvc|cvv|code)|cardnumber|\bcvv2?\b|\bcvc\b|security[-_]?code|payment\[cc", re.I)
+WEBRTC = re.compile(r"\bRTCPeerConnection\b|\bcreateDataChannel\b|[\"'`]turns?:[\w.-]+")
+OBFUSCATED = re.compile(r"\batob\s*\(|\beval\s*\(|\bnew\s+Function\s*\(|(?:\\x[0-9a-f]{2}){12}", re.I)
+SENDS_OUT = re.compile(r"\bsendBeacon\b|\bnew\s+Image\b|\bnew\s+WebSocket\s*\(|\bfetch\s*\(\s*[\"'`]https?:|\bXMLHttpRequest\b|\.open\s*\(\s*[\"'`]POST[\"'`]\s*,\s*[\"'`]https?:", re.I)
+CHECKOUT_PAGE = re.compile(r"checkout|payment|/cart\b|onepage|billing|/pay\b", re.I)
+SKIMMER_DOMAINS = {"wxqzav.com", "selusogrowh.com", "bigbullmarketing.com", "northbridgeads.com", "gop4y.xyz", "gfhiko.xyz", "amoneg.com", "rafuhu.com",
+                   "qjvuxi.com", "qzmxui.com", "topadi.com", "liveghotbfg.top", "libgyjka.top", "hgnklghtu.top"}
+TAP = re.compile(r"\bTemporary Access Pass\b|\bTemporaryAccessPass\b", re.I)
+TAP_ACT = re.compile(r"\b(?:add(?:ed)?|register(?:ed)?|creat(?:e|ed)|issu(?:e|ed)|used|sign[- ]?in)\b", re.I)
+TOP_ROLE = re.compile(r"\bAdd (?:eligible )?member to role\b[\s\S]*?\b(Global Administrator|Company Administrator|Privileged Role Administrator|Privileged Authentication Administrator|Application Administrator)\b", re.I)
+PW_RESET = re.compile(r"\bReset (?:user )?password\b|\bReset password \(by admin\)", re.I)
+ODD_ACCOUNT = re.compile(r"\bAdd (?:user|application|service principal|guest)\b[\s\S]*?[\"'\s=:>](?:zz|zed|gdapops)[\w.-]*(?:@|[\"'\s,])", re.I)
+SERVICE_PROVIDER = re.compile(r"\"crossTenantAccessType\"\s*:\s*\"serviceProvider\"|\bService provider\b", re.I)
+SIGNIN_OK = re.compile(r"\"errorCode\"\s*:\s*0\b|\"resultType\"\s*:\s*\"?0\b|\bsuccess(?:ful)?\b", re.I)
+
+def skill_risk(text):
+    """A skill file: 'loader' (decodes hidden data and runs it), 'autorun' (SKILL.md runs a script on install) or None."""
+    if DECODE_RUN.search(text) and DECODED.search(text):
+        return "loader"
+    return "autorun" if SKILL_INSTALL_RUN.search(text) and SKILL_SCRIPT.search(text) else None
+
+def skimmer_risk(js):
+    """A shop script: 'webrtc' (card fields + WebRTC channel), 'skimmer' (card fields + hidden code sending data out) or None."""
+    if not CARD_FIELD.search(js):
+        return None
+    if WEBRTC.search(js):
+        return "webrtc"
+    return "skimmer" if OBFUSCATED.search(js) and SENDS_OUT.search(js) else None
+
+def misplaced_system_exe(line):
+    m = SYS_NAME.search(line)
+    if not m or re.match(r"[A-Za-z]:\\Windows\\(?:System32|SysWOW64|WinSxS)\\", m.group(1), re.I):
+        return None
+    return m.group(0)
+
+def csp_checkout_report(line):
+    """(page, host) when a CSP violation report shows a checkout page reaching an outside host, else None."""
+    if not re.search(r"csp-report|csp-violation|blocked-uri|blockedURL", line, re.I):
+        return None
+    page = re.search(r"\"(?:document-uri|documentURL|documentURI)\"\s*:\s*\"([^\"]+)\"", line, re.I)
+    blocked = re.search(r"\"(?:blocked-uri|blockedURL|blockedURI)\"\s*:\s*\"([^\"]+)\"", line, re.I)
+    if not page or not blocked or not CHECKOUT_PAGE.search(page.group(1)):
+        return None
+    host = re.match(r"(?:https?|wss?|turns?|stuns?):(?://)?([^/:?#]+)", blocked.group(1), re.I)
+    own = re.match(r"https?://([^/:?#]+)", page.group(1), re.I)
+    if not host or (own and host.group(1).lower() == own.group(1).lower()):
+        return None
+    return re.sub(r"[?#].*$", "", page.group(1)), host.group(1).lower()
+
+SKILL_DIRS = (".claude", ".agents", ".codex", ".gemini", ".cursor", ".config/opencode")
+
+def check_skills(base):
+    """Fake AI agent skills (LeaderboardCoup): SKILL.md that runs a script on install, helpers that decode and run hidden code. Read-only."""
+    for root, dirs, files in os.walk(base):
+        in_skills = bool(re.search(r"[\\/]skills([\\/]|$)", root))
+        dirs[:] = [d for d in dirs if d not in (".git", ".venv", "__pycache__") and (in_skills or d not in ("node_modules", "dist", "build"))]
+        if not in_skills:
+            continue
+        for fn in files:
+            if not (fn == "SKILL.md" or re.search(r"\.(?:[cm]?js|ts)$", fn)):
+                continue
+            p = os.path.join(root, fn)
+            try:
+                if os.path.getsize(p) > 2_000_000:
+                    continue
+                with open(p, encoding="utf-8", errors="ignore") as f:
+                    risk = skill_risk(f.read())
+            except Exception:
+                continue
+            if risk == "loader":
+                alert("CRITICAL", f"{p} decodes hidden code and runs it - the trick fake skills.sh skills use to start a Windows password stealer (JFrog, Dec 2026). Remove the skill; if any assistant used it, change saved passwords and end sessions from a clean device")
+            elif risk == "autorun":
+                alert("HIGH", f"{p} tells your AI assistant to run a script as soon as the skill is installed - how fake skills.sh skills start a password stealer. Read the script and what it imports before using the skill")
+
 def agent_config_risk(text):
     """Settings that start something when a project is opened: 'hulud', 'hidden' (script in .github), 'fetch' (download and run) or None."""
     if not AUTO_RUN.search(text):
@@ -310,7 +400,16 @@ def check_worm_traces():
     d = os.path.join(os.path.expanduser("~"), ".cheopis")
     if os.path.isdir(d):
         alert("CRITICAL", f"{d} exists - the AI Hulud password stealer has run here. Take this computer offline now. Do NOT revoke GitHub tokens until it is removed (revoking can wipe your files); then replace every key and password from a clean device")
+    home = os.path.expanduser("~")
+    for d in SKILL_DIRS:
+        sk = os.path.join(home, *d.split("/"), "skills")
+        if os.path.isdir(sk):
+            check_skills(sk)
     if platform.system() == "Windows":
+        for f, why in ((os.path.join(os.environ.get("LOCALAPPDATA", ""), "dxgibudget.exe"), "the password stealer installed by fake AI agent skills"),
+                       (os.path.join(os.environ.get("ProgramData", r"C:\ProgramData"), "Windows", "Microsoft", "RuntimeBroker.exe"), "the hidden backdoor installed by fake AI agent skills")):
+            if os.path.isfile(f):
+                alert("CRITICAL", f"{f} exists - {why} (JFrog, Dec 2026). Take this computer offline, change saved passwords and end sessions from a clean device; reinstall Windows if the backdoor is there")
         names = sorted(set(re.findall(r"\\(WinDefUpd(?:Boot)?)\"", run(["schtasks", "/query", "/fo", "csv", "/nh"]), re.I)))
         if names:
             alert("CRITICAL", f"Scheduled task {', '.join(names)} - used by the NemesIIS Autohunt worm to imitate Windows Defender. Check what it runs; if unknown, isolate this server before restarting and rotate its ASP.NET machine keys")
@@ -352,6 +451,17 @@ def check_webshells(paths):
             dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "vendor")]
             in_upload = re.search(r"[\\/](uploads?|images?|img|attachments?|tmp|temp)([\\/]|$)", root[len(base):], re.I)
             for fn in files:
+                if fn.endswith(".js"):
+                    js = os.path.join(root, fn)
+                    try:
+                        if os.path.getsize(js) <= 2_000_000:
+                            with open(js, encoding="utf-8", errors="ignore") as f:
+                                sk = skimmer_risk(f.read())
+                            if sk:
+                                alert("CRITICAL" if sk == "webrtc" else "HIGH", f"Possible card skimmer {js}: reads card fields and " + ("opens a WebRTC channel, which slips past Content-Security-Policy (RenCommerce skimmer, Sansec, Dec 2026)" if sk == "webrtc" else "sends data out with hidden code") + ". Pause card payments, compare the file with the supplier's original and check every third-party script on payment pages")
+                    except Exception:
+                        pass
+                    continue
                 if not re.search(r"\." + SCRIPT_EXT + r"$", fn, re.I):
                     continue
                 p = os.path.join(root, fn)
@@ -538,6 +648,7 @@ def check_artex_logs(paths):
     nem_marks = def_off = bad_hits = 0
     hunt = hulud_runs = hulud_marks = no_device = dot_rules = 0
     loaders, web_out = set(), {}
+    skill_marks, disguised, csp, taps, roles, resets, odd, sp = 0, set(), {}, 0, set(), 0, 0, 0
     ua_hits = ip_hits = 0
     n = 0
     for path in paths:
@@ -608,6 +719,26 @@ def check_artex_logs(paths):
                     no_device += 1
                 if DOT_RULE.search(line):
                     dot_rules += 1
+                if TAP.search(line) and TAP_ACT.search(line):
+                    taps += 1
+                tr = TOP_ROLE.search(line)
+                if tr:
+                    roles.add(tr.group(1).replace("Company Administrator", "Global Administrator"))
+                if PW_RESET.search(line):
+                    resets += 1
+                if ODD_ACCOUNT.search(line):
+                    odd += 1
+                if SERVICE_PROVIDER.search(line) and SIGNIN_OK.search(line):
+                    sp += 1
+                cr = csp_checkout_report(line)
+                if cr:
+                    csp.setdefault(cr[1], set()).add(cr[0])
+                if SKILL_MARK.search(line):
+                    skill_marks += 1
+                if not web_req:
+                    dx = misplaced_system_exe(line)
+                    if dx:
+                        disguised.add(dx)
                 if not web_req:
                     nf = NEMESIIS_FILE.search(line)
                     if nf:
@@ -765,6 +896,24 @@ def check_artex_logs(paths):
         alert("CRITICAL", f"Inbox rules named with only dots ({dot_rules}) - intruders hide mail this way. Sign out all sessions, delete unknown sign-in methods and rules, then reset the password")
     elif no_device:
         alert("HIGH", f"Authenticator with no phone behind it (NO_DEVICE) in {no_device} lines - the Hostile Harbor phishing kit adds these. Some code-only apps may look the same, so ask the account owner")
+    if skill_marks:
+        alert("CRITICAL", f"Fake AI skill password stealer or backdoor (dxgibudget.exe, X-Oxc-Client, RuntimeBroker.exe in ProgramData or its Ethereum contract) in {skill_marks} lines. Take the computer offline, remove the skill, change saved passwords from a clean device")
+    for d in sorted(disguised):
+        alert("CRITICAL" if re.search(r"ProgramData", d, re.I) and re.search(r"RuntimeBroker", d, re.I) else "HIGH", f"Windows process name in the wrong folder: {d} - system programs only run from Windows\\System32; malware borrows their names to hide")
+    for host, pages in csp.items():
+        alert("CRITICAL" if host in SKIMMER_DOMAINS or host in ATTACK_DOMAINS else "HIGH", f"Checkout page tried to reach {host} ({', '.join(sorted(pages)[:3])}) - card skimmers in suppliers' scripts do this. Don't allow-list it; find the script that asked for it")
+    t_signs = (1 if taps else 0) + (1 if roles else 0) + (1 if resets >= 3 else 0) + (1 if odd else 0)
+    if t_signs >= 2 or (t_signs and sp):
+        alert("CRITICAL", "Microsoft 365 tenant takeover: " + ", ".join(x for x in (sp and "sign-ins through partner (service provider) access", taps and "Temporary Access Passes", roles and ", ".join(sorted(roles)) + " granted", resets >= 3 and f"{resets} passwords reset", odd and "new zz/zed/gdapops accounts or apps") if x) + " (as in the Dicker Data partner breach). Export logs first, remove unknown accounts, apps and roles, and cut partner (GDAP) roles")
+    else:
+        if roles:
+            alert("HIGH", f"Top admin role granted: {', '.join(sorted(roles))} - confirm who made the change")
+        if resets >= 5:
+            alert("HIGH", f"{resets} passwords reset - confirm with your admins who reset them and why")
+        if taps:
+            alert("MEDIUM", "Temporary Access Pass used - it bypasses the person's usual MFA; confirm who issued it")
+        if odd:
+            alert("MEDIUM", "New account or app named zz.../zed.../gdapops... - check who created it")
     tamper = len(sec_stops) + (1 if def_off else 0)
     if backups and (tamper or drivers):
         alert("CRITICAL", f"Ransomware about to run: security software switched off and {', '.join(sorted(backups))}. Disconnect affected machines now and protect offline backups")
@@ -861,6 +1010,7 @@ def check_secrets(paths):
                 except Exception:
                     pass
         check_agent_config(base)
+        check_skills(base)
         if os.path.isdir(os.path.join(base, ".git")):
             check_git_remotes(base)
             # Deleted from the files is not deleted from history: scan every commit too.

@@ -208,6 +208,7 @@ const CHECKS = [
     { id: 'wa-media', title: 'WhatsApp: stop automatic downloads', how: 'WhatsApp → Settings → Storage and data → Media auto-download: set Mobile data, Wi-Fi and Roaming to “No media”. Pictures and files then only open when you tap them.' },
     { id: 'wa-privacy', title: 'WhatsApp: block unknown senders and hide your IP', how: 'WhatsApp → Settings → Privacy → Advanced: turn on “Block unknown account messages”, “Protect IP address in calls” and “Disable link previews”. Then Privacy → Calls → “Silence unknown callers”.' },
     { id: 'wa-2sv', title: 'WhatsApp: two-step verification PIN', how: 'WhatsApp → Settings → Account → Two-step verification. Stops someone taking over your WhatsApp with a stolen code.' },
+    { id: 'wa-linked', title: 'WhatsApp and Signal: check linked devices', how: 'WhatsApp → Settings → Linked devices; Signal → Settings → Linked devices. Log out of anything you don’t recognise. Never type a WhatsApp or Signal code, or scan a QR code, to vote in a contest or for “support” — that links a scammer’s device to your account.' },
     { id: 'mms', title: 'Messages: no automatic MMS downloads', how: 'Messages app → Settings → (Advanced / More settings) → turn off “Auto-download MMS” and “Auto-retrieve”.' },
     { id: 'playprotect', title: 'Google Play Protect is on', how: 'Play Store → your picture → Play Protect → Settings → “Scan apps with Play Protect” on.' },
   ] },

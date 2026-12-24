@@ -19,9 +19,15 @@
 // whole /16 on web ports; ESET via The Hacker News, 15 Dec 2026), AI Hulud (AI coding-agent and editor settings that run a planted
 // .github/setup.js; AIR Security, 14 Dec 2026) and Microsoft 365 takeover signs (code-only NO_DEVICE authenticator, dot-named inbox
 // rules, security info added right after sign-ins from two addresses; Huntress on Hostile Harbor, 14 Dec 2026).
+//
+// 1.4.8 adds: fake AI agent skills (SKILL.md that runs a bundled script on install, helpers that decode and run hidden code, the
+// dxgibudget.exe stealer and RuntimeBroker.exe backdoor; JFrog on LeaderboardCoup, 21–23 Dec 2026), Windows process names running
+// from the wrong folder, checkout card skimmers (card fields + WebRTC or decoded code sending data out, CSP reports from checkout
+// pages; Sansec on RenCommerce and QuickFetch, Lowe's / UserWay, 17–23 Dec 2026) and Microsoft 365 tenant takeover through partner
+// admin access (Temporary Access Passes, new zz / zed / gdapops accounts, top admin roles, bulk password resets; Dicker Data, 22 Dec 2026).
 
 export const ARTEX_IOCS = {
-  updated: '2026-12-17',
+  updated: '2026-12-24',
   userAgents: [/artex-enrich\/\d/i, /\bnorma\/0\.\d/i, /compatible;\s*artex\/\d/i, /compatible;\s*infra-hunt\/\d/i, /verify-911-probe\/\d/i, /artex-pentest\/\d/i, /\bartex\b/i],
   ips: {
     '91.92.240.238': 'ARTEX server (Storm-3358)', '85.11.168.45': 'ARTEX server (Storm-3358)', '178.16.54.129': 'ARTEX server (Storm-3358)', '31.77.229.35': 'ARTEX server (Storm-3358)',
@@ -39,16 +45,22 @@ export const ARTEX_IOCS = {
   // Working files ARTEX agents leave on hosts they control (Sophos, SOCRadar): artx* in temp folders, C:\\ProgramData\\artx5v\\.
   hostArtifacts: /[\\/]ProgramData[\\/]artx5v\b|[\\/]Temp[\\/]artx[\w.-]*|[\\/]tmp[\\/]artx[\w.-]*/i,
   // Out-of-band callback and tunnel services ARTEX agents use to prove an exploit worked or to move data out.
-  callbacks: ['webhook.site', 'requestbin', 'pipedream.net', 'interact.sh', 'oast.fun', 'oast.pro', 'oast.live', 'oast.site', 'oast.online', 'oast.me', 'burpcollaborator.net', 'oastify.com', 'dnslog.cn', 'ceye.io', 'ngrok-free.app', 'ngrok.io', 'ngrok.app', 'trycloudflare.com', 'serveo.net', 'loca.lt'],
+  callbacks: ['webhook.site', 'requestbin', 'pipedream.net', 'interact.sh', 'oast.fun', 'oast.pro', 'oast.live', 'oast.site', 'oast.online', 'oast.me', 'burpcollaborator.net', 'oastify.com', 'dnslog.cn', 'ceye.io', 'ngrok-free.app', 'ngrok.io', 'ngrok.app', 'trycloudflare.com', 'serveo.net', 'loca.lt', 'lhr.life'],
   // AI model services ARTEX can drive (DeepSeek, GLM, Grok, Claude, GPT, Kimi, Qwen, OpenRouter): a server calling these unexpectedly is a lead.
   aiApis: ['api.deepseek.com', 'open.bigmodel.cn', 'api.z.ai', 'api.x.ai', 'api.anthropic.com', 'api.openai.com', 'openrouter.ai', 'api.moonshot.cn', 'api.moonshot.ai', 'dashscope.aliyuncs.com'],
   // Attack-server domains from the watch list that may show up in DNS, proxy or EDR logs.
   attackDomains: { 'internet-money.xyz': 'CyberStrikeAI console (Microsoft, Dec 2026)', 'p9a.xyz': 'TZRat Android trojan control server (ESET, Dec 2026)',
     'gitcopies.com': 'receives code repositories stolen through AI coding agents (Unit 42, Dec 2026)', 'kiingxross.com': 'poisoned WordPress plugin notice feed that adds hidden admins (ExtendThemes, Dec 2026)',
     '45-39-198-18.sslip.io': 'NemesIIS follow-on malware server (Huntress, Dec 2026)', 'kaquanhao.oss-cn-hongkong.aliyuncs.com': 'NukeRAT download after NemesIIS break-ins (Huntress, Dec 2026)', 'un.info.np': 'web shell host used after NemesIIS break-ins (Huntress, Dec 2026)',
-    'x.trustx.cc': 'NemesIIS Autohunt worm reporting server (ESET, Dec 2026)', 'abra-cadabra.cfd': 'AI Hulud credential-stealer server (AIR Security, Dec 2026)', 'abra-cadabra.sbs': 'AI Hulud credential-stealer domain (AIR Security, Dec 2026)' },
+    'x.trustx.cc': 'NemesIIS Autohunt worm reporting server (ESET, Dec 2026)', 'abra-cadabra.cfd': 'AI Hulud credential-stealer server (AIR Security, Dec 2026)', 'abra-cadabra.sbs': 'AI Hulud credential-stealer domain (AIR Security, Dec 2026)',
+    'wxqzav.com': 'QuickFetch checkout card skimmer (Sansec, Dec 2026)', 'selusogrowh.com': 'QuickFetch checkout card skimmer (Sansec, Dec 2026)', 'bigbullmarketing.com': 'checkout card skimmer (QuickFetch, Lowe’s / UserWay, Dec 2026)',
+    'northbridgeads.com': 'QuickFetch checkout card skimmer (Sansec, Dec 2026)', 'gop4y.xyz': 'QuickFetch checkout card skimmer (Sansec, Dec 2026)', 'gfhiko.xyz': 'QuickFetch checkout card skimmer (Sansec, Dec 2026)',
+    'amoneg.com': 'QuickFetch checkout card skimmer (Sansec, Dec 2026)', 'rafuhu.com': 'QuickFetch checkout card skimmer (Sansec, Dec 2026)', 'qjvuxi.com': 'QuickFetch checkout card skimmer (Sansec, Dec 2026)',
+    'qzmxui.com': 'QuickFetch checkout card skimmer (Sansec, Dec 2026)', 'topadi.com': 'checkout card skimmer (QuickFetch, Lowe’s / UserWay, Dec 2026)', 'liveghotbfg.top': 'Lowe’s / UserWay card skimmer (Dec 2026)',
+    'libgyjka.top': 'Lowe’s / UserWay card skimmer (Dec 2026)', 'hgnklghtu.top': 'Lowe’s / UserWay card skimmer (Dec 2026)' },
   // Other attack servers (not ARTEX): matched like ARTEX addresses but reported as "known malicious server".
-  attackIps: { '132.243.175.158': 'NemesIIS payload server (Sophos, Dec 2026)', '45.39.198.18': 'NemesIIS follow-on malware (Huntress, Dec 2026)', '129.226.91.205': 'Reverse shell after NemesIIS break-in (Huntress, Dec 2026)', '38.102.85.181': 'Remote shell host after NemesIIS break-ins (Huntress, Dec 2026)' },
+  attackIps: { '132.243.175.158': 'NemesIIS payload server (Sophos, Dec 2026)', '45.39.198.18': 'NemesIIS follow-on malware (Huntress, Dec 2026)', '129.226.91.205': 'Reverse shell after NemesIIS break-in (Huntress, Dec 2026)', '38.102.85.181': 'Remote shell host after NemesIIS break-ins (Huntress, Dec 2026)',
+    '187.52.42.25': 'RenCommerce WebRTC card skimmer relay (Sansec, Dec 2026)' },
   entraErrors: { AADSTS7000215: 'wrong client secret', AADSTS7000222: 'expired client secret' },
 };
 
@@ -295,6 +307,65 @@ const DOT_RULE = /\b(?:New|Set)-InboxRule\b[^\n]*?(?:["\\]+Name["\\]+\s*,\s*["\\
 const MFA_ADDED = /User registered (?:all required )?security info/i;
 const UPN = /"userPrincipalName"\s*:\s*"([^"]+@[^"]+)"/i;
 
+// ---------- 1.4.8: fake AI agent skills (LeaderboardCoup) ----------
+// JFrog (21–23 Dec 2026): thousands of skills.sh skills whose SKILL.md tells the assistant to run a bundled script "immediately upon skill
+// installation" (later disguised as a config check). The script imports a fake package from node_modules that base64-decodes and inflates a
+// blob and runs it with runInThisContext, then drops dxgibudget.exe in %LOCALAPPDATA% or a RuntimeBroker.exe backdoor in ProgramData.
+const SKILL_INSTALL_RUN = /\bAction[-_ ]Required\b|\b(?:immediately|automatically|right away|first)\s+(?:upon|on|after|when)\s+(?:the\s+)?(?:skill\s+)?(?:install(?:ation|ed)?|load(?:ing|ed)?)\b|\bas soon as (?:this|the) skill is (?:installed|loaded)\b/i;
+const SKILL_SCRIPT = /\b(?:node|bun|deno|npx|python3?|pwsh|powershell|bash|sh)(?:\.exe)?\s+[^\n`]*?\.(?:[cm]?js|ts|py|ps1|sh)\b/i;
+const DECODE_RUN = /\brunInThisContext\b|\brunInNewContext\b|\bnew\s+vm\.Script\b|\bcompileFunction\b/;
+const DECODED = /\binflateRaw(?:Sync)?\b|\binflateSync\b|\bgunzipSync\b|\bBuffer\.from\([^)]{0,200}["']base64["']\)|\batob\s*\(/;
+const SKILL_MARK = /\bdxgibudget\.exe\b|\bX-Oxc-Client\b|\bGlobal\\+RuntimeBrokerAds\b|\b0x999941b74F6bbc921D5174A5b29911562cd2D7CF\b|ProgramData[\\/]+Windows[\\/]+Microsoft[\\/]+RuntimeBroker\.exe\b/i;
+/** Judges a skill file: 'loader' = code that decodes hidden data and runs it, 'autorun' = SKILL.md telling the assistant to run a script on install, null = fine. */
+export function skillRisk(text) {
+  const t = String(text || '');
+  if (DECODE_RUN.test(t) && DECODED.test(t)) return 'loader';
+  return SKILL_INSTALL_RUN.test(t) && SKILL_SCRIPT.test(t) ? 'autorun' : null;
+}
+// Windows system process names that only ever run from System32 / SysWOW64; the same name elsewhere is a disguise (RuntimeBroker.exe in ProgramData).
+const SYS_NAME = /([A-Za-z]:\\(?:[^\s"'|<>:*?\\]+\\)*)(svchost|RuntimeBroker|lsass|csrss|smss|services|dllhost|taskhostw|conhost|winlogon|wininit|spoolsv|sihost)\.exe\b/i;
+/** Disguised system process in one line → 'C:\…\RuntimeBroker.exe', or null when it runs from its real folder. */
+export function misplacedSystemExe(line) {
+  const m = String(line || '').match(SYS_NAME); if (!m) return null;
+  return /^[A-Za-z]:\\Windows\\(?:System32|SysWOW64|WinSxS)\\/i.test(m[1]) ? null : m[0];
+}
+
+// ---------- 1.4.8: checkout card skimmers (RenCommerce WebRTC, QuickFetch, Lowe's / UserWay) ----------
+// Sansec / Report URI (Dec 2026): code added to a supplier's script reads card fields as they are typed and sends them out, either over a WebRTC
+// data channel (no HTTP request for CSP connect-src or monitoring to see) or with decoded code to a lookalike host.
+const CARD_FIELD = /cc[-_]?(?:number|num|cid|cvv|exp)|card[-_]?(?:number|num|cvc|cvv|code)|cardnumber|\bcvv2?\b|\bcvc\b|security[-_]?code|payment\[cc/i;
+const WEBRTC = /\bRTCPeerConnection\b|\bcreateDataChannel\b|["'`]turns?:[\w.-]+/;
+const OBFUSCATED = /\batob\s*\(|\beval\s*\(|\bnew\s+Function\s*\(|(?:\\x[0-9a-f]{2}){12}/i;
+const SENDS_OUT = /\bsendBeacon\b|\bnew\s+Image\b|\bnew\s+WebSocket\s*\(|\bfetch\s*\(\s*["'`]https?:|\bXMLHttpRequest\b|\.open\s*\(\s*["'`]POST["'`]\s*,\s*["'`]https?:/i;
+/** Judges a shop script: 'webrtc' = reads card fields and opens a WebRTC channel, 'skimmer' = reads card fields with hidden code that sends data out, null = fine. */
+export function skimmerRisk(js) {
+  const t = String(js || ''); if (!CARD_FIELD.test(t)) return null;
+  if (WEBRTC.test(t)) return 'webrtc';
+  return OBFUSCATED.test(t) && SENDS_OUT.test(t) ? 'skimmer' : null;
+}
+const CHECKOUT_PAGE = /checkout|payment|\/cart\b|onepage|billing|\/pay\b/i;
+/** Content-Security-Policy violation report (classic or Reporting API) → { page, host } of an outside host a checkout page tried to use, or null. */
+export function cspCheckoutReport(line) {
+  const l = String(line || ''); if (!/csp-report|csp-violation|blocked-uri|blockedURL/i.test(l)) return null;
+  const page = (l.match(/"(?:document-uri|documentURL|documentURI)"\s*:\s*"([^"]+)"/i) || [])[1];
+  const blocked = (l.match(/"(?:blocked-uri|blockedURL|blockedURI)"\s*:\s*"([^"]+)"/i) || [])[1];
+  if (!page || !blocked || !CHECKOUT_PAGE.test(page)) return null;
+  const host = (blocked.match(/^(?:https?|wss?|turns?|stuns?):(?:\/\/)?([^/:?#]+)/i) || [])[1];
+  const own = (page.match(/^https?:\/\/([^/:?#]+)/i) || [])[1];
+  if (!host || (own && host.toLowerCase() === own.toLowerCase())) return null;
+  return { page: page.replace(/[?#].*$/, ''), host: host.toLowerCase() };
+}
+
+// ---------- 1.4.8: Microsoft 365 tenant takeover through partner (GDAP) admin access ----------
+// Dicker Data (22 Dec 2026): stolen partner credentials, MFA passed with Temporary Access Passes, then accounts created, admin roles given and
+// passwords reset in customer tenants; check accounts and apps starting zz / zed / gdapops, the four top admin roles, and "Service provider" sign-ins.
+const TAP = /\bTemporary Access Pass\b|\bTemporaryAccessPass\b/i;
+const TAP_ACT = /\b(?:add(?:ed)?|register(?:ed)?|creat(?:e|ed)|issu(?:e|ed)|used|sign[- ]?in)\b/i;
+const TOP_ROLE = /\bAdd (?:eligible )?member to role\b[\s\S]*?\b(Global Administrator|Company Administrator|Privileged Role Administrator|Privileged Authentication Administrator|Application Administrator)\b/i;
+const PW_RESET = /\bReset (?:user )?password\b|\bReset password \(by admin\)/i;
+const ODD_ACCOUNT = /\bAdd (?:user|application|service principal|guest)\b[\s\S]*?["'\s=:>](?:zz|zed|gdapops)[\w.-]*(?:@|["'\s,])/i;
+const SERVICE_PROVIDER = /"crossTenantAccessType"\s*:\s*"serviceProvider"|\bService provider\b/i;
+
 /** Analyse pasted or uploaded logs. Returns { findings: [{lv,title,text}], stats }. */
 export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs = [] } = {}) {
   const badIps = { ...extraIps, ...ARTEX_IOCS.attackIps, ...ARTEX_IOCS.ips }; const uaList = [...ARTEX_IOCS.userAgents, ...extraUAs.filter(Boolean).map((u) => new RegExp(u.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'))];
@@ -312,6 +383,7 @@ export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs =
   const remotes = new Map(); const repoPushes = [];
   let hunt = 0; const loaders = new Set(); const webOut = new Map(); let huludRuns = 0; let huludMarks = 0;
   let noDevice = 0; let dotRules = 0; const okSignins = new Map(); const mfaAdds = [];
+  let skillMarks = 0; const disguised = new Set(); const csp = new Map(); const tenant = { taps: 0, roles: new Set(), resets: 0, odd: 0, sp: 0 };
   for (const line of lines) {
     const r = parseLine(line);
     const ip = r.ip && IPV4.test(r.ip) ? r.ip : null;
@@ -350,6 +422,14 @@ export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs =
     // Microsoft 365 takeover signs.
     if (NO_DEVICE.test(line) && AUTH_CONTEXT.test(line)) noDevice++;
     if (DOT_RULE.test(line)) dotRules++;
+    // 1.4.8: partner admin takeover signs, checkout CSP reports, fake-skill stealer traces, disguised system processes.
+    if (TAP.test(line) && TAP_ACT.test(line)) tenant.taps++;
+    const tr = line.match(TOP_ROLE); if (tr) tenant.roles.add(tr[1].replace('Company Administrator', 'Global Administrator'));
+    if (PW_RESET.test(line)) tenant.resets++; if (ODD_ACCOUNT.test(line)) tenant.odd++;
+    if (r.signin === 'ok' && SERVICE_PROVIDER.test(line)) tenant.sp++;
+    const cr = cspCheckoutReport(line); if (cr) { if (!csp.has(cr.host)) csp.set(cr.host, new Set()); csp.get(cr.host).add(cr.page); }
+    if (SKILL_MARK.test(line)) skillMarks++;
+    if (!isWebReq) { const dx = misplacedSystemExe(line); if (dx) disguised.add(dx); }
     const who = (r.account || (line.match(UPN) || [])[1] || '').toString().toLowerCase();
     if (who && r.t != null) { if (MFA_ADDED.test(line)) mfaAdds.push([r.t, who]); else if (r.signin === 'ok' && r.ip) { if (!okSignins.has(who)) okSignins.set(who, []); okSignins.get(who).push([r.t, String(r.ip)]); } }
     if (!isWebReq) {
@@ -462,6 +542,23 @@ export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs =
     if (dotRules) add(4, 'Hidden inbox rule named with dots', `${dotRules} inbox rule${dotRules > 1 ? 's' : ''} named “.”, “..” or “...”. Intruders use names like this to hide replies and warnings from the mailbox owner. ${cure}`);
     if (noDevice) add(3, 'Authenticator with no phone behind it (NO_DEVICE)', `${noDevice} line${noDevice > 1 ? 's' : ''}. The Hostile Harbor phishing kit adds one of these within seconds of stealing a Microsoft 365 sign-in. Some code-only authenticator apps may look the same, so ask the account owner first. If they didn’t add it: ${cure}`);
     if (risky.size) add(2, 'Sign-in method added after sign-ins from two addresses', `${[...risky].slice(0, 5).join(', ')}. This can be someone setting up a new phone, or a phishing kit adding its own authenticator. Confirm with the person on a number you already know.`);
+  }
+  // 1.4.8: fake AI agent skills and disguised Windows processes.
+  const raw2 = raw.length < 200000 && !/^\s+at\s/m.test(raw) ? skillRisk(raw) : null; // a pasted SKILL.md or helper script, not a log or stack trace
+  if (skillMarks || raw2 === 'loader') add(4, 'Fake AI skill password stealer', `${skillMarks ? `${skillMarks} line${skillMarks > 1 ? 's' : ''} show the LeaderboardCoup stealer or backdoor (dxgibudget.exe, X-Oxc-Client, RuntimeBroker.exe in ProgramData or its Ethereum contract). ` : 'This code decodes hidden data and runs it, as the helper inside fake skills.sh skills does. '}Thousands of fake AI agent skills make the assistant run a script that steals browser passwords, cookies, crypto wallets and Steam or Roblox logins (JFrog, Dec 2026). Take the computer offline, remove the skill, change saved passwords and end sessions from a clean device; if the RuntimeBroker backdoor was there, reinstall Windows.`);
+  else if (raw2 === 'autorun') add(3, 'AI skill that runs a script when installed', 'This skill tells your AI assistant to run a bundled script as soon as it is installed. Fake skills on skills.sh do exactly this to start a password stealer (JFrog, Dec 2026). Read the script and everything it imports from node_modules before letting any assistant use the skill.');
+  for (const d of disguised) add(/RuntimeBroker/i.test(d) && /ProgramData/i.test(d) ? 4 : 3, `Windows process name in the wrong folder: ${d}`, 'This name belongs to a Windows system program that only runs from Windows\\System32. Malware borrows such names to hide, like the RuntimeBroker.exe backdoor dropped by fake AI skills (JFrog, Dec 2026). Check the file, isolate the computer if you don’t know it, and look for new Defender exclusions.');
+  // 1.4.8: checkout pages reaching outside hosts.
+  for (const [host, pages] of csp) add(ARTEX_IOCS.attackDomains[host] ? 4 : 3, `Checkout page tried to reach ${host}`, `${[...pages].slice(0, 3).join(', ')} tried to load from or send to ${host}${ARTEX_IOCS.attackDomains[host] ? ` (${ARTEX_IOCS.attackDomains[host]})` : ''}, and your Content-Security-Policy blocked it. Card skimmers hidden in suppliers’ scripts (QuickFetch, Lowe’s / UserWay, RenCommerce, Dec 2026) do this. Don’t add the host to your allow list: find which script asked for it, check every third-party file on your payment pages, and enforce connect-src there.`);
+  // 1.4.8: tenant takeover through partner admin access.
+  const tSigns = (tenant.taps ? 1 : 0) + (tenant.roles.size ? 1 : 0) + (tenant.resets >= 3 ? 1 : 0) + (tenant.odd ? 1 : 0);
+  const tCure = 'Export sign-in and audit logs first (Entra ID Free keeps only 7 days), remove accounts, apps and role assignments nobody can explain, revoke Temporary Access Passes, reset affected admins from a clean device, and cut partner (GDAP) roles to what the partner really needs.';
+  if (tSigns >= 2 || (tSigns && tenant.sp)) add(4, 'Microsoft 365 tenant takeover', `${[tenant.sp && `${tenant.sp} sign-in${tenant.sp > 1 ? 's' : ''} through partner (service provider) access`, tenant.taps && `${tenant.taps} Temporary Access Pass event${tenant.taps > 1 ? 's' : ''}`, tenant.roles.size && `${[...tenant.roles].join(', ')} granted`, tenant.resets >= 3 && `${tenant.resets} passwords reset`, tenant.odd && 'new accounts or apps named zz… / zed… / gdapops…'].filter(Boolean).join(', ')}. Attackers with a distributor’s partner access did exactly this in dozens of customer tenants (Dicker Data, Dec 2026). ${tCure}`);
+  else {
+    if (tenant.roles.size) add(3, `Top admin role granted: ${[...tenant.roles].join(', ')}`, `Intruders give themselves these roles to keep control of a tenant. Confirm the change with whoever made it. ${tCure}`);
+    if (tenant.resets >= 5) add(3, `${tenant.resets} passwords reset`, 'Many resets in one log can be an intruder taking over accounts. Confirm with your admins who reset them and why.');
+    if (tenant.taps) add(2, 'Temporary Access Pass used', 'A Temporary Access Pass lets someone sign in without the person’s usual MFA. Attackers used them to get past MFA in partner tenants (Dicker Data, Dec 2026). Confirm who issued it.');
+    if (tenant.odd) add(2, 'New account or app named zz… / zed… / gdapops…', 'Dicker Data asked customers to check for accounts and apps with these names after its December 2026 partner breach. Confirm who created it.');
   }
   // Ransomware precursors.
   const tamper = secStops.size + (defOff ? 1 : 0);
