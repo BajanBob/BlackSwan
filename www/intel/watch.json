@@ -2,6 +2,70 @@
   "about": "BlackSwan curated watch list: new threat actors, AI attack tools and campaigns. Updated by BlackSwan's daily research agent and by hand. Each item: date (YYYY-MM-DD), level (2 caution, 3 danger, 4 critical), title, actor, summary, source (URL), iocs {ips, domains, userAgents}.",
   "items": [
     {
+      "date": "2026-12-24",
+      "level": 3,
+      "title": "PartyLine: card-stealing code found on 300+ payment pages for fines, property tax, utilities and tickets in eight countries",
+      "actor": "PartyLine skimming crew (found by Guardio Labs)",
+      "summary": "Criminals hid card-stealing code on payment pages: US parking fines and utility bills, Alabama county tax portals, Guatemala social security, and ticket and travel sites in Latin America, Australia, New Zealand and Canada. If you paid a card online on such a page since mid-November, ask your bank for a new card and watch for test charges.",
+      "source": "https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages",
+      "iocs": {
+        "ips": [
+          "89.116.44.81",
+          "89.116.171.109",
+          "89.116.246.4",
+          "89.116.246.100",
+          "89.116.246.131",
+          "89.116.246.178",
+          "89.117.134.66",
+          "89.117.172.119",
+          "89.117.172.130",
+          "107.149.55.159",
+          "107.149.55.160",
+          "187.52.42.16",
+          "187.52.42.20",
+          "187.52.42.25",
+          "187.52.42.26",
+          "187.52.42.27",
+          "50.115.46.54",
+          "31.222.250.138"
+        ],
+        "domains": [
+          "transport.bonto.page",
+          "cdnjs.bonto.page",
+          "cc2.bonto.page",
+          "vue.bonto.page",
+          "f5ucdj.pages.dev"
+        ],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "level": 3,
+      "title": "PaperCut NG/MF print servers: unpatched flaws under active attack over the holidays",
+      "actor": "Unidentified attackers",
+      "summary": "Attackers are chaining new, still-unpatched flaws in internet-facing PaperCut NG/MF print management servers used by schools and businesses. Fixes are due around 28-29 December. If you run PaperCut NG/MF, block internet access to it now, check for unknown admin accounts or plugins, and update as soon as fixes arrive.",
+      "source": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "level": 2,
+      "title": "Japan: Sompo insurance survey vendor breach exposes up to 27.5 million records; expect scam calls and emails",
+      "actor": "Unknown attackers (breach of Scala Communications i-entry system)",
+      "summary": "Hackers broke into a survey system used by insurer Sompo and may have taken names, addresses, phone numbers, emails, birth dates and policy numbers. Expect convincing scam calls, texts or emails mentioning your policy. Do not share passwords or payment details; contact Sompo only through its official numbers.",
+      "source": "https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
       "date": "2026-12-23",
       "level": 3,
       "title": "QuickFetch: card-stealing code slipped into DigiCert and Barnes & Noble checkouts through third-party scripts",
@@ -57,6 +121,21 @@
       "source": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
       "iocs": {
         "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "level": 2,
+      "title": "MOTT.ADB botnet hijacks Android TV boxes and phones with open debug access in 83 countries",
+      "actor": "MOTT.ADB botnet operator (found by CloudSEK)",
+      "summary": "A botnet takes over Android TV boxes and phones that leave developer debugging (ADB) open to the internet, then uses them for attacks on websites. Over 2,700 devices are infected, mostly in the US, Japan and Germany. Turn off USB/wireless debugging, avoid cheap no-name TV boxes, and reset any box that behaves oddly.",
+      "source": "https://www.cloudsek.com/blog/mott-adb-botnet-android-devices-ddos-attacks",
+      "iocs": {
+        "ips": [
+          "136.0.57.36"
+        ],
         "domains": [],
         "userAgents": []
       }
@@ -142,21 +221,6 @@
           "whcltjkyl.com",
           "hallo.jiaoyang677.sbs"
         ],
-        "userAgents": []
-      }
-    },
-    {
-      "date": "2026-12-22",
-      "level": 2,
-      "title": "PyMilvus 3.0.6 on PyPI briefly carried a password stealer for cloud and AI coding tool keys",
-      "actor": "Unknown (abused PyMilvus release pipeline)",
-      "summary": "A malicious PyMilvus 3.0.6 release was live for about 30 minutes and tried to steal cloud keys, GitHub tokens and AI coding assistant logins when imported. Developers should pin 3.0.5, rebuild affected environments and rotate any keys on machines that installed 3.0.6.",
-      "source": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
-      "iocs": {
-        "ips": [
-          "131.162.125.176"
-        ],
-        "domains": [],
         "userAgents": []
       }
     },
@@ -341,19 +405,6 @@
     {
       "iocs": {
         "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-18",
-      "level": 2,
-      "title": "Spain: Renfe rail customer data stolen amid a wave of breaches; expect scam messages",
-      "actor": "Unidentified attackers (Renfe disclosure)",
-      "summary": "Emails, phone numbers, loyalty card numbers and scrambled passwords of Renfe web users were stolen; Renfe says bank cards and ID documents were not. Change your Renfe password at renfe.com or in the app, and anywhere else you used it. Ignore links in unexpected messages. In Spain, INCIBE helps free on 017.",
-      "source": "https://estrelladigital.es/seguridad-defensa/ciberseguridad/ciberataque-renfe-usuarios-registrados-cambiar-contrasena-phishing-incibe-017/20261219194500455399.html"
-    },
-    {
-      "iocs": {
-        "ips": [],
         "domains": [
           "moible.online",
           "depositsecure.site",
@@ -395,29 +446,6 @@
       "actor": "KongTuke delivery network, tracked as REF1732 (Elastic Security Labs)",
       "summary": "Hacked WordPress sites ask visitors to paste a command, which installs a backdoor that can take screenshots, run commands and spread across office networks. No real website check asks you to paste commands. If you did, disconnect the PC and get help. Site owners should look for an unknown \"wmedia-optimizer\" plugin.",
       "source": "https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke"
-    },
-    {
-      "iocs": {
-        "ips": [
-          "95.164.93.127",
-          "77.239.120.155"
-        ],
-        "domains": [
-          "atlanticcouncil.co",
-          "meet.atlanticcouncil.co",
-          "meet.atlanticcouncil.live",
-          "cbsnews.date",
-          "politicsurvey.com",
-          "politicrand.org"
-        ],
-        "userAgents": []
-      },
-      "date": "2026-12-18",
-      "level": 2,
-      "title": "Fake Atlantic Council and CBS News invitations install backdoors on Mac and Windows",
-      "actor": "Suspected Iran-linked espionage group, RandApp campaign (Iru)",
-      "summary": "Policy experts, former officials and commentators get fake meeting or interview invitations. The page asks them to paste a command, which gives attackers remote access. Confirm invitations through a contact you already know, and never paste commands from a website into Terminal or PowerShell.",
-      "source": "https://www.iru.com/blog/randapp-iranian-espionage-campaign"
     },
     {
       "date": "2026-12-18",
@@ -464,21 +492,6 @@
       "actor": "O-UNC-103, likely China-aligned, moderate confidence (Okta Threat Intelligence)",
       "summary": "Attackers use AI attack tools including ARTEX with stolen access tokens and service-account passwords to enter semiconductor and media companies. The group was still active in December. Organisations should use passkeys, replace long-lived keys, limit where API tokens work, block throwaway-email sign-ups and alert on machine-speed activity.",
       "source": "https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/"
-    },
-    {
-      "iocs": {
-        "ips": [
-          "192.255.229.92"
-        ],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-17",
-      "level": 2,
-      "title": "Mooncrack attacker hunts AI gateways for OpenAI and Amazon cloud keys",
-      "actor": "Mooncrack operator, unidentified (Symantec)",
-      "summary": "An attacker probed LiteLLM AI gateways and AI-agent tool servers with default keys and code-injection tricks to steal AI and cloud credentials. Symantec recorded it on a decoy system in October, so no victims are confirmed. Organisations should keep AI gateways off the public internet, change default keys and install updates.",
-      "source": "https://cybersecuritynews.com/ai-gateways/"
     },
     {
       "iocs": {
