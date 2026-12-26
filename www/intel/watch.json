@@ -53,6 +53,58 @@
       }
     },
     {
+      "date": "2026-12-24",
+      "level": 3,
+      "title": "Trellix HX endpoint security servers: three critical flaws exploited to take control without logging in",
+      "actor": "Unknown attackers (exploitation confirmed by Trellix, ENISA and the Canadian Centre for Cyber Security)",
+      "summary": "Attackers are breaking into internet-facing Trellix HX endpoint-security controllers through three critical flaws, taking control without a password. Organisations using Trellix HX should install the latest security content or hotfix now, keep the controller off the open internet, and ask Trellix for its indicators to check for break-ins.",
+      "source": "https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "level": 2,
+      "title": "KFC Japan: app data of up to 17.45 million members exposed through analytics supplier; expect scam messages",
+      "actor": "Unknown attackers (breach of a third-party analytics service)",
+      "summary": "Hackers took data from a cloud analytics service used by KFC Japan: names, phone numbers, emails, birth dates and KFC Card numbers of up to 17.45 million app members. No passwords or bank cards. Expect scam emails and texts posing as KFC; don't click links, and check your KFC Card for charges you didn't make.",
+      "source": "https://bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "level": 2,
+      "title": "Singapore: NHG Health breach exposes names, NRIC numbers and contact details of 1.1 million people",
+      "actor": "Unknown attackers (suspected AI-assisted; via a feedback survey app)",
+      "summary": "Attackers got into NHG Health's patient contact system through a survey app, exposing names, contact details, NRIC numbers, ages and chronic-disease codes of about 1.1 million people. Medical records and payment data were not taken. Expect calls and messages posing as NHG, hospitals or the government; never share OTPs or click unexpected links.",
+      "source": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "level": 2,
+      "title": "Hidden backdoor found in Linux anacron package on Debian testing, Kali and Ubuntu 26.10",
+      "actor": "Unknown (malicious code planted upstream; found by Google)",
+      "summary": "Google found a backdoor slipped into the anacron scheduling tool a year ago that can run a secret program with full control. It affects anacron 2.3-46 to 2.3-53 on Debian testing, Kali rolling, Raspbian testing and Ubuntu 26.10, not Debian stable or Ubuntu 26.04. No attacks seen yet. Update to 2.3-53.1 or later, or remove anacron.",
+      "source": "https://www.openwall.com/lists/oss-security/2026/12/24/20",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
       "date": "2026-12-23",
       "level": 2,
       "title": "Japan: Sompo insurance survey vendor breach exposes up to 27.5 million records; expect scam calls and emails",
@@ -122,6 +174,38 @@
       "iocs": {
         "ips": [],
         "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "level": 3,
+      "title": "ARTEX AI agents probe 51 US government bodies and defence suppliers, posing as an Air Force colonel",
+      "actor": "Several ARTEX operators, including a Russian-speaking actor (found by SOCRadar)",
+      "summary": "Exposed attacker servers show ARTEX AI agents testing leaked passwords against .gov and .mil mail, creating rogue admin accounts, and self-registering on a Defense Department platform under fake identities. Organisations should block the agents' scanner names, remove leaked accounts, require MFA everywhere and review new sign-ups and admin accounts.",
+      "source": "https://socradar.io/research/artex-agents-us-government-networks/",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": [
+          "artex-shodan-skill/1.0",
+          "artex-fofa-skill/1.0"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "level": 2,
+      "title": "Hijacked pyxcp package and dozens of GitHub projects hand out a malware loader",
+      "actor": "Unknown (UCX loader campaign, found by Socket)",
+      "summary": "Attackers took over the maintainer account of the Python package pyxcp (versions 0.31.1 and 0.31.2) and dozens of GitHub projects, including fake cheats and cracked software, to spread a malware loader. Avoid cheats and cracks from GitHub. Developers who installed those pyxcp versions on Linux should treat the machine as compromised and change their secrets.",
+      "source": "https://socket.dev/blog/pyxcp-compromise",
+      "iocs": {
+        "ips": [],
+        "domains": [
+          "dl.deployreport.io",
+          "sfqt6.com"
+        ],
         "userAgents": []
       }
     },
@@ -925,26 +1009,6 @@
     },
     {
       "iocs": {
-        "ips": [
-          "62.60.226.113"
-        ],
-        "domains": [
-          "api.failproxy.space",
-          "api.nailproxy.space",
-          "shaftgaft.click",
-          "spellmarketplace.club"
-        ],
-        "userAgents": []
-      },
-      "date": "2026-12-15",
-      "level": 3,
-      "title": "MIOU: over 1,300 fake crypto tools and AI add-ons on GitHub steal passwords and coins",
-      "actor": "MIOU operators (OpenSourceMalware)",
-      "summary": "Fake crypto tools and AI assistant add-ons (MCP servers) on GitHub infect Windows computers, steal saved passwords and swap copied wallet addresses for the thief's. Install only from the official maker. If you ran one, move crypto to a new wallet from a clean device, change passwords and reinstall Windows.",
-      "source": "https://opensourcemalware.com/blog/miou-malware-fake-tools"
-    },
-    {
-      "iocs": {
         "ips": [],
         "domains": [],
         "userAgents": []
@@ -957,118 +1021,26 @@
       "source": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
     },
     {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
       "date": "2026-12-15",
-      "level": 3,
-      "title": "VMware vCenter login bypass exploited by AI-assisted attacker; CISA orders patching",
-      "actor": "Unattributed AI-assisted actor (Hive Pro; CVE-2026-123903)",
-      "summary": "Attackers can take administrator control of vCenter, which runs company virtual servers, without a password. An AI-assisted intruder used the flaw at an organisation in Japan to steal sign-in signing keys. Install the fixed version, keep vCenter off the internet, and look for an unknown administrator called \"svcmon\".",
-      "source": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html"
-    },
-    {
-      "iocs": {
-        "ips": [
-          "64.44.205.186",
-          "217.217.97.179",
-          "108.181.48.111"
-        ],
-        "domains": [
-          "panel.daruonmarket.com",
-          "panel.effulgentgoods.shop",
-          "panel.iouuhkcc.com"
-        ],
-        "userAgents": []
-      },
-      "date": "2026-12-15",
-      "level": 3,
-      "title": "ARTEX AI attack platform hidden behind an online shop to steal gift cards and AI accounts",
-      "actor": "Unnamed, likely Chinese-speaking and financially motivated ARTEX operator (Norforge)",
-      "summary": "Researchers found an ARTEX attack system disguised as a web shop. It hunts for websites with leaked keys or payment flaws to steal gift cards, game codes and paid AI access. Shops and AI services should check payment confirmations on the server, replace exposed API keys, and set spending limits.",
-      "source": "https://gbhackers.com/ai-attack-platform"
-    },
-    {
+      "level": 2,
+      "title": "Fake gift card balance checkers and holiday rewards impersonating Apple, Walmart, PayPal and eBay steal card PINs",
+      "actor": "Holiday fraud network (476 hostnames, tracked by Forescout Vedere Labs)",
+      "summary": "Fake \"check your gift card balance\" and holiday reward sites posing as Apple, Walmart, PayPal, eBay, Netflix, Argos and Primark steal gift card numbers, PINs and logins, or ask for crypto \"fees\". Check balances only on the retailer's own site or the number on the card, and never pay a fee to claim a reward.",
+      "source": "https://www.forescout.com/blog/behind-the-holiday-lure-tracking-digital-fraud-infrastructure/",
       "iocs": {
         "ips": [],
         "domains": [
-          "chavejverificacao.com"
+          "flickrated.com",
+          "trkio.org",
+          "trksy.org",
+          "linkthem.net",
+          "giftclick.org",
+          "contextio.one",
+          "check-mygiftbalance.com",
+          "check-cardview.com"
         ],
         "userAgents": []
-      },
-      "date": "2026-12-15",
-      "level": 3,
-      "title": "19 fake Firefox \"diagnostic\" add-ons steal Banco do Brasil business banking logins",
-      "actor": "Unattributed banking-fraud operation (Socket)",
-      "summary": "Firefox add-ons posing as bank support tools steal passwords, login cookies and one-time codes from Banco do Brasil business customers; newer versions also capture data from other sites. Remove any bank \"diagnostic\" add-on, change passwords from a clean device and call your bank. Never install add-ons a caller or message suggests.",
-      "source": "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [
-          "abra-cadabra.cfd",
-          "abra-cadabra.sbs"
-        ],
-        "userAgents": []
-      },
-      "date": "2026-12-14",
-      "level": 3,
-      "title": "AI Hulud hides password stealer in projects opened by AI coding assistants",
-      "actor": "Unattributed supply-chain campaign (AIR Security)",
-      "summary": "Attackers planted settings files in over 400 code projects. Opening one with an AI coding tool such as Claude Code, Gemini CLI or Cursor can silently run a password stealer. Check projects for unexpected .claude, .gemini or .github/setup.js files. If infected, replace all passwords and keys from a clean device.",
-      "source": "https://gbhackers.com/ai-coding-tools-hijacked/"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": [
-          "nemesiis-cve-2026-142748-poc"
-        ]
-      },
-      "date": "2026-12-14",
-      "level": 3,
-      "title": "ARTEX attacker backdoored 81 US government servers in 13 hours through NemesIIS",
-      "actor": "Chinese-speaking actor using ARTEX or a fork (Infrawatch)",
-      "summary": "An attacker using the ARTEX AI framework planted hidden backdoors on 81 US federal, state and local government servers through the NemesIIS Windows web-server flaw. Other groups now use the same flaw to deploy ransomware. Server owners should patch, then search for backdoors and replace ASP.NET machine keys: patching alone does not remove intruders.",
-      "source": "https://infrawatch.com/blog/artex-us-government-servers-nemesiis"
-    },
-    {
-      "iocs": {
-        "ips": [
-          "159.198.75.197",
-          "203.161.62.196",
-          "199.192.16.96",
-          "209.74.64.63",
-          "203.161.52.116",
-          "203.161.44.206",
-          "104.207.65.209"
-        ],
-        "domains": [
-          "deck-luck.com",
-          "manlivep.org",
-          "yjmssdxcsi.jacobsncompany.com",
-          "gqitipysyn.xavofflence.com",
-          "pvfzfufzek.plandekl.pl",
-          "thdferjgfq.zimageeditor.com",
-          "uvqyzxjggd.prestigewaterestate.com",
-          "shelngroup.com",
-          "fenimoraxu.com",
-          "samoaworshipcentre.shop",
-          "knjigovodstvo-actormm.com",
-          "kvmfindr.xyz"
-        ],
-        "userAgents": []
-      },
-      "date": "2026-12-14",
-      "level": 3,
-      "title": "Hostile Harbor phishing kit takes over Microsoft 365 accounts in seconds, even with MFA",
-      "actor": "Hostile Harbor kit operators (Huntress; likely RedLogin variant)",
-      "summary": "Fake Microsoft 365 sign-in pages capture your password and code, then add the attacker's own authenticator within seconds, so resetting the password is not enough. 265 organisations were hit. If affected, sign out all sessions, delete unknown authenticators (often \"NO_DEVICE\") and inbox rules, then reset the password. Passkeys block this attack.",
-      "source": "https://www.huntress.com/blog/hostile-harbor-phishing-kit"
+      }
     },
     {
       "iocs": {
