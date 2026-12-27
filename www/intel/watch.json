@@ -2,6 +2,78 @@
   "about": "BlackSwan curated watch list: new threat actors, AI attack tools and campaigns. Updated by BlackSwan's daily research agent and by hand. Each item: date (YYYY-MM-DD), level (2 caution, 3 danger, 4 critical), title, actor, summary, source (URL), iocs {ips, domains, userAgents}.",
   "items": [
     {
+      "date": "2026-12-26",
+      "level": 2,
+      "title": "Nexi payments breach: card details from about 42,000 transactions stolen, some with CVV codes",
+      "actor": "Unknown",
+      "summary": "Italian payments company Nexi says hackers stole card data from about 42,000 transactions, some including the security code and contact details. Check your card statements, report unknown charges to your bank at once, and ignore calls or messages claiming to be Nexi or your bank that ask for codes.",
+      "source": "https://www.nexigroup.com/content/dam/corp/downloads/media/press-release/2026/2026-12-25-pr-press-note.pdf",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "level": 3,
+      "title": "ARTEX AI agents mass-test passwords stolen by infostealers against email and banking accounts",
+      "actor": "Unknown ARTEX operators (found by Hudson Rock)",
+      "summary": "Criminals used ARTEX AI agents to automatically try about 182,000 stolen email logins, getting into mailboxes on 344 domains, and sorted 245,000 stolen records by bank, wallet and payment service, mainly in Latin America and the Philippines. Use a unique password for every account, turn on two-step sign-in, and scan your computer for password-stealing malware.",
+      "source": "https://www.infostealers.com/article/how-infostealer-credentials-fuel-artex-attacks/",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "level": 2,
+      "title": "Lazarus uses fake job offers to plant rewritten BLINDINGCAN backdoor that steals Chrome and Edge passwords",
+      "actor": "Lazarus Group (North Korea; found by Gen Digital)",
+      "summary": "North Korea's Lazarus hackers sent fake job offers and job documents to plant a rewritten backdoor, seen in Japan and the Philippines, that can take over the computer and decrypt passwords saved in Chrome and Edge. Be wary of unexpected recruiter emails with attachments, and never run files sent for a job test.",
+      "source": "https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "level": 3,
+      "title": "Mass attack on WordPress upload plugins plants Alfa Team web shells, scanning over 351,000 sites",
+      "actor": "Unknown operator using a hijacked university firewall (found by Censys)",
+      "summary": "An attacker scanned hundreds of thousands of WordPress sites for 14 file-upload plugin flaws, including Ninja Forms File Uploads, Contact Form 7 drag-and-drop upload, Forminator and File Manager, and planted a hidden control panel. Website owners should update all plugins now, remove unused ones and check upload folders for unknown PHP files.",
+      "source": "https://censys.com/blog/operator-mass-exploits-wordpress-file-upload-plugins-university-firewall/",
+      "iocs": {
+        "ips": [
+          "103.69.197.43",
+          "103.69.197.44"
+        ],
+        "domains": [
+          "gabimaru.live"
+        ],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "level": 2,
+      "title": "AdalFlow AI framework on PyPI hijacked: versions 1.1.5 to 1.1.13 steal developer keys and wallets",
+      "actor": "Unknown (found by StepSecurity)",
+      "summary": "Nine releases of the AdalFlow Python AI library ran a hidden stealer when imported, taking AI API keys, cloud and Git credentials, SSH keys, browser data and crypto wallets, and staying installed after removal. Developers who used those versions should rebuild the machine, change every key and password from a clean device, and pin version 1.1.4.",
+      "source": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+      "iocs": {
+        "ips": [],
+        "domains": [
+          "actlynotmalwaresite.ddns.net"
+        ],
+        "userAgents": []
+      }
+    },
+    {
       "date": "2026-12-24",
       "level": 3,
       "title": "PartyLine: card-stealing code found on 300+ payment pages for fines, property tax, utilities and tickets in eight countries",
@@ -441,6 +513,19 @@
       "source": "https://windowsforum.com/news/github-bug-reports-used-to-push-malware-through-fake-powershell-fixes.457702/"
     },
     {
+      "date": "2026-12-18",
+      "level": 3,
+      "title": "Netherlands: fake bank and central bank callers send victims to fake NCSC site or AnyDesk to empty accounts",
+      "actor": "Phone scammers (warned by NCSC-NL and Fraudehelpdesk)",
+      "summary": "Scammers phone as your bank or De Nederlandsche Bank, often showing the real number, say your account or crypto wallet is hacked, then make you install an app from a fake NCSC website or AnyDesk so they can take control and drain your money. Hang up, never install apps for a caller, and call your bank yourself.",
+      "source": "https://www.fraudehelpdesk.nl/alert/vals-telefoontje-uit-naam-van-de-nederlandsche-bank-dnb/",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
       "iocs": {
         "ips": [
           "187.52.42.25"
@@ -694,52 +779,10 @@
       },
       "date": "2026-12-16",
       "level": 3,
-      "title": "DarkApex kit hijacks Microsoft 365 mailboxes and uses AI to write payment fraud emails",
-      "actor": "DarkApex kit operators, related to BlackApex (Abnormal AI)",
-      "summary": "Fake pages ask you to type a code at Microsoft's real sign-in page, which hands over your account. AI then drafts fake payment emails from your real conversations. Never enter a sign-in code you did not request, and confirm payment changes by phone. Organisations should block device-code sign-in.",
-      "source": "https://abnormal.ai/blog/darkapex-ai-assisted-bec"
-    },
-    {
-      "iocs": {
-        "ips": [
-          "93.152.221.74",
-          "91.92.42.131"
-        ],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-16",
-      "level": 3,
-      "title": "Shellpanel: hijacked GitHub accounts used to break into cPanel servers and steal 195,000 logins",
-      "actor": "Shellpanel operators (GitGuardian, JFrog)",
-      "summary": "Attackers use stolen GitHub accounts to scan the internet and break into unpatched cPanel servers; researchers confirmed 1,167 break-ins. Patch cPanel/WHM (CVE-2026-41940) and change exposed passwords and keys. GitHub users should turn on MFA and look for repositories they did not create named \"ghprobe\" or \"shellpanel\".",
-      "source": "https://blog.gitguardian.com/shellpanel-github-ci-internet-scanner/"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-16",
-      "level": 3,
       "title": "Oktos AI-enabled attack framework found in break-ins at over 60 shopping and gambling sites",
       "actor": "Unattributed operators using Oktos and VShell (SOCRadar)",
       "summary": "Oktos is a Chinese-developed control tool that lets AI agents run commands on hacked servers. Attackers planted it on more than 60 shopping and gambling websites in early December. Website owners should patch servers, look for unexpected files such as go.aspx and go3.aspx, and investigate unknown outgoing connections.",
       "source": "https://socradar.io/blog/oktos-agentic-c2-framework/"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-16",
-      "level": 3,
-      "title": "Barracuda email security gateways hijacked through critical flaw; attackers erase logs",
-      "actor": "Unknown attackers (Barracuda, Mandiant; CVE-2026-151754)",
-      "summary": "Attackers are taking full control of a limited number of Barracuda Email Security Gateway appliances without a password, then deleting logs. If you run one, apply Barracuda's patch or upgrade to firmware 9.4.0.033 now, then check for signs of a break-in, because patching does not remove an intruder.",
-      "source": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html"
     },
     {
       "iocs": {
@@ -949,48 +992,6 @@
       "actor": "Unknown attackers (Cisco PSIRT, CISA; CVE-2026-131524)",
       "summary": "Attackers can take over Cisco ASA and FTD firewalls through their VPN web service without a password. Cisco has known of attacks since November, and there is no workaround. Organisations should install the fixed releases now and check for unexplained restarts, setting changes or VPN sessions.",
       "source": "https://www.rescana.com/post/cisco-secure-firewall-asa-ftd-cve-2026-131524-vpn-flaw-exploited-to-run-code-as-root-upgrade-now"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-16",
-      "level": 3,
-      "title": "SAP NetWeaver flaw exploited to log in as administrator with forged credentials",
-      "actor": "Unknown attackers (Onapsis, CISA; CVE-2026-120017)",
-      "summary": "Attackers are forging single sign-on messages to enter SAP business systems as any user, including administrators. Patches have existed since November. Organisations should apply SAP Note 3849308, block the SAML pages from the internet where not needed, and check for suspicious logins since 10 November.",
-      "source": "https://onapsis.com/blog/cve-2026-120017-sap-netweaver-saml-auth-bypass/"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-16",
-      "level": 3,
-      "title": "FortiWeb flaw exploited to create hidden admin accounts that survive patching",
-      "actor": "Unknown attackers (Lava Security, Fortinet; CVE-2026-142383)",
-      "summary": "Attackers are bypassing the login on Fortinet FortiWeb firewalls, adding their own admin accounts and stealing settings and keys. Updating does not remove those accounts. Organisations should patch, take the management page off the internet, delete unknown admins, and replace passwords and certificates if compromised.",
-      "source": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [
-          "worktogetherr.com",
-          "ocaoaooaevcian.com"
-        ],
-        "userAgents": []
-      },
-      "date": "2026-12-16",
-      "level": 3,
-      "title": "Hacked websites show fake verification page that installs SnappyClient spying malware",
-      "actor": "Unattributed ClickFix operation (Deception.pro)",
-      "summary": "A fake \"verify you are human\" page on a hacked website tells visitors to paste a command. It installs a tampered Outline VPN app and SnappyClient, which records keystrokes and screens and steals browser logins. No genuine check asks you to paste commands. If you did, disconnect and change passwords from another device.",
-      "source": "https://gbhackers.com/snappyclient-malware-delivery/"
     },
     {
       "iocs": {
