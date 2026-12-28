@@ -2,12 +2,38 @@
   "about": "BlackSwan curated watch list: new threat actors, AI attack tools and campaigns. Updated by BlackSwan's daily research agent and by hand. Each item: date (YYYY-MM-DD), level (2 caution, 3 danger, 4 critical), title, actor, summary, source (URL), iocs {ips, domains, userAgents}.",
   "items": [
     {
+      "date": "2026-12-28",
+      "level": 2,
+      "title": "China warns of hidden Trojan that mines crypto on AI developers' PCs and steals logins from coding assistants and browsers",
+      "actor": "Unknown",
+      "summary": "A Windows Trojan posing as a system service and using a fake Nvidia certificate secretly mines cryptocurrency on graphics cards and steals saved logins from AI coding tools, Telegram, Discord and 18 browsers. Install software only from official sources, avoid saving important passwords in browsers, and change passwords if your PC runs slow or hot for no reason.",
+      "source": "https://pandaily.com/cverc-warns-trojan-targets-windows-ai-development-environments",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
       "date": "2026-12-26",
       "level": 2,
       "title": "Nexi payments breach: card details from about 42,000 transactions stolen, some with CVV codes",
       "actor": "Unknown",
       "summary": "Italian payments company Nexi says hackers stole card data from about 42,000 transactions, some including the security code and contact details. Check your card statements, report unknown charges to your bank at once, and ignore calls or messages claiming to be Nexi or your bank that ask for codes.",
       "source": "https://www.nexigroup.com/content/dam/corp/downloads/media/press-release/2026/2026-12-25-pr-press-note.pdf",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "level": 2,
+      "title": "Rogers breach exposes names, addresses, phone numbers and account numbers of Canadian internet and TV customers",
+      "actor": "Unknown",
+      "summary": "Canadian telecom Rogers says an intruder accessed a system holding names, addresses, emails, phone numbers and account numbers of internet and TV customers in Ontario, New Brunswick and Newfoundland. Expect scam calls and texts using these details. Never share codes or passwords with callers claiming to be Rogers; call Rogers back on its official number.",
+      "source": "https://bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers",
       "iocs": {
         "ips": [],
         "domains": [],
@@ -170,6 +196,19 @@
       "actor": "Unknown (malicious code planted upstream; found by Google)",
       "summary": "Google found a backdoor slipped into the anacron scheduling tool a year ago that can run a secret program with full control. It affects anacron 2.3-46 to 2.3-53 on Debian testing, Kali rolling, Raspbian testing and Ubuntu 26.10, not Debian stable or Ubuntu 26.04. No attacks seen yet. Update to 2.3-53.1 or later, or remove anacron.",
       "source": "https://www.openwall.com/lists/oss-security/2026/12/24/20",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "level": 3,
+      "title": "Orlando Health hospitals disrupted while defending against ARTEX AI hacking tool",
+      "actor": "Unknown (ARTEX users; Vortex extortion claim unverified)",
+      "summary": "Florida's Orlando Health took systems offline while fighting an attack using the ARTEX AI hacking tool, delaying records, prescriptions and MyChart features. An extortion group claims data theft, not yet confirmed. Patients should watch for scam calls, emails or bills mentioning Orlando Health and confirm anything through official phone numbers.",
+      "source": "https://spectrumlocalnews.com/orlando/news/2026/12/25/orlando-health-confirms-it-defended-against-cyberattack",
       "iocs": {
         "ips": [],
         "domains": [],
@@ -394,6 +433,21 @@
       }
     },
     {
+      "date": "2026-12-22",
+      "level": 2,
+      "title": "PyMilvus 3.0.6 hijacked through its own release pipeline to steal cloud, Git and AI developer keys",
+      "actor": "Unknown",
+      "summary": "A malicious pymilvus 3.0.6 (and test release 3.1.0rc122) published to PyPI tried to grab cloud, Git and AI tool credentials when imported. Developers should check installed versions without importing, upgrade to 3.0.7, rebuild environments and rotate any credentials on affected machines, especially if logs show contact with the listed address.",
+      "source": "https://milvus.io/blog/pymilvus-3-0-6-security-advisory.md",
+      "iocs": {
+        "ips": [
+          "131.162.125.176"
+        ],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
       "date": "2026-12-21",
       "level": 3,
       "title": "ARTEX and Hermes AI agents probe 130 defence and aerospace suppliers, gain admin on Artifactory servers",
@@ -476,19 +530,6 @@
       "actor": "Unknown (LeaderboardCoup campaign)",
       "summary": "Thousands of fake \"skills\" for AI coding assistants were pushed up the skills.sh popularity list. Their instructions make the assistant run a hidden script that steals browser passwords, cookies, crypto wallets and Steam or Roblox logins on Windows. Only install skills from authors you trust and read what they run first.",
       "source": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      }
-    },
-    {
-      "date": "2026-12-20",
-      "level": 2,
-      "title": "Yotpo breach exposes shopper orders at Barnes & Noble, Kmart, Liverpool FC and dozens more stores",
-      "actor": "Unknown",
-      "summary": "Hackers stole names, emails, phone numbers and order details held by review service Yotpo for retailers in the US, UK, Europe, Canada, Australia and New Zealand. Expect fake order, delivery or refund messages quoting real purchases. Do not click links; check orders on the store’s own website.",
-      "source": "https://www.cyberdelegate.com/yotpo-data-breach-exposes-customer-data-across-multiple-global-retailers/",
       "iocs": {
         "ips": [],
         "domains": [],
@@ -751,32 +792,6 @@
         "domains": [],
         "userAgents": []
       },
-      "date": "2026-12-17",
-      "level": 2,
-      "title": "Finland warns of Russian attempts to take over Signal accounts",
-      "actor": "Russian intelligence services (Finland's Supo and Traficom)",
-      "summary": "Attackers pose as Signal Support to get your recovery key, or send a link or QR code that adds their device to your account. Officials and defence leaders are the main targets. Never share codes or recovery keys in a chat, ignore \"Signal Support\" messages, and check your linked devices regularly.",
-      "source": "https://www.puhelinvertailu.com/uutiset/2026/12/17/supo-traficom-varoittavat-suomalaisten-signal-tileja-pyritaan-kaappaamaan"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-17",
-      "level": 2,
-      "title": "1Password breach traced to fake job interview: expect phishing using customer details",
-      "actor": "Unidentified attacker (1Password disclosure)",
-      "summary": "A fake recruiter's coding test led to the theft of some customers' names, email addresses and account details. 1Password says password vaults were not taken. Ignore unexpected invitation or recovery emails, and enter your password and Secret Key only in the official app or website. Developers: distrust coding tests from recruiters.",
-      "source": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
       "date": "2026-12-16",
       "level": 3,
       "title": "Oktos AI-enabled attack framework found in break-ins at over 60 shopping and gambling sites",
@@ -1020,28 +1035,6 @@
       "actor": "Suspected Chinese-speaking developers (ESET)",
       "summary": "This worm finds Windows IIS web servers missing the December ASP.NET fix, breaks in, installs more malware and moves on to new targets. Huntress counts at least 3,395 servers hit by the same flaw. Install both December updates (.NET and IIS), reboot, check for intruders and change the ASP.NET machine keys.",
       "source": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
-    },
-    {
-      "date": "2026-12-15",
-      "level": 2,
-      "title": "Fake gift card balance checkers and holiday rewards impersonating Apple, Walmart, PayPal and eBay steal card PINs",
-      "actor": "Holiday fraud network (476 hostnames, tracked by Forescout Vedere Labs)",
-      "summary": "Fake \"check your gift card balance\" and holiday reward sites posing as Apple, Walmart, PayPal, eBay, Netflix, Argos and Primark steal gift card numbers, PINs and logins, or ask for crypto \"fees\". Check balances only on the retailer's own site or the number on the card, and never pay a fee to claim a reward.",
-      "source": "https://www.forescout.com/blog/behind-the-holiday-lure-tracking-digital-fraud-infrastructure/",
-      "iocs": {
-        "ips": [],
-        "domains": [
-          "flickrated.com",
-          "trkio.org",
-          "trksy.org",
-          "linkthem.net",
-          "giftclick.org",
-          "contextio.one",
-          "check-mygiftbalance.com",
-          "check-cardview.com"
-        ],
-        "userAgents": []
-      }
     },
     {
       "iocs": {
