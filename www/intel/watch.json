@@ -2,12 +2,130 @@
   "about": "BlackSwan curated watch list: new threat actors, AI attack tools and campaigns. Updated by BlackSwan's daily research agent and by hand. Each item: date (YYYY-MM-DD), level (2 caution, 3 danger, 4 critical), title, actor, summary, source (URL), iocs {ips, domains, userAgents}.",
   "items": [
     {
+      "date": "2026-12-29",
+      "level": 3,
+      "title": "Halo2Shell: hackers exploit unpatched self-hosted HaloPSA servers to take admin control",
+      "actor": "Unknown attackers using a public exploit (confirmed by Halo; incident analysed by Huntress)",
+      "summary": "A public no-login exploit for self-hosted HaloPSA help-desk servers creates admin API keys, resets the admin password and runs commands on the Windows server. Upgrade to 2.250.115 or 2.264.9 now, then check for new API keys, changed passwords and unknown Windows accounts even if already patched.",
+      "source": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "iocs": {
+        "ips": [
+          "103.77.192.145",
+          "69.8.133.250",
+          "213.218.161.200",
+          "95.139.171.96"
+        ],
+        "domains": [],
+        "userAgents": [
+          "Halo2Shell"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": 3,
+      "title": "Citrix Endpoint Management cloud breached: customer device data, credentials and keys copied",
+      "actor": "Unknown (exploited Apache Axis flaw CVE-2026-90436)",
+      "summary": "An attacker broke into the Citrix Endpoint Management cloud service and copied customer data, including staff names, emails, phone numbers, device locations and stored credentials, tokens and certificates. Organisations using it should rotate all stored keys and passwords now. Staff should expect convincing phishing; XenMobile Server owners must install the latest hotfix.",
+      "source": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "level": 2,
+      "title": "Ansible Galaxy registry breached: uploaded code stole server secrets and targeted users' GitHub tokens",
+      "actor": "Unknown (found by Lava Security and StepSecurity)",
+      "summary": "Attackers abused a flaw in Ansible Galaxy, the public library of IT automation code, to steal its cloud secrets and query users' GitHub sign-in tokens. If you ever signed in to Galaxy with GitHub, revoke \"Ansible Galaxy\" in GitHub's authorised apps, rotate Galaxy tokens and check anything downloaded since 7 December.",
+      "source": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
       "date": "2026-12-28",
       "level": 2,
       "title": "China warns of hidden Trojan that mines crypto on AI developers' PCs and steals logins from coding assistants and browsers",
       "actor": "Unknown",
       "summary": "A Windows Trojan posing as a system service and using a fake Nvidia certificate secretly mines cryptocurrency on graphics cards and steals saved logins from AI coding tools, Telegram, Discord and 18 browsers. Install software only from official sources, avoid saving important passwords in browsers, and change passwords if your PC runs slow or hot for no reason.",
       "source": "https://pandaily.com/cverc-warns-trojan-targets-windows-ai-development-environments",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "level": 3,
+      "title": "mailcow mail servers: SOGo webmail flaw exploited to read every mailbox without logging in",
+      "actor": "Unknown attackers (warning by mailcow)",
+      "summary": "Attackers are exploiting a SOGo webmail flaw in mailcow mail servers that leaks a master password giving access to every mailbox on the server. Administrators should update to mailcow 2026-12b at once and change any manually set Dovecot master password, or switch off SOGo until updated.",
+      "source": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "level": 3,
+      "title": "EZTV torrent site hijacked: almost all TV episode downloads replaced with Windows malware",
+      "actor": "Unknown (found by FrenchBreaches and TorrentFreak)",
+      "summary": "Since 25 December, 498 of 500 tested EZTV TV-show downloads, including mirror sites, deliver a ZIP with a Windows program that downloads more malware; few antivirus tools catch it. Do not open these files. If you ran one, disconnect, reinstall Windows and change passwords from another device.",
+      "source": "https://frenchbreaches.com/en/blog/eztv-hack-torrent-tv-shows-windows-malware",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "level": 2,
+      "title": "Attackers break into LiteLLM AI gateways, steal master keys and AI provider credentials",
+      "actor": "Unknown, including the \"Mooncrack\" operator (Broadcom, Lupovis)",
+      "summary": "Attackers are hitting LiteLLM AI proxy servers through React2Shell and LiteLLM flaws, stealing master keys and AI provider API keys; one created a key with a $1 million spending budget. Organisations running LiteLLM should patch, keep it off the open internet and rotate master and provider keys.",
+      "source": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+      "iocs": {
+        "ips": [
+          "192.255.229.92",
+          "172.86.86.97",
+          "15.235.119.50",
+          "39.43.191.75"
+        ],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "level": 2,
+      "title": "CaravanCrawler: AI hacking agents scan all of Uzbekistan and break into 37 systems in 16 hours",
+      "actor": "CaravanCrawler (Group-IB name; used PentestCode AI agents)",
+      "summary": "One operator pointed an open-source AI hacking agent at every internet address in Uzbekistan, reaching government, bank, telecom and company systems, including Exchange mail servers, within 16 hours. Organisations should patch internet-facing systems quickly, hide admin pages behind a VPN, require MFA and remove passwords left in code.",
+      "source": "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/",
+      "iocs": {
+        "ips": [
+          "157.230.117.70"
+        ],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "level": 3,
+      "title": "Maybank Singapore web banking hit by cyberattack: 1,160 accounts affected, transfers stolen",
+      "actor": "Unknown",
+      "summary": "Maybank Singapore says attackers caused unauthorised activity in about 1,160 customer accounts, taking S$227,000 from 138 of them, and suspended web banking. Check your statements, report unknown transactions to Maybank at once, and ignore calls or messages claiming to be Maybank that ask for passwords or codes.",
+      "source": "https://mustsharenews.com/maybank-cyberattack/",
       "iocs": {
         "ips": [],
         "domains": [],
@@ -60,6 +178,19 @@
       "actor": "Lazarus Group (North Korea; found by Gen Digital)",
       "summary": "North Korea's Lazarus hackers sent fake job offers and job documents to plant a rewritten backdoor, seen in Japan and the Philippines, that can take over the computer and decrypt passwords saved in Chrome and Edge. Be wary of unexpected recruiter emails with attachments, and never run files sent for a job test.",
       "source": "https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "level": 2,
+      "title": "Japan: hack of Mynaportal-linked government systems may expose data of 300,000 people",
+      "actor": "Unknown",
+      "summary": "Japan's Digital Agency says attackers broke into two government application systems linked to Mynaportal, possibly exposing names, addresses, about 11,000 bank account numbers and 9,000 My Numbers. Expect fake emails, calls and texts posing as the agency; never share codes or bank details with them.",
+      "source": "https://thenextweb.com/news/japan-government-hack-mynaportal-300000-people",
       "iocs": {
         "ips": [],
         "domains": [],
@@ -322,39 +453,11 @@
     },
     {
       "date": "2026-12-22",
-      "level": 2,
-      "title": "MOTT.ADB botnet hijacks Android TV boxes and phones with open debug access in 83 countries",
-      "actor": "MOTT.ADB botnet operator (found by CloudSEK)",
-      "summary": "A botnet takes over Android TV boxes and phones that leave developer debugging (ADB) open to the internet, then uses them for attacks on websites. Over 2,700 devices are infected, mostly in the US, Japan and Germany. Turn off USB/wireless debugging, avoid cheap no-name TV boxes, and reset any box that behaves oddly.",
-      "source": "https://www.cloudsek.com/blog/mott-adb-botnet-android-devices-ddos-attacks",
-      "iocs": {
-        "ips": [
-          "136.0.57.36"
-        ],
-        "domains": [],
-        "userAgents": []
-      }
-    },
-    {
-      "date": "2026-12-22",
       "level": 3,
       "title": "Movable Type website software: critical flaws exploited to run code without logging in",
       "actor": "Unknown attackers (alert by IPA/JPCERT, Japan)",
       "summary": "Attacks are confirmed against Movable Type blogs and sites, mostly in Japan, letting outsiders run code or read data without a password. Site owners should update to Movable Type 9.3.3, 9.0.13 or 8.8.9 (Premium 9.3.3, 9.0.13 or 2.21) now and check for unknown accounts or files.",
       "source": "https://www.ipa.go.jp/security/security-alert/2026/20261222-jvn.html",
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      }
-    },
-    {
-      "date": "2026-12-22",
-      "level": 2,
-      "title": "Sony warns PlayStation users after accounts hijacked through account-recovery tricks",
-      "actor": "Unknown account-takeover scammers",
-      "summary": "Some PlayStation Network accounts were taken over, apparently by fooling account recovery, and used for unauthorised purchases. Switch to passkey sign-in, secure the email linked to your account, ignore 'free in-game currency' offers and QR codes, and check your store purchase history.",
-      "source": "https://gbhackers.com/sony-warns-playstation-users-ps5-account-hijacking-reports/",
       "iocs": {
         "ips": [],
         "domains": [],
@@ -422,19 +525,6 @@
     {
       "date": "2026-12-22",
       "level": 2,
-      "title": "Guitar Center: card details of 4.3 million online shoppers stolen; expect card fraud and scam messages",
-      "actor": "Unknown",
-      "summary": "Hackers stole card numbers, names, addresses, emails and phone numbers for online orders from 2015 to November 2026. Many cards have expired. Check card statements, report unknown charges and ignore calls or emails about \"refunds\" or \"fraud checks\" asking for card codes.",
-      "source": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach",
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      }
-    },
-    {
-      "date": "2026-12-22",
-      "level": 2,
       "title": "PyMilvus 3.0.6 hijacked through its own release pipeline to steal cloud, Git and AI developer keys",
       "actor": "Unknown",
       "summary": "A malicious pymilvus 3.0.6 (and test release 3.1.0rc122) published to PyPI tried to grab cloud, Git and AI tool credentials when imported. Developers should check installed versions without importing, upgrade to 3.0.7, rebuild environments and rotate any credentials on affected machines, especially if logs show contact with the listed address.",
@@ -444,6 +534,55 @@
           "131.162.125.176"
         ],
         "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-22",
+      "level": 3,
+      "title": "Cloverworm (North Korea) uses fake Zoom and Teams invites to steal crypto from 1,900+ victims",
+      "actor": "Cloverworm / BlueNoroff / Sapphire Sleet (North Korea; Symantec)",
+      "summary": "North Korean hackers posing as recruiters or investors send fake Zoom, Teams or Calendly meeting links that ask you to paste a command or install an \"update\", then steal crypto wallets, passwords and IDs. Join meetings only through the official app, and never run commands or updates a meeting page asks for.",
+      "source": "https://www.security.com/threat-intelligence/cloverworm-crypto-north-korea-ai",
+      "iocs": {
+        "ips": [
+          "104.145.210.107",
+          "83.136.209.22",
+          "163.5.254.207",
+          "175.45.177.251",
+          "188.227.197.136",
+          "83.136.210.229"
+        ],
+        "domains": [
+          "ui01webzoom.us",
+          "ux01webzoom.us",
+          "ut03webzoom.us",
+          "uq02webzoom.us",
+          "usa03webzoom.us",
+          "uu03webzoom.us",
+          "zoom.us10web.us",
+          "zoom.uc01web.us",
+          "web01zoom.com",
+          "teennslieves.com",
+          "teamslive.co",
+          "taennslieve.com",
+          "tearnsliues.com",
+          "tezmslives.com",
+          "teams.us02live.com",
+          "teams.microsinfos.com",
+          "teemsliivc.com",
+          "termslivz.com",
+          "teamslivex.com",
+          "teamslivc.com",
+          "termsliva.com",
+          "teemslive.com",
+          "teamsliva.com",
+          "teams.microschats.com",
+          "teanslive.com",
+          "thriddata.com",
+          "kopiaiagent.com",
+          "yi.amt.land"
+        ],
         "userAgents": []
       }
     },
@@ -478,35 +617,6 @@
       "iocs": {
         "ips": [],
         "domains": [],
-        "userAgents": []
-      }
-    },
-    {
-      "date": "2026-12-21",
-      "level": 2,
-      "title": "Fake \"Muse\" AI apps on the App Store hijacked Facebook and ad accounts even with 2FA on",
-      "actor": "Unknown operators of fake Meta Muse AI apps",
-      "summary": "Five iPhone apps posing as Meta's Muse AI assistant later showed a \"Log in with Facebook\" button and stole the signed-in session, giving access to Facebook pages and ad accounts. Delete such apps, sign out of all Facebook sessions in Accounts Center and check ad spending.",
-      "source": "https://cybersecuritynews.com/fake-muse-apps/",
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      }
-    },
-    {
-      "date": "2026-12-21",
-      "level": 2,
-      "title": "CryRaster: fake npm image packages hide a Windows remote-control trojan inside an SVG file",
-      "actor": "CryBound malware-as-a-service (npm user lofy0001)",
-      "summary": "The npm packages raster-svg, raster-decode and raster-run unpack a hidden installer from an image file and install a remote-access trojan that steals passwords and crypto wallets. Developers who installed them should remove them, rebuild the machine and change saved passwords and keys.",
-      "source": "https://gbhackers.com/malicious-npm-svg-image/",
-      "iocs": {
-        "ips": [],
-        "domains": [
-          "breakingxz.lat",
-          "artxz.lat"
-        ],
         "userAgents": []
       }
     },
@@ -790,198 +900,6 @@
       "iocs": {
         "ips": [],
         "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-16",
-      "level": 3,
-      "title": "Oktos AI-enabled attack framework found in break-ins at over 60 shopping and gambling sites",
-      "actor": "Unattributed operators using Oktos and VShell (SOCRadar)",
-      "summary": "Oktos is a Chinese-developed control tool that lets AI agents run commands on hacked servers. Attackers planted it on more than 60 shopping and gambling websites in early December. Website owners should patch servers, look for unexpected files such as go.aspx and go3.aspx, and investigate unknown outgoing connections.",
-      "source": "https://socradar.io/blog/oktos-agentic-c2-framework/"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [
-          "hosteworld-secureds.com",
-          "hostlworld-guestdetails.com",
-          "updates-hostelwords.com",
-          "hostelsworksecured.com",
-          "hostelsword-secured.com",
-          "renet-hostersworld.com",
-          "hostelworlds-staysinfo.com",
-          "secureds-hostelsword.com",
-          "hostelword-websites.com",
-          "hostewords-openbooked.com",
-          "hostelworld-sitesguest.com",
-          "hostelworld-pagesd.com",
-          "hostelworlds-info.com",
-          "hostelworld-webdetails.com",
-          "hostelsword-infos.com",
-          "hostelwords-detailsguest.com",
-          "hostelword-guestaprus.com",
-          "hostelword-confirms.com",
-          "hostelwords-updatsinfo.com",
-          "hostelworld-infopage.com",
-          "hosteldworldprotectos.com",
-          "hosteldworld-infoguest.com",
-          "hosteldworlds-protects.com",
-          "hostelsworld-preguest.com",
-          "secreds-hostelsworld.com",
-          "hostelworlds-reservations.com",
-          "hostelworldl-confirms.com",
-          "hostelsworld-reservs.com",
-          "hostelsworlds-preconfirms.com",
-          "guest-hostelworld.com",
-          "hostelsworld-protect.com",
-          "hostelsworld-siteid.com",
-          "prechekin-hostelworlds.com",
-          "hostelswolrds-reservsd.com",
-          "info-hostelsworld.com",
-          "secureds-hosteworlds.com",
-          "hostelworlds-confirmsrs.com",
-          "hostelworlds-states.com",
-          "updates-hostelworlde.com",
-          "hostelsworlds-webstate.com",
-          "hostelsworlds-profilsinfos.com",
-          "hostelsworlds-paymetsn.com",
-          "hostelworld-preapruvs.com",
-          "hostelworld-protectos.com",
-          "hostelworlds-guestr.com",
-          "updats-hostelworlds.com",
-          "hostelworld-informations.com",
-          "verifus-hostelsworlsd.com",
-          "upgrads-hostelsworld.com",
-          "guest-home-tw.com",
-          "upinfo-guest-arrival.com",
-          "infosec-arrival-stay.com",
-          "guest-dash.com",
-          "prearrival-guest-app.com",
-          "guest-arrival-access.com",
-          "verifusrooms.com",
-          "info-apruvsconirm.com",
-          "confirmspaysoners.com",
-          "updguest-visions.com",
-          "preconfirm-stays.com",
-          "rooms-confirmsid.com",
-          "repayusconfrimars.com",
-          "staysguestapruvs.com",
-          "portal-guest-arrival.com",
-          "sites-updatesguest.com",
-          "finalcheksin.com",
-          "stays-preconfirms.com",
-          "guestwestays.com",
-          "web-guestapruvs.com",
-          "securedsguest.com",
-          "verify-guestsdetails.com",
-          "guest-infostart.com",
-          "verifys-paysd.com",
-          "webstaysapruv.com",
-          "travelexplore-tw.com"
-        ],
-        "userAgents": []
-      },
-      "date": "2026-12-16",
-      "level": 3,
-      "title": "Hostelworld breach: WhatsApp scammers use real booking details to steal cards",
-      "actor": "Unidentified attackers (Hostelworld disclosure)",
-      "summary": "Hackers reached Hostelworld guest names, contact details and bookings. Guests are getting WhatsApp messages quoting their real stay and asking them to \"confirm\" it on a fake card page. Do not use the link. Check bookings only in the official app or site. If you entered a card, call your bank now.",
-      "source": "https://joshua.hu/hostelworld-data-breach-hacked-whatsapp-scam"
-    },
-    {
-      "iocs": {
-        "ips": [
-          "147.93.191.75",
-          "154.53.50.197",
-          "158.94.210.26",
-          "161.97.166.38",
-          "164.68.120.30",
-          "178.16.55.239",
-          "185.196.10.48",
-          "185.208.159.71",
-          "198.23.185.114",
-          "198.23.185.136",
-          "198.23.185.231",
-          "198.23.185.95",
-          "203.98.68.17",
-          "207.180.250.181",
-          "209.126.10.41",
-          "209.99.185.96",
-          "209.99.187.162",
-          "45.83.31.230",
-          "45.88.186.115",
-          "45.88.186.47",
-          "76.74.220.132",
-          "86.106.143.132",
-          "86.106.143.249",
-          "86.48.1.191",
-          "95.217.48.213",
-          "217.216.54.78",
-          "80.190.77.86",
-          "79.110.49.148",
-          "144.91.98.162",
-          "144.126.149.104",
-          "86.48.16.94",
-          "198.23.185.222",
-          "185.196.8.76"
-        ],
-        "domains": [
-          "info-sospolice-pdf.com",
-          "invoicpolice.com",
-          "sumsinvois.com",
-          "invos-sc.com",
-          "ispolic.com",
-          "policeisrael.info",
-          "simpelpdf.com",
-          "ed.ophyhs.net",
-          "info4pdf.com",
-          "infososo.com",
-          "invoice4u-pdf.com",
-          "pdf-sos.com",
-          "invos-pdf.com",
-          "rovider.net",
-          "social-vpdf.com",
-          "supportsimpel.com",
-          "soka-nline.com",
-          "soka-turkya.com",
-          "thebangbros.com",
-          "usapdfa.com",
-          "woerkpdf.com",
-          "sosossaos.com",
-          "supoort-pdf.com",
-          "relay.storonger.com",
-          "suport-sosim.com",
-          "pdf-supoort.com",
-          "infosuport.com",
-          "ddncsoso.com",
-          "micronmeet.com"
-        ],
-        "userAgents": []
-      },
-      "date": "2026-12-16",
-      "level": 3,
-      "title": "Operation Fake Badge: fake police notices install remote-control software",
-      "actor": "Unattributed remote-access phishing operation (Group-IB)",
-      "summary": "Fake Israel Police, invoice and Social Security pages offer a \"PDF\" that is really SimpleHelp remote-access software, giving criminals control of your computer. Seen in 11 countries, mainly Israel. Police do not send programs to open. If you ran one, disconnect from the internet and get help.",
-      "source": "https://www.group-ib.com/blog/operation-fake-badge/"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      },
-      "date": "2026-12-16",
-      "level": 3,
-      "title": "Germany warns owners of cheap Android tablets infected with Keenadu malware",
-      "actor": "Keenadu operators (German BSI, Kaspersky)",
-      "summary": "Keenadu is a backdoor hidden in the firmware of some low-cost Android tablets. It can steal data and secretly use the camera and microphone. German authorities are showing warnings on infected devices. If affected, go offline, enter no passwords, change them from another device, and install clean firmware or replace the tablet.",
-      "source": "https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [],
         "userAgents": [
           "Mozilla/5.0 (spa-api-recon)",
           "Mozilla/5.0 (spa-api-recon spider)",
@@ -1007,21 +925,6 @@
       "actor": "Unknown attackers (Cisco PSIRT, CISA; CVE-2026-131524)",
       "summary": "Attackers can take over Cisco ASA and FTD firewalls through their VPN web service without a password. Cisco has known of attacks since November, and there is no workaround. Organisations should install the fixed releases now and check for unexplained restarts, setting changes or VPN sessions.",
       "source": "https://www.rescana.com/post/cisco-secure-firewall-asa-ftd-cve-2026-131524-vpn-flaw-exploited-to-run-code-as-root-upgrade-now"
-    },
-    {
-      "iocs": {
-        "ips": [],
-        "domains": [
-          "dinnerivparty.brainworks.digital"
-        ],
-        "userAgents": []
-      },
-      "date": "2026-12-16",
-      "level": 3,
-      "title": "Fake Christmas invitations and greeting cards steal Microsoft logins and install remote access",
-      "actor": "Multiple phishing crews, some linked to FlowerStorm and CodeStorm (ANY.RUN)",
-      "summary": "Emails posing as company Christmas dinner invitations carry a QR code leading to a fake Microsoft login page. Fake greeting cards install the ScreenConnect remote-access tool. Do not scan QR codes or open files from unexpected invitations; confirm with your employer first, and report any remote-access tool you did not request.",
-      "source": "https://gbhackers.com/christmas-themed-cyberattacks"
     },
     {
       "iocs": {
