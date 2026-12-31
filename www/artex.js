@@ -25,9 +25,16 @@
 // from the wrong folder, checkout card skimmers (card fields + WebRTC or decoded code sending data out, CSP reports from checkout
 // pages; Sansec on RenCommerce and QuickFetch, Lowe's / UserWay, 17–23 Dec 2026) and Microsoft 365 tenant takeover through partner
 // admin access (Temporary Access Passes, new zz / zed / gdapops accounts, top admin roles, bulk password resets; Dicker Data, 22 Dec 2026).
+//
+// 1.4.9 adds: Mac fake-update stealers (a pasted Terminal command that downloads a program to /tmp and runs it, keychain dumps, the
+// RPG Stealer's Chrome.Updater / com.apple.systemservices.launcher traces; Jamf Threat Labs, 29 Dec 2026), Halo2Shell attacks on
+// self-hosted HaloPSA (the POST /api/Tickets exploit sequence, HALOPSA-OP-* API keys, wkhtmltoimage starting shells, --reverse shells;
+// Huntress, 28–29 Dec 2026), mailcow / SOGo file reads (backslash requests to /WebServerResources/ or /y/, CVE-2026-160795) and one
+// address opening many mailboxes, and exposed AI-agent servers (UI-TARS MCP servers listening on the network, CVE-2026-81735; LiteLLM
+// management calls from the internet and virtual keys with huge budgets; The Hacker News, 28–29 Dec 2026).
 
 export const ARTEX_IOCS = {
-  updated: '2026-12-24',
+  updated: '2026-12-31',
   userAgents: [/artex-enrich\/\d/i, /\bnorma\/0\.\d/i, /compatible;\s*artex\/\d/i, /compatible;\s*infra-hunt\/\d/i, /verify-911-probe\/\d/i, /artex-pentest\/\d/i, /\bartex\b/i],
   ips: {
     '91.92.240.238': 'ARTEX server (Storm-3358)', '85.11.168.45': 'ARTEX server (Storm-3358)', '178.16.54.129': 'ARTEX server (Storm-3358)', '31.77.229.35': 'ARTEX server (Storm-3358)',
@@ -60,7 +67,10 @@ export const ARTEX_IOCS = {
     'libgyjka.top': 'Lowe’s / UserWay card skimmer (Dec 2026)', 'hgnklghtu.top': 'Lowe’s / UserWay card skimmer (Dec 2026)' },
   // Other attack servers (not ARTEX): matched like ARTEX addresses but reported as "known malicious server".
   attackIps: { '132.243.175.158': 'NemesIIS payload server (Sophos, Dec 2026)', '45.39.198.18': 'NemesIIS follow-on malware (Huntress, Dec 2026)', '129.226.91.205': 'Reverse shell after NemesIIS break-in (Huntress, Dec 2026)', '38.102.85.181': 'Remote shell host after NemesIIS break-ins (Huntress, Dec 2026)',
-    '187.52.42.25': 'RenCommerce WebRTC card skimmer relay (Sansec, Dec 2026)' },
+    '187.52.42.25': 'RenCommerce WebRTC card skimmer relay (Sansec, Dec 2026)',
+    '196.251.107.17': 'RPG Stealer Mac malware control server (Jamf, Dec 2026)',
+    '103.77.192.145': 'Halo2Shell attacks on HaloPSA (Huntress, Dec 2026)', '69.8.133.250': 'Halo2Shell attacks on HaloPSA (Huntress, Dec 2026)', '213.218.161.200': 'Halo2Shell attacks on HaloPSA (Huntress, Dec 2026)', '95.139.171.96': 'Halo2Shell attacks on HaloPSA (Dec 2026)',
+    '192.255.229.92': 'LiteLLM AI gateway attacks (Dec 2026)', '172.86.86.97': 'LiteLLM AI gateway attacks (Dec 2026)', '15.235.119.50': 'LiteLLM AI gateway attacks (Dec 2026)', '39.43.191.75': 'LiteLLM AI gateway attacks (Dec 2026)' },
   entraErrors: { AADSTS7000215: 'wrong client secret', AADSTS7000222: 'expired client secret' },
 };
 
@@ -366,6 +376,58 @@ const PW_RESET = /\bReset (?:user )?password\b|\bReset password \(by admin\)/i;
 const ODD_ACCOUNT = /\bAdd (?:user|application|service principal|guest)\b[\s\S]*?["'\s=:>](?:zz|zed|gdapops)[\w.-]*(?:@|["'\s,])/i;
 const SERVICE_PROVIDER = /"crossTenantAccessType"\s*:\s*"serviceProvider"|\bService provider\b/i;
 
+// ---------- 1.4.9: Mac fake-update stealers (RPG Stealer) ----------
+// Jamf Threat Labs (29 Dec 2026): a "fix" page has the victim paste `curl -fsSk -o /tmp/chrome …; chmod +x /tmp/chrome; … & disown`. Files
+// fetched by curl carry no quarantine flag, so Gatekeeper never checks them. The signed "Chrome.Updater" app then asks for the password,
+// runs `security dump-keychain -d`, persists as the LaunchAgent com.apple.systemservices.launcher and polls itself with --fda-probe.
+const MAC_DL = /\b(?:curl|wget)\b[^\n|;&]*?\s(?:-[a-zA-Z]*[oO]|--output(?:-document)?)\s*=?\s*["']?((?:\/private)?\/tmp\/[\w.\/-]+|\$\{?TMPDIR\}?\/?[\w.\/-]*|\/Users\/Shared\/[\w.\/-]+)/;
+const KEYCHAIN_DUMP = /\bsecurity\s+dump-keychain\b|\bsecurity\s+find-generic-password\b[^\n]*Chrome Safe Storage|\b(?:cp|ditto|zip|tar|cat|scp)\b[^\n]*\blogin\.keychain(?:-db)?\b/i;
+const RPG_MARK = /(?<!google\.)\bChrome\.Updater(?:\.noteshelper|\.watch|\.app|\.plist|\.log)?(?![\w-])|\bcom\.apple\.systemservices\.launcher\b|\bHFB2HC2T4J\b|\bDRASA STUDIO\b|\s--fda-probe\b|\s--notes-worker\b|\bX-Bot-Id\b[^\n]*\bX-Signature\b/i;
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** A pasted command that downloads a program into a temp or shared folder and then makes it executable or runs it → that path, else null. */
+export function macFetchRun(line) {
+  const l = String(line || ''); const m = l.match(MAC_DL); if (!m) return null;
+  const p = m[1].replace(/\/$/, ''); const rest = l.slice(m.index + m[0].length); const e = escRe(p);
+  return new RegExp(`\\bchmod\\s+(?:[ugoa]*\\+x|[0-7]*[1357][0-7]{0,2})\\s+["']?${e}(?![\\w.-])|(?:&&|;|\\|\\||\\bnohup|\\bopen|\\bexec)\\s*["']?${e}(?![\\w.-])`).test(rest) ? p : null;
+}
+
+// ---------- 1.4.9: Halo2Shell (self-hosted HaloPSA) ----------
+// Huntress (28–29 Dec 2026): anonymous POST /api/Tickets, then POST /api/Tickets?includeallwarnings=true (201) seconds later from the same
+// address, then POST /api/EmailTemplate/preview; an API app "HALOPSA-OP-*" ("HALOPSA operator temporary API key"), admin password changes,
+// and w3wp.exe → wkhtmltoimage.exe → cmd.exe → powershell.exe → h-*.exe --reverse <host> <port>. User agents Halo2Shell/1.0, (halo-fp).
+const HALO_MARK = /\bHalo2Shell(?:-probe)?\/\d|\(halo-fp\)|\bHALOPSA-OP-[\w-]+|HALOPSA operator temporary API key/i;
+const WKHTML_SHELL = /\bwkhtmlto(?:image|pdf)(?:\.exe)?\b[\s\S]*?\b(?:cmd|powershell|pwsh)\.exe\b|\b(?:cmd|powershell|pwsh)\.exe\b[\s\S]*?\bParent\w*\s*[=:]\s*["']?\S*wkhtmlto(?:image|pdf)/i;
+const REVERSE_SHELL = /\s--reverse\s+["']?(?:\d{1,3}(?:\.\d{1,3}){3}|[\w-]+(?:\.[\w-]+)+)["']?\s+\d{2,5}\b/i;
+/** HaloPSA exploit step for one web request → 'ticket' | 'warn' | 'preview' | null. */
+export function haloStep(method, path, status) {
+  if (!/^POST$/i.test(method || '') || !path) return null;
+  if (/^\/api\/tickets\?(?:[^#]*&)?includeallwarnings=true\b/i.test(path)) return status === 201 ? 'warn' : null;
+  if (/^\/api\/tickets\/?$/i.test(path)) return 'ticket';
+  return /^\/api\/emailtemplate\/preview\b/i.test(path) ? 'preview' : null;
+}
+
+// ---------- 1.4.9: mailcow / SOGo (CVE-2026-160795) and mailbox fan-in ----------
+// mailcow (27–28 Dec 2026, via cloudnews.tech / The Hacker News): unauthenticated file reads through requests to /y/ or /WebServerResources/
+// containing a backslash, plain or encoded (200 = a file was probably read); the stolen Dovecot master login opens any mailbox.
+/** SOGo file-read attempt in a request path → true. */
+export function sogoRead(path) { return !!path && /\/(?:WebServerResources|y)\//i.test(path) && /\\|%5c|%255c/i.test(path); }
+const MAIL_LOGIN = /\b(?:imap|pop3|submission|managesieve|lmtp)-login:\s+Login:\s+user=<([^>]+)>[^\n]*?\brip=([0-9a-f.:]+)/i;
+
+// ---------- 1.4.9: exposed AI-agent servers (UI-TARS MCP, LiteLLM) ----------
+// The Hacker News (29 Dec 2026): mcp-http-server, @agent-infra/mcp-server-commands and -filesystem from the archived UI-TARS project listen on
+// every interface in HTTP mode with no password (CVE-2026-81735, exploited); fix: --host 127.0.0.1. LiteLLM (28 Dec 2026): stolen master
+// keys used to mint a virtual key with a $1 million budget; Mooncrack probed management endpoints.
+const MCP_PKG = /@agent-infra\/mcp-server-(?:commands|filesystem|browser)\b|\bmcp-http-server\b/i;
+/** Command line of an MCP server from the UI-TARS project → 'exposed' (HTTP on all interfaces), 'local' (stdio or loopback only), or null. */
+export function mcpExposure(cmd) {
+  const c = String(cmd || ''); if (!MCP_PKG.test(c)) return null;
+  const http = /\bmcp-http-server\b/i.test(c) || /(?:^|\s)--(?:port|transport|sse|http)\b|\b(?:streamable-?http|sse)\b/i.test(c);
+  const loop = /--host(?:=|\s+)["']?(?:127\.0\.0\.1|localhost|::1|\[::1\])\b/i.test(c);
+  return http && !loop ? 'exposed' : 'local';
+}
+const LITELLM_ADMIN = /^\/(?:key\/(?:generate|update|regenerate)|user\/new|team\/new|config\/update|credentials|model\/new)\b/i;
+const BIG_BUDGET = /"max_budget"\s*:\s*"?(\d+(?:\.\d+)?)/i;
+
 /** Analyse pasted or uploaded logs. Returns { findings: [{lv,title,text}], stats }. */
 export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs = [] } = {}) {
   const badIps = { ...extraIps, ...ARTEX_IOCS.attackIps, ...ARTEX_IOCS.ips }; const uaList = [...ARTEX_IOCS.userAgents, ...extraUAs.filter(Boolean).map((u) => new RegExp(u.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'))];
@@ -384,6 +446,8 @@ export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs =
   let hunt = 0; const loaders = new Set(); const webOut = new Map(); let huludRuns = 0; let huludMarks = 0;
   let noDevice = 0; let dotRules = 0; const okSignins = new Map(); const mfaAdds = [];
   let skillMarks = 0; const disguised = new Set(); const csp = new Map(); const tenant = { taps: 0, roles: new Set(), resets: 0, odd: 0, sp: 0 };
+  const mac = { fetchRun: new Set(), keychain: 0, rpg: 0 }; const halo = { marks: 0, seq: new Map(), wk: 0, rev: new Set() }; const sogo = new Map(); const mailFan = new Map();
+  const mcp = new Set(); const llmAdmin = new Map(); let bigBudget = 0;
   for (const line of lines) {
     const r = parseLine(line);
     const ip = r.ip && IPV4.test(r.ip) ? r.ip : null;
@@ -430,6 +494,24 @@ export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs =
     const cr = cspCheckoutReport(line); if (cr) { if (!csp.has(cr.host)) csp.set(cr.host, new Set()); csp.get(cr.host).add(cr.page); }
     if (SKILL_MARK.test(line)) skillMarks++;
     if (!isWebReq) { const dx = misplacedSystemExe(line); if (dx) disguised.add(dx); }
+    // 1.4.9: Mac fake-update stealers, Halo2Shell, SOGo file reads and mailbox fan-in, exposed AI-agent servers.
+    if (RPG_MARK.test(line)) mac.rpg++;
+    if (HALO_MARK.test(line)) halo.marks++;
+    if (isWebReq) {
+      const hs = ip && haloStep(r.method, r.path, r.status);
+      if (hs) { if (!halo.seq.has(ip)) halo.seq.set(ip, { ticket: [], warn: false, preview: false }); const q = halo.seq.get(ip); const t = r.t ?? null;
+        if (hs === 'ticket') q.ticket.push(t); else if (q.ticket.some((x) => x == null || t == null || (t - x >= 0 && t - x <= (hs === 'warn' ? 15000 : 300000)))) q[hs] = true; }
+      if (sogoRead(r.path)) { const k = ip || 'unknown address'; const e = sogo.get(k) || { read: 0, tried: 0 }; if (r.status && r.status < 400) e.read++; else e.tried++; sogo.set(k, e); }
+      if (ip && !isPrivateIp(ip) && /^POST$/i.test(r.method) && r.status >= 200 && r.status < 300 && LITELLM_ADMIN.test(r.path)) { if (!llmAdmin.has(ip)) llmAdmin.set(ip, new Set()); llmAdmin.get(ip).add(r.path.split('?')[0]); }
+    } else {
+      const fr = macFetchRun(line); if (fr) mac.fetchRun.add(fr);
+      if (KEYCHAIN_DUMP.test(line)) mac.keychain++;
+      if (WKHTML_SHELL.test(line)) halo.wk++;
+      const rv = line.match(REVERSE_SHELL); if (rv) halo.rev.add(rv[0].trim());
+      if (mcpExposure(line) === 'exposed') mcp.add((line.match(MCP_PKG) || [''])[0]);
+      const ml = line.match(MAIL_LOGIN); if (ml && IPV4.test(ml[2]) && !isPrivateIp(ml[2])) { if (!mailFan.has(ml[2])) mailFan.set(ml[2], new Set()); mailFan.get(ml[2]).add(ml[1].toLowerCase()); }
+    }
+    const bb = line.match(BIG_BUDGET); if (bb && +bb[1] >= 100000 && /key|token|budget/i.test(line.replace(BIG_BUDGET, ''))) bigBudget = Math.max(bigBudget, +bb[1]);
     const who = (r.account || (line.match(UPN) || [])[1] || '').toString().toLowerCase();
     if (who && r.t != null) { if (MFA_ADDED.test(line)) mfaAdds.push([r.t, who]); else if (r.signin === 'ok' && r.ip) { if (!okSignins.has(who)) okSignins.set(who, []); okSignins.get(who).push([r.t, String(r.ip)]); } }
     if (!isWebReq) {
@@ -560,6 +642,24 @@ export function analyzeLogs(text, { maxLines = 200000, extraIps = {}, extraUAs =
     if (tenant.taps) add(2, 'Temporary Access Pass used', 'A Temporary Access Pass lets someone sign in without the person’s usual MFA. Attackers used them to get past MFA in partner tenants (Dicker Data, Dec 2026). Confirm who issued it.');
     if (tenant.odd) add(2, 'New account or app named zz… / zed… / gdapops…', 'Dicker Data asked customers to check for accounts and apps with these names after its December 2026 partner breach. Confirm who created it.');
   }
+  // 1.4.9: Mac fake-update stealers (RPG Stealer).
+  const macCure = 'Disconnect the Mac, change your Mac password and every saved password from another device, end browser sessions, and move crypto to a new wallet. Remove ~/Library/LaunchAgents entries you did not add.';
+  if (mac.rpg) add(4, 'Mac stealer: RPG Stealer (fake Chrome update)', `${mac.rpg} line${mac.rpg > 1 ? 's' : ''} show Chrome.Updater, the com.apple.systemservices.launcher LaunchAgent, its signing team HFB2HC2T4J or its --fda-probe / --notes-worker switches. This signed Mac stealer and remote-control tool takes Keychain, browser logins and wallets (Jamf, 29 Dec 2026). ${macCure}`);
+  if (mac.fetchRun.size) add(mac.keychain || mac.rpg ? 4 : 3, 'Terminal command downloaded a program and ran it', `${[...mac.fetchRun].slice(0, 3).join(', ')}: a pasted command saved a program in a temporary or shared folder and ran it. Files fetched this way skip Gatekeeper’s check, which is how “fix this error” pages install Mac stealers (RPG Stealer, Dec 2026). If nobody on your team typed this, treat the computer as infected. ${macCure}`);
+  if (mac.keychain) add(mac.fetchRun.size || mac.rpg ? 4 : 3, 'Keychain or browser password store dumped', `${mac.keychain} command${mac.keychain > 1 ? 's' : ''} dumped the login keychain or read the Chrome Safe Storage key. Stealers do this once they have your password. Confirm an administrator did it; otherwise: ${macCure}`);
+  // 1.4.9: Halo2Shell.
+  const haloIps = [...halo.seq].filter(([, q]) => q.warn || q.preview);
+  const haloCure = 'Upgrade HaloPSA to 2.250.115 / 2.264.9 or later, copy the IIS logs and snapshot the server first (the exploit deletes its files), then delete unknown HALOPSA-OP-* API applications, reset administrator passwords and check for new Windows accounts.';
+  if (halo.marks || halo.wk || haloIps.some(([, q]) => q.preview)) add(4, 'HaloPSA server attacked (Halo2Shell)', `${[halo.marks && `${halo.marks} line${halo.marks > 1 ? 's' : ''} with the Halo2Shell user agent or a HALOPSA-OP-* API key`, haloIps.length && `exploit request sequence from ${haloIps.map(([i]) => i).slice(0, 5).join(', ')}`, halo.wk && 'wkhtmltoimage starting a command shell'].filter(Boolean).join('; ')}. A public no-login exploit for self-hosted HaloPSA creates admin API keys and runs commands as SYSTEM (Huntress, Dec 2026). ${haloCure}`);
+  else if (haloIps.length) add(3, 'HaloPSA exploit pattern (Halo2Shell)', `${haloIps.map(([i]) => i).slice(0, 5).join(', ')}: POST /api/Tickets followed seconds later by POST /api/Tickets?includeallwarnings=true answered 201 — the sequence Huntress uses to spot Halo2Shell. ${haloCure}`);
+  for (const rv of halo.rev) add(4, 'Reverse shell started', `“${rv.slice(0, 80)}” connects this machine back to an attacker’s server, as Halo2Shell’s h-*.exe does (Huntress, Dec 2026). Isolate the machine, block outbound TCP 4444 and similar ports, and keep the logs.`);
+  // 1.4.9: SOGo file reads and mailbox fan-in.
+  for (const [k, e] of sogo) add(e.read ? 4 : 2, e.read ? `SOGo webmail file read from ${k}` : `SOGo file-read attempts from ${k}`, `${e.read + e.tried} request${e.read + e.tried > 1 ? 's' : ''} with a backslash to /WebServerResources/ or /y/ (CVE-2026-160795)${e.read ? `, ${e.read} answered successfully, so a file was probably read` : ', all refused'}. Attackers use it to steal mailcow’s Dovecot master login, which opens every mailbox. Update to mailcow 2026-12b (SOGo 5.12.15) now${e.read ? ', change DOVECOT_MASTER_PASS and check mailbox logins from outside addresses' : ''}.`);
+  for (const [ip, users] of mailFan) if (users.size >= 5) add(users.size >= 20 ? 4 : 3, `One address opened ${users.size} mailboxes: ${ip}`, `${[...users].slice(0, 4).join(', ')}${users.size > 4 ? '…' : ''} were opened from ${ip}. Unless that is your office’s shared address or a migration tool, someone has a master login (stolen through the SOGo flaw in December 2026) or a list of passwords. Block the address, change the master password and reset the affected accounts.`);
+  // 1.4.9: exposed AI-agent servers.
+  if (mcp.size) add(3, 'AI agent tool server open to the network (UI-TARS MCP)', `${[...mcp].join(', ')} running in HTTP mode without --host 127.0.0.1. These archived UI-TARS servers accept commands from anyone who can reach them (CVE-2026-81735, exploited Dec 2026). Remove them, or bind them to 127.0.0.1, and look for unknown child processes.`);
+  for (const [ip, paths] of llmAdmin) add(3, `AI gateway managed from the internet: ${ip}`, `${[...paths].join(', ')} succeeded from an outside address. Attackers who steal a LiteLLM master key create their own keys this way (Dec 2026). Keep the admin API off the internet and rotate the master key if this wasn’t you.`);
+  if (bigBudget) add(4, 'AI gateway key with a huge budget', `A key or budget of ${bigBudget.toLocaleString('en')} was set. An intruder holding a stolen LiteLLM master key created a $1,000,000 virtual key (Dec 2026). Delete the key, rotate the master key and every AI provider key behind the gateway, and patch.`);
   // Ransomware precursors.
   const tamper = secStops.size + (defOff ? 1 : 0);
   if (backups.size && (tamper || drivers.length)) add(4, 'Ransomware about to run', `Security software was switched off${drivers.length ? ' with a kernel driver' : ''} and ${[...backups].join(', ')}. Ransomware gangs such as Emperador do exactly this minutes before encrypting. Disconnect affected machines from the network now, disable the accounts used, and protect your offline backups.`);

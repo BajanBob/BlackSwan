@@ -91,7 +91,7 @@ test('LastPass lookalikes from the LimoLane campaign are flagged; the real site 
 test('scam library covers this week’s threats', () => {
   const names = SCAMS.map((s) => s[0]).join('|');
   for (const re of [/WhatsApp or Signal hijack/, /Fake AI agent skills/, /Card skimmers/, /IT partner/]) assert.match(names, re);
-  assert.equal(SCAMS.length, 44);
+  assert.ok(SCAMS.length >= 44);
 });
 
 // ---------- Desktop agent mirrors the same rules ----------

@@ -16,6 +16,9 @@ Intrusion Watch (web shells, post-exploitation, industrial controllers):
 1.4.8: fake AI agent skills (skills in your home folder are checked on every run, project skills with --secrets PATH), card
         skimmers in shop scripts (web folders) and checkout CSP reports, disguised Windows process names and Microsoft 365
         tenant takeover through partner admin access (--logs); ManageEngine and MeshCentral agents are reported (WA Sync).
+1.4.9: Mac fake-update stealers (RPG Stealer files and com.apple.* LaunchAgents in your home folder are checked on every run;
+        download-and-run Terminal commands and keychain dumps in --logs), Halo2Shell (HaloPSA), mailcow / SOGo file reads and one
+        address opening many mailboxes (--logs), and UI-TARS MCP servers open to the network (every run) and LiteLLM abuse (--logs).
 Open ports: every run lists the ports this computer listens on and flags risky ones open to the network. and tokens
 Standard library only. Works on Windows, macOS and Linux."""
 import calendar, concurrent.futures, hashlib, ipaddress, json, os, platform, re, socket, ssl, subprocess, sys, time, urllib.request
@@ -313,6 +316,92 @@ def csp_checkout_report(line):
     if not host or (own and host.group(1).lower() == own.group(1).lower()):
         return None
     return re.sub(r"[?#].*$", "", page.group(1)), host.group(1).lower()
+
+# ---------------------------------------------------------------- 1.4.9 (mirrors www/artex.js)
+# RPG Stealer (Jamf Threat Labs, 29 Dec 2026), Halo2Shell (Huntress, 28-29 Dec 2026), mailcow / SOGo CVE-2026-160795 (27-28 Dec 2026),
+# UI-TARS MCP servers CVE-2026-81735 and LiteLLM master-key theft (The Hacker News, 28-29 Dec 2026).
+MAC_DL = re.compile(r"\b(?:curl|wget)\b[^\n|;&]*?\s(?:-[a-zA-Z]*[oO]|--output(?:-document)?)\s*=?\s*[\"']?((?:/private)?/tmp/[\w./-]+|\$\{?TMPDIR\}?/?[\w./-]*|/Users/Shared/[\w./-]+)")
+KEYCHAIN_DUMP = re.compile(r"\bsecurity\s+dump-keychain\b|\bsecurity\s+find-generic-password\b[^\n]*Chrome Safe Storage|\b(?:cp|ditto|zip|tar|cat|scp)\b[^\n]*\blogin\.keychain(?:-db)?\b", re.I)
+RPG_MARK = re.compile(r"(?<!google\.)\bChrome\.Updater(?:\.noteshelper|\.watch|\.app|\.plist|\.log)?(?![\w-])|\bcom\.apple\.systemservices\.launcher\b|\bHFB2HC2T4J\b|\bDRASA STUDIO\b|\s--fda-probe\b|\s--notes-worker\b|\bX-Bot-Id\b[^\n]*\bX-Signature\b", re.I)
+HALO_MARK = re.compile(r"\bHalo2Shell(?:-probe)?/\d|\(halo-fp\)|\bHALOPSA-OP-[\w-]+|HALOPSA operator temporary API key", re.I)
+WKHTML_SHELL = re.compile(r"\bwkhtmlto(?:image|pdf)(?:\.exe)?\b[\s\S]*?\b(?:cmd|powershell|pwsh)\.exe\b|\b(?:cmd|powershell|pwsh)\.exe\b[\s\S]*?\bParent\w*\s*[=:]\s*[\"']?\S*wkhtmlto(?:image|pdf)", re.I)
+REVERSE_SHELL = re.compile(r"\s--reverse\s+[\"']?(?:\d{1,3}(?:\.\d{1,3}){3}|[\w-]+(?:\.[\w-]+)+)[\"']?\s+\d{2,5}\b", re.I)
+MAIL_LOGIN = re.compile(r"\b(?:imap|pop3|submission|managesieve|lmtp)-login:\s+Login:\s+user=<([^>]+)>[^\n]*?\brip=([0-9a-f.:]+)", re.I)
+MCP_PKG = re.compile(r"@agent-infra/mcp-server-(?:commands|filesystem|browser)\b|\bmcp-http-server\b", re.I)
+LITELLM_ADMIN = re.compile(r"^/(?:key/(?:generate|update|regenerate)|user/new|team/new|config/update|credentials|model/new)\b", re.I)
+BIG_BUDGET = re.compile(r"\"max_budget\"\s*:\s*\"?(\d+(?:\.\d+)?)", re.I)
+WEB_LINE = re.compile(r'"(GET|POST|HEAD|PUT|DELETE|OPTIONS|PATCH) (\S+) HTTP/[\d.]+"\s+(\d{3})|^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} \S+ ([A-Z]{3,9}) (\S+) (\S+) .*? (\d{3}) \d+ \d+ \d+\s*$')
+
+def mac_fetch_run(line):
+    """A command that downloads a program into a temp or shared folder and makes it executable or runs it -> that path, else None."""
+    m = MAC_DL.search(line)
+    if not m:
+        return None
+    p = m.group(1).rstrip("/")
+    e = re.escape(p)
+    rest = line[m.end():]
+    ran = re.search(r"\bchmod\s+(?:[ugoa]*\+x|[0-7]*[1357][0-7]{0,2})\s+[\"']?" + e + r"(?![\w.-])|(?:&&|;|\|\||\bnohup|\bopen|\bexec)\s*[\"']?" + e + r"(?![\w.-])", rest)
+    return p if ran else None
+
+def halo_step(method, path, status):
+    """HaloPSA exploit step for one web request: 'ticket', 'warn', 'preview' or None."""
+    if (method or "").upper() != "POST" or not path:
+        return None
+    if re.match(r"/api/tickets\?(?:[^#]*&)?includeallwarnings=true\b", path, re.I):
+        return "warn" if status == 201 else None
+    if re.match(r"/api/tickets/?$", path, re.I):
+        return "ticket"
+    return "preview" if re.match(r"/api/emailtemplate/preview\b", path, re.I) else None
+
+def sogo_read(path):
+    return bool(path) and bool(re.search(r"/(?:WebServerResources|y)/", path, re.I)) and bool(re.search(r"\\|%5c|%255c", path, re.I))
+
+def mcp_exposure(cmd):
+    """UI-TARS MCP server command line: 'exposed' (HTTP on all interfaces), 'local' or None."""
+    if not MCP_PKG.search(cmd):
+        return None
+    http = bool(re.search(r"\bmcp-http-server\b", cmd, re.I) or re.search(r"(?:^|\s)--(?:port|transport|sse|http)\b|\b(?:streamable-?http|sse)\b", cmd, re.I))
+    loop = bool(re.search(r"--host(?:=|\s+)[\"']?(?:127\.0\.0\.1|localhost|::1|\[::1\])\b", cmd, re.I))
+    return "exposed" if http and not loop else "local"
+
+def web_request(line):
+    """(method, path, status) of a combined-log or IIS W3C request line, else None."""
+    m = WEB_LINE.search(line)
+    if not m:
+        return None
+    if m.group(1):
+        return m.group(1), m.group(2), int(m.group(3))
+    q = m.group(6)
+    return m.group(4), m.group(5) + ("?" + q if q and q != "-" else ""), int(m.group(7))
+
+RPG_FILES = ("Library/Application Support/Chrome.Updater", "Library/Application Support/com.apple.systemservices.launcher",
+             "Library/LaunchAgents/com.apple.systemservices.launcher.plist", "Library/LaunchAgents/Chrome.Updater.plist", "Library/Logs/Chrome.Updater.log")
+
+def check_mac_persistence(home=None):
+    """Every run: RPG Stealer files, and LaunchAgents in the user's own folder that pose as Apple (com.apple.*). Read-only."""
+    home = home or os.path.expanduser("~")
+    found = [f for f in RPG_FILES if os.path.exists(os.path.join(home, *f.split("/")))]
+    if found:
+        alert("CRITICAL", f"RPG Stealer (fake Chrome update) on this Mac: ~/{', ~/'.join(found)}. It steals Keychain, browser logins and crypto wallets and gives remote control (Jamf, Dec 2026). Disconnect, change your Mac password and saved passwords from another device, and move crypto to a new wallet")
+    la = os.path.join(home, "Library", "LaunchAgents")
+    try:
+        names = sorted(os.listdir(la))
+    except Exception:
+        return
+    for fn in names:
+        if fn.lower().startswith("com.apple.") and fn.endswith(".plist") and fn != "com.apple.systemservices.launcher.plist":
+            alert("HIGH", f"~/Library/LaunchAgents/{fn} poses as Apple, but Apple never installs start-up items in your own folder. Mac stealers hide this way; check what it runs before your next restart")
+
+def check_mcp_servers(procs=None):
+    """Every run: MCP tool servers from the archived UI-TARS project (CVE-2026-81735), especially ones open to the network."""
+    if procs is None:
+        procs = run(["wmic", "process", "get", "CommandLine"]) if platform.system() == "Windows" else run(["ps", "-A", "-o", "args="])
+    for line in procs.splitlines():
+        kind = mcp_exposure(line)
+        if kind == "exposed":
+            alert("HIGH", f"AI agent tool server open to the network: {line.strip()[:140]}. These UI-TARS MCP servers run commands for anyone who can reach them (CVE-2026-81735, exploited Dec 2026). Stop it, or restart it with --host 127.0.0.1")
+        elif kind:
+            alert("MEDIUM", f"UI-TARS MCP server running: {line.strip()[:140]}. The project is archived and its npm packages are unfixed; remove it if you can")
 
 SKILL_DIRS = (".claude", ".agents", ".codex", ".gemini", ".cursor", ".config/opencode")
 
@@ -649,6 +738,7 @@ def check_artex_logs(paths):
     hunt = hulud_runs = hulud_marks = no_device = dot_rules = 0
     loaders, web_out = set(), {}
     skill_marks, disguised, csp, taps, roles, resets, odd, sp = 0, set(), {}, 0, set(), 0, 0, 0
+    fetch_runs, keychain, rpg, halo_marks, halo_seq, wk, rev, sogo, mail_fan, mcp, llm_admin, big_budget = set(), 0, 0, 0, {}, 0, set(), {}, {}, set(), {}, 0
     ua_hits = ip_hits = 0
     n = 0
     for path in paths:
@@ -739,6 +829,44 @@ def check_artex_logs(paths):
                     dx = misplaced_system_exe(line)
                     if dx:
                         disguised.add(dx)
+                # 1.4.9: Mac fake-update stealers, Halo2Shell, SOGo file reads and mailbox fan-in, exposed AI-agent servers.
+                if RPG_MARK.search(line):
+                    rpg += 1
+                if HALO_MARK.search(line):
+                    halo_marks += 1
+                wr = web_request(line) if web_req else None
+                if wr:
+                    hs = ip and halo_step(*wr)
+                    if hs:
+                        q = halo_seq.setdefault(ip, {"ticket": [], "warn": False, "preview": False})
+                        if hs == "ticket":
+                            q["ticket"].append(t)
+                        elif any(x is None or t is None or 0 <= t - x <= (15 if hs == "warn" else 300) for x in q["ticket"]):
+                            q[hs] = True
+                    if sogo_read(wr[1]):
+                        e = sogo.setdefault(ip or "unknown address", [0, 0])
+                        e[0 if wr[2] < 400 else 1] += 1
+                    if ip and not is_private_ip(ip) and wr[0] == "POST" and 200 <= wr[2] < 300 and LITELLM_ADMIN.search(wr[1]):
+                        llm_admin.setdefault(ip, set()).add(wr[1].split("?")[0])
+                elif not web_req:
+                    fr = mac_fetch_run(line)
+                    if fr:
+                        fetch_runs.add(fr)
+                    if KEYCHAIN_DUMP.search(line):
+                        keychain += 1
+                    if WKHTML_SHELL.search(line):
+                        wk += 1
+                    rv = REVERSE_SHELL.search(line)
+                    if rv:
+                        rev.add(rv.group(0).strip())
+                    if mcp_exposure(line) == "exposed":
+                        mcp.add(MCP_PKG.search(line).group(0))
+                    ml = MAIL_LOGIN.search(line)
+                    if ml and re.match(r"\d{1,3}(?:\.\d{1,3}){3}$", ml.group(2)) and not is_private_ip(ml.group(2)):
+                        mail_fan.setdefault(ml.group(2), set()).add(ml.group(1).lower())
+                bb = BIG_BUDGET.search(line)
+                if bb and float(bb.group(1)) >= 100000 and re.search(r"key|token|budget", BIG_BUDGET.sub("", line), re.I):
+                    big_budget = max(big_budget, float(bb.group(1)))
                 if not web_req:
                     nf = NEMESIIS_FILE.search(line)
                     if nf:
@@ -757,9 +885,9 @@ def check_artex_logs(paths):
                             iis_cmds.append(ch.group(1).lower())
                             for m in IIS_DISCOVERY.finditer(line):
                                 iis_disc.add(m.group(0).lower())
-                    sp = SEC_PRODUCT.search(line)
-                    if sp and SEC_STOP.search(line):
-                        sec_stops.add(re.sub(r"\.exe$", "", sp.group(1), flags=re.I))
+                    sprod = SEC_PRODUCT.search(line)
+                    if sprod and SEC_STOP.search(line):
+                        sec_stops.add(re.sub(r"\.exe$", "", sprod.group(1), flags=re.I))
                     if DEFENDER_OFF.search(line):
                         def_off += 1
                     if DRIVER_INSTALL.search(line):
@@ -914,6 +1042,35 @@ def check_artex_logs(paths):
             alert("MEDIUM", "Temporary Access Pass used - it bypasses the person's usual MFA; confirm who issued it")
         if odd:
             alert("MEDIUM", "New account or app named zz.../zed.../gdapops... - check who created it")
+    mac_cure = "Disconnect the Mac, change your Mac password and saved passwords from another device, end browser sessions and move crypto to a new wallet"
+    if rpg:
+        alert("CRITICAL", f"RPG Stealer (fake Chrome update for Macs) in {rpg} lines: Chrome.Updater, com.apple.systemservices.launcher, team HFB2HC2T4J or --fda-probe (Jamf, Dec 2026). {mac_cure}")
+    if fetch_runs:
+        alert("CRITICAL" if keychain or rpg else "HIGH", f"Terminal command downloaded a program and ran it: {', '.join(sorted(fetch_runs)[:3])} - files fetched this way skip Gatekeeper; 'fix this error' pages install Mac stealers so. If nobody meant to, treat the computer as infected")
+    if keychain:
+        alert("CRITICAL" if fetch_runs or rpg else "HIGH", f"Keychain or Chrome password store dumped in {keychain} commands - confirm an administrator did it. Otherwise: {mac_cure}")
+    halo_ips = [i for i, q in halo_seq.items() if q["warn"] or q["preview"]]
+    halo_cure = "Upgrade HaloPSA (2.250.115 / 2.264.9 or later), copy IIS logs first, delete unknown HALOPSA-OP-* API keys, reset admin passwords and check for new Windows accounts"
+    if halo_marks or wk or any(halo_seq[i]["preview"] for i in halo_ips):
+        alert("CRITICAL", "HaloPSA server attacked (Halo2Shell): " + "; ".join(x for x in (halo_marks and f"{halo_marks} lines with the Halo2Shell user agent or a HALOPSA-OP-* API key", halo_ips and "exploit request sequence from " + ", ".join(halo_ips[:5]), wk and "wkhtmltoimage starting a command shell") if x) + f". {halo_cure}")
+    elif halo_ips:
+        alert("HIGH", f"HaloPSA exploit pattern (Halo2Shell) from {', '.join(halo_ips[:5])}: POST /api/Tickets then ?includeallwarnings=true answered 201. {halo_cure}")
+    for r in sorted(rev):
+        alert("CRITICAL", f"Reverse shell started: '{r[:80]}' - isolate the machine and block outbound TCP 4444 and similar ports")
+    for k, (rd, tried) in sogo.items():
+        if rd:
+            alert("CRITICAL", f"SOGo webmail file read from {k} ({rd} successful backslash requests to /WebServerResources/ or /y/, CVE-2026-160795) - update to mailcow 2026-12b and change DOVECOT_MASTER_PASS now")
+        else:
+            alert("MEDIUM", f"SOGo file-read attempts from {k} ({tried}, all refused) - update to mailcow 2026-12b")
+    for ip, users in mail_fan.items():
+        if len(users) >= 5:
+            alert("CRITICAL" if len(users) >= 20 else "HIGH", f"One address opened {len(users)} mailboxes: {ip}. Unless it is your office's shared address or a migration tool, someone holds a master login or a password list. Block it and change the master password")
+    if mcp:
+        alert("HIGH", f"AI agent tool server open to the network (UI-TARS MCP): {', '.join(sorted(mcp))} without --host 127.0.0.1 (CVE-2026-81735). Remove it or bind it to 127.0.0.1")
+    for ip, paths in llm_admin.items():
+        alert("HIGH", f"AI gateway managed from the internet: {', '.join(sorted(paths))} from {ip}. Keep the LiteLLM admin API off the internet and rotate the master key if this wasn't you")
+    if big_budget:
+        alert("CRITICAL", f"AI gateway key with a huge budget ({big_budget:,.0f}) - an intruder with a stolen LiteLLM master key created a $1,000,000 key (Dec 2026). Delete it and rotate the master and provider keys")
     tamper = len(sec_stops) + (1 if def_off else 0)
     if backups and (tamper or drivers):
         alert("CRITICAL", f"Ransomware about to run: security software switched off and {', '.join(sorted(backups))}. Disconnect affected machines now and protect offline backups")
@@ -1113,6 +1270,8 @@ def main():
     check_remote_tools()
     check_defender()
     check_worm_traces()
+    check_mac_persistence()
+    check_mcp_servers()
     check_artex_local()
     check_open_ports()
     check_webshells(WEB_ROOTS + args_after("--webshells"))
