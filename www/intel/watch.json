@@ -2,6 +2,105 @@
   "about": "BlackSwan curated watch list: new threat actors, AI attack tools and campaigns. Updated by BlackSwan's daily research agent and by hand. Each item: date (YYYY-MM-DD), level (2 caution, 3 danger, 4 critical), title, actor, summary, source (URL), iocs {ips, domains, userAgents}.",
   "items": [
     {
+      "date": "2026-12-31",
+      "level": 3,
+      "title": "Foxit Admin Console breach: stolen app secrets used to sign in to 100+ Microsoft Entra tenants",
+      "actor": "Unknown attacker exploiting a Foxit Admin Console cross-tenant flaw",
+      "summary": "Attackers took Foxit PDF single sign-on app secrets from Foxit's admin console and used them to log in to company Microsoft 365 and Azure tenants. If your organisation uses Foxit SSO or directory sync, revoke the Foxit app secrets now, pause directory sync, and check sign-in logs from December 31.",
+      "source": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+      "iocs": {
+        "ips": [
+          "149.88.98.71"
+        ],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": 3,
+      "title": "France: passport, ID, driving licence and tax websites shut after breach; scans and licence records claimed stolen",
+      "actor": "Unidentified attacker claiming theft from France Titres (ANTS)",
+      "summary": "France took its passport, ID card, driving licence and tax account websites offline after a breach. An attacker claims millions of licence records and 70,000 ID scans. Expect scam texts and emails offering to \"restart\" your application or collect fees; use only official websites you type in yourself.",
+      "source": "https://cybersecuritynews.com/france-passport-and-tax-website-shutdown/",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": 3,
+      "title": "P7 iPhone stealer now spread through Google display ads for fake \"VibeShort\" drama-streaming site",
+      "actor": "P7 operators using Coruna and DarkSword-derived iOS exploit kits (found by iVerify)",
+      "summary": "Ads for a fake short-drama streaming site silently infect older, unpatched iPhones that open the page, stealing saved passwords, login tokens and crypto wallet data. Update your iPhone to the latest iOS now. If you suspect infection, change passwords from another device and move crypto to a new wallet.",
+      "source": "https://cybersecuritynews.com/hackers-use-google-ads-to-target-iphones/",
+      "iocs": {
+        "ips": [],
+        "domains": [
+          "xqjvra.top",
+          "boy-excess7jno.org",
+          "danger0fanzmo7.io",
+          "eavalidaddi2te.net",
+          "3cmelodybeginy.com"
+        ],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": 2,
+      "title": "Zoho customer records stolen after two staff accounts hijacked; expect fake invoice and payment messages",
+      "actor": "Unknown social-engineering attackers",
+      "summary": "Attackers tricked two Zoho employees and copied customer records: names, contacts, company details, subscriptions, invoices and support history. No passwords or card numbers were taken. Be wary of messages or calls asking you to pay Zoho into a new bank account or to share sign-in codes; verify through your Zoho account.",
+      "source": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": 2,
+      "title": "ZeroTier breached through suspected zero-day; users told to recreate networks and reset MFA",
+      "actor": "Unknown attacker exploiting ZeroTier Legacy Central",
+      "summary": "Attackers got into ZeroTier's hosted network service from December 18 to 22 and may have reached the keys that control customer networks, which could let them add unknown devices. If you use ZeroTier's hosted service, recreate your networks, reset your MFA and check for devices or admins you don't recognise.",
+      "source": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "level": 3,
+      "title": "Fake IT support callers get staff to run SynkLoader and copy 44 GB of company data to the cloud in 80 minutes",
+      "actor": "Unnamed SynkLoader operator (tracked by Unit 42; possible ransomware group or access broker)",
+      "summary": "Attackers chat with or phone employees pretending to be the IT helpdesk, then talk them into starting remote support tools and running commands that install malware and steal files. Never run tools or commands for an unexpected \"IT support\" contact; hang up and call your helpdesk on a number you already know.",
+      "source": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "level": 2,
+      "title": "Italy: hack of IT provider Xchanging exposes customer data at about 30 financial firms including Eurizon and Saxo SIM",
+      "actor": "Unknown attackers targeting DXC-owned Xchanging Italy",
+      "summary": "A break-in at a shared IT provider exposed personal and fund-holding data of customers at Italian banks and investment firms, including tax or social security numbers at some. Logins were reportedly not affected. Expect convincing scam calls and emails using your real details; never move money or share codes on request.",
+      "source": "https://www.globalbankingandfinance.com/exclusive-cyberattack-provider-affects-dozens-italian/",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
       "date": "2026-12-30",
       "level": 3,
       "title": "P7 stealer infects thousands of iPhones in 90+ countries through hacked websites",
@@ -261,32 +360,6 @@
       }
     },
     {
-      "date": "2026-12-26",
-      "level": 2,
-      "title": "Nexi payments breach: card details from about 42,000 transactions stolen, some with CVV codes",
-      "actor": "Unknown",
-      "summary": "Italian payments company Nexi says hackers stole card data from about 42,000 transactions, some including the security code and contact details. Check your card statements, report unknown charges to your bank at once, and ignore calls or messages claiming to be Nexi or your bank that ask for codes.",
-      "source": "https://www.nexigroup.com/content/dam/corp/downloads/media/press-release/2026/2026-12-25-pr-press-note.pdf",
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      }
-    },
-    {
-      "date": "2026-12-26",
-      "level": 2,
-      "title": "Rogers breach exposes names, addresses, phone numbers and account numbers of Canadian internet and TV customers",
-      "actor": "Unknown",
-      "summary": "Canadian telecom Rogers says an intruder accessed a system holding names, addresses, emails, phone numbers and account numbers of internet and TV customers in Ontario, New Brunswick and Newfoundland. Expect scam calls and texts using these details. Never share codes or passwords with callers claiming to be Rogers; call Rogers back on its official number.",
-      "source": "https://bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers",
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      }
-    },
-    {
       "date": "2026-12-25",
       "level": 3,
       "title": "ARTEX AI agents mass-test passwords stolen by infostealers against email and banking accounts",
@@ -306,19 +379,6 @@
       "actor": "Lazarus Group (North Korea; found by Gen Digital)",
       "summary": "North Korea's Lazarus hackers sent fake job offers and job documents to plant a rewritten backdoor, seen in Japan and the Philippines, that can take over the computer and decrypt passwords saved in Chrome and Edge. Be wary of unexpected recruiter emails with attachments, and never run files sent for a job test.",
       "source": "https://www.gendigital.com/blog/insights/research/lazarus-blindingcan-attack-chain",
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      }
-    },
-    {
-      "date": "2026-12-25",
-      "level": 2,
-      "title": "Japan: hack of Mynaportal-linked government systems may expose data of 300,000 people",
-      "actor": "Unknown",
-      "summary": "Japan's Digital Agency says attackers broke into two government application systems linked to Mynaportal, possibly exposing names, addresses, about 11,000 bank account numbers and 9,000 My Numbers. Expect fake emails, calls and texts posing as the agency; never share codes or bank details with them.",
-      "source": "https://thenextweb.com/news/japan-government-hack-mynaportal-300000-people",
       "iocs": {
         "ips": [],
         "domains": [],
@@ -424,63 +484,11 @@
     },
     {
       "date": "2026-12-24",
-      "level": 2,
-      "title": "KFC Japan: app data of up to 17.45 million members exposed through analytics supplier; expect scam messages",
-      "actor": "Unknown attackers (breach of a third-party analytics service)",
-      "summary": "Hackers took data from a cloud analytics service used by KFC Japan: names, phone numbers, emails, birth dates and KFC Card numbers of up to 17.45 million app members. No passwords or bank cards. Expect scam emails and texts posing as KFC; don't click links, and check your KFC Card for charges you didn't make.",
-      "source": "https://bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers",
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      }
-    },
-    {
-      "date": "2026-12-24",
-      "level": 2,
-      "title": "Singapore: NHG Health breach exposes names, NRIC numbers and contact details of 1.1 million people",
-      "actor": "Unknown attackers (suspected AI-assisted; via a feedback survey app)",
-      "summary": "Attackers got into NHG Health's patient contact system through a survey app, exposing names, contact details, NRIC numbers, ages and chronic-disease codes of about 1.1 million people. Medical records and payment data were not taken. Expect calls and messages posing as NHG, hospitals or the government; never share OTPs or click unexpected links.",
-      "source": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      }
-    },
-    {
-      "date": "2026-12-24",
-      "level": 2,
-      "title": "Hidden backdoor found in Linux anacron package on Debian testing, Kali and Ubuntu 26.10",
-      "actor": "Unknown (malicious code planted upstream; found by Google)",
-      "summary": "Google found a backdoor slipped into the anacron scheduling tool a year ago that can run a secret program with full control. It affects anacron 2.3-46 to 2.3-53 on Debian testing, Kali rolling, Raspbian testing and Ubuntu 26.10, not Debian stable or Ubuntu 26.04. No attacks seen yet. Update to 2.3-53.1 or later, or remove anacron.",
-      "source": "https://www.openwall.com/lists/oss-security/2026/12/24/20",
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      }
-    },
-    {
-      "date": "2026-12-24",
       "level": 3,
       "title": "Orlando Health hospitals disrupted while defending against ARTEX AI hacking tool",
       "actor": "Unknown (ARTEX users; Vortex extortion claim unverified)",
       "summary": "Florida's Orlando Health took systems offline while fighting an attack using the ARTEX AI hacking tool, delaying records, prescriptions and MyChart features. An extortion group claims data theft, not yet confirmed. Patients should watch for scam calls, emails or bills mentioning Orlando Health and confirm anything through official phone numbers.",
       "source": "https://spectrumlocalnews.com/orlando/news/2026/12/25/orlando-health-confirms-it-defended-against-cyberattack",
-      "iocs": {
-        "ips": [],
-        "domains": [],
-        "userAgents": []
-      }
-    },
-    {
-      "date": "2026-12-23",
-      "level": 2,
-      "title": "Japan: Sompo insurance survey vendor breach exposes up to 27.5 million records; expect scam calls and emails",
-      "actor": "Unknown attackers (breach of Scala Communications i-entry system)",
-      "summary": "Hackers broke into a survey system used by insurer Sompo and may have taken names, addresses, phone numbers, emails, birth dates and policy numbers. Expect convincing scam calls, texts or emails mentioning your policy. Do not share passwords or payment details; contact Sompo only through its official numbers.",
-      "source": "https://www.securityweek.com/vendor-breach-puts-up-to-27-57-million-sompo-records-at-risk/",
       "iocs": {
         "ips": [],
         "domains": [],
