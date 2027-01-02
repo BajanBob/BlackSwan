@@ -2,6 +2,32 @@
   "about": "BlackSwan curated watch list: new threat actors, AI attack tools and campaigns. Updated by BlackSwan's daily research agent and by hand. Each item: date (YYYY-MM-DD), level (2 caution, 3 danger, 4 critical), title, actor, summary, source (URL), iocs {ips, domains, userAgents}.",
   "items": [
     {
+      "date": "2027-01-01",
+      "level": 2,
+      "title": "Zapier breach: customer records and credentials typed into Zaps may be exposed",
+      "actor": "Unnamed attacker using a hijacked Zapier staff account",
+      "summary": "An attacker used a Zapier employee account to read customer records, including names, emails, hashed passwords and Zap settings. API keys or passwords typed directly into Webhooks or Code steps should be treated as stolen. Rotate them, move them into App Connections, turn on MFA and watch for fake Zapier emails.",
+      "source": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "level": 3,
+      "title": "d0wnp0ur: first live iOS 27 exploit kit on hacked websites tries to steal Safari logins",
+      "actor": "Suspected Turkish-speaking attackers (iVerify)",
+      "summary": "Just visiting a hacked website in Safari can trigger this iPhone attack kit, which tries to steal logged-in sessions, browsing history and copied text. It targets iOS 27.0 to 27.2.1. Update your iPhone or iPad to iOS 27.3 or later now, and sign out of important accounts if you are unsure.",
+      "source": "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": []
+      }
+    },
+    {
       "date": "2026-12-31",
       "level": 3,
       "title": "Foxit Admin Console breach: stolen app secrets used to sign in to 100+ Microsoft Entra tenants",
@@ -361,6 +387,22 @@
     },
     {
       "date": "2026-12-25",
+      "level": 2,
+      "title": "OMPLocker: AI agents ran a ransomware attack on an Indian GovTech supplier through default passwords",
+      "actor": "OMPLocker ransomware operator (SOCRadar)",
+      "summary": "Attackers used AI coding agents to break in through factory-default logins on Apache Superset and Keycloak, steal data, delete cloud backups and encrypt servers, hitting seven public bodies. Organisations should remove default passwords, even on test systems, lock down Docker APIs and keep offline backups.",
+      "source": "https://socradar.io/research/omplocker-ai-agents-ransomware-indian-govtech-supplier/",
+      "iocs": {
+        "ips": [],
+        "domains": [],
+        "userAgents": [
+          "omp-harvester-push/1",
+          "omp-review/1.0"
+        ]
+      }
+    },
+    {
+      "date": "2026-12-25",
       "level": 3,
       "title": "ARTEX AI agents mass-test passwords stolen by infostealers against email and banking accounts",
       "actor": "Unknown ARTEX operators (found by Hudson Rock)",
@@ -399,21 +441,6 @@
         ],
         "domains": [
           "gabimaru.live"
-        ],
-        "userAgents": []
-      }
-    },
-    {
-      "date": "2026-12-24",
-      "level": 2,
-      "title": "AdalFlow AI framework on PyPI hijacked: versions 1.1.5 to 1.1.13 steal developer keys and wallets",
-      "actor": "Unknown (found by StepSecurity)",
-      "summary": "Nine releases of the AdalFlow Python AI library ran a hidden stealer when imported, taking AI API keys, cloud and Git credentials, SSH keys, browser data and crypto wallets, and staying installed after removal. Developers who used those versions should rebuild the machine, change every key and password from a clean device, and pin version 1.1.4.",
-      "source": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
-      "iocs": {
-        "ips": [],
-        "domains": [
-          "actlynotmalwaresite.ddns.net"
         ],
         "userAgents": []
       }
@@ -572,22 +599,6 @@
       }
     },
     {
-      "date": "2026-12-23",
-      "level": 2,
-      "title": "Hijacked pyxcp package and dozens of GitHub projects hand out a malware loader",
-      "actor": "Unknown (UCX loader campaign, found by Socket)",
-      "summary": "Attackers took over the maintainer account of the Python package pyxcp (versions 0.31.1 and 0.31.2) and dozens of GitHub projects, including fake cheats and cracked software, to spread a malware loader. Avoid cheats and cracks from GitHub. Developers who installed those pyxcp versions on Linux should treat the machine as compromised and change their secrets.",
-      "source": "https://socket.dev/blog/pyxcp-compromise",
-      "iocs": {
-        "ips": [],
-        "domains": [
-          "dl.deployreport.io",
-          "sfqt6.com"
-        ],
-        "userAgents": []
-      }
-    },
-    {
       "date": "2026-12-22",
       "level": 3,
       "title": "Movable Type website software: critical flaws exploited to run code without logging in",
@@ -655,21 +666,6 @@
           "whcltjkyl.com",
           "hallo.jiaoyang677.sbs"
         ],
-        "userAgents": []
-      }
-    },
-    {
-      "date": "2026-12-22",
-      "level": 2,
-      "title": "PyMilvus 3.0.6 hijacked through its own release pipeline to steal cloud, Git and AI developer keys",
-      "actor": "Unknown",
-      "summary": "A malicious pymilvus 3.0.6 (and test release 3.1.0rc122) published to PyPI tried to grab cloud, Git and AI tool credentials when imported. Developers should check installed versions without importing, upgrade to 3.0.7, rebuild environments and rotate any credentials on affected machines, especially if logs show contact with the listed address.",
-      "source": "https://milvus.io/blog/pymilvus-3-0-6-security-advisory.md",
-      "iocs": {
-        "ips": [
-          "131.162.125.176"
-        ],
-        "domains": [],
         "userAgents": []
       }
     },
